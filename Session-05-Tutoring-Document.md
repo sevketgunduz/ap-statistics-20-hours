@@ -120,7 +120,7 @@ predicted gain (months) = 1.2 + 0.045 × (minutes of practice per week)
 
 For a class practising 100 minutes a week the model predicts 1.2 + 0.045 × 100 = **5.70 months**. That is a prediction for the class, not a promise: the hat on ŷ is doing the work of the word *predicted*.
 
-### Interpolation and extrapolation (5.3.A.3–4)
+### Extrapolation and interpolation (5.3.A.3–4)
 
 **Interpolation** is predicting a response value using a value of the explanatory variable that is **within** the interval of *x*-values used to determine the regression line. **Extrapolation** is predicting a response value using a value of the explanatory variable that is **beyond** that interval. **The predicted value is less reliable the further the estimate is extrapolated.**
 
@@ -362,7 +362,7 @@ ask | Ask | "Predict the journey time of a student who lives 12 km from school."
 listen | Listen for | ŷ = 8.762 + 2.019 × 12 = 33.0 minutes.
 ask | Ask | "Interpolation or extrapolation?"
 listen | Listen for | Interpolation: 12 km is inside the interval of distances used to fit the line, 0.5 to 28 km.
-intro | Recall | *Interpolation and extrapolation (5.3.A.3–4)*: within the interval of x-values is interpolation.
+intro | Recall | *Extrapolation and interpolation (5.3.A.3–4)*: within the interval of x-values is interpolation.
 :::
 
 Now spring the trap.

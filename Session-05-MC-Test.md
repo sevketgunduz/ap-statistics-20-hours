@@ -599,7 +599,7 @@ One mark per question. **Total 20.**
 | 3, 10 | The sign rule: positive underpredicts, negative overpredicts | *What the sign of a residual says (5.4.B.1)* | *Round 2: judging four written interpretations* |
 | 4, 19 | The slope sentence with "predicted", and slope is not strength | *Interpreting the slope (5.5.B.1–2)* | *What the slope and intercept say about the journeys (5.5.B)* |
 | 5 | When the intercept means nothing | *Interpreting the y-intercept, and when it means nothing (5.5.B.3)* | *What the slope and intercept say about the journeys (5.5.B)* |
-| 6, 8, 20 | Interpolation and extrapolation are defined by the interval of x | *Interpolation and extrapolation (5.3.A.3–4)* | *Predicting a journey: 12 km, and a student 45 km away (5.3.A)* |
+| 6, 8, 20 | Interpolation and extrapolation are defined by the interval of x | *Extrapolation and interpolation (5.3.A.3–4)* | *Predicting a journey: 12 km, and a student 45 km away (5.3.A)* |
 | 7, 18 | What *r*² means, and its link to *r* | *The coefficient of determination r² (5.5.A.5)* | *How much of the variation distance explains (5.5.A.5)* |
 | 9, 11 | Residual plots: randomness supports a line, curvature does not | *Reading a residual plot: randomness or curvature (5.4.C.3–4)* | *The iced drinks' residual plot* and *The journeys' residual plot (5.4.C)* |
 | 12, 13, 17 | Finding a and b: the formula sheet and the calculator | *Finding a and b: technology, or the formula sheet (5.5.A.2–4)* | *From calculator output to an equation in context (5.5.A)* |
