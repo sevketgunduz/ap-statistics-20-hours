@@ -48,6 +48,17 @@
           "topics": "CED 1.1–1.3"
         },
         {
+          "id": "s01f",
+          "label": "Session 1 · Formula sheet",
+          "out": "s01-formulas.html",
+          "src": "Session-01-Formula-Sheet.md",
+          "kind": "md",
+          "session": 1,
+          "variant": "formulas",
+          "title": "Session 1 Formula Sheet",
+          "topics": "CED 1.1–1.3"
+        },
+        {
           "id": "s01x",
           "label": "Session 1 · Test",
           "out": "s01-test.html",
@@ -81,6 +92,17 @@
           "topics": "CED 1.4–1.6"
         },
         {
+          "id": "s02f",
+          "label": "Session 2 · Formula sheet",
+          "out": "s02-formulas.html",
+          "src": "Session-02-Formula-Sheet.md",
+          "kind": "md",
+          "session": 2,
+          "variant": "formulas",
+          "title": "Session 2 Formula Sheet",
+          "topics": "CED 1.4–1.6"
+        },
+        {
           "id": "s02x",
           "label": "Session 2 · Test",
           "out": "s02-test.html",
@@ -111,6 +133,17 @@
           "session": 3,
           "variant": "student",
           "title": "Session 3 Workbook",
+          "topics": "CED 1.7–1.9"
+        },
+        {
+          "id": "s03f",
+          "label": "Session 3 · Formula sheet",
+          "out": "s03-formulas.html",
+          "src": "Session-03-Formula-Sheet.md",
+          "kind": "md",
+          "session": 3,
+          "variant": "formulas",
+          "title": "Session 3 Formula Sheet",
           "topics": "CED 1.7–1.9"
         },
         {
@@ -152,6 +185,17 @@
           "topics": "CED 5.1–5.2"
         },
         {
+          "id": "s04f",
+          "label": "Session 4 · Formula sheet",
+          "out": "s04-formulas.html",
+          "src": "Session-04-Formula-Sheet.md",
+          "kind": "md",
+          "session": 4,
+          "variant": "formulas",
+          "title": "Session 4 Formula Sheet",
+          "topics": "CED 5.1–5.2"
+        },
+        {
           "id": "s04x",
           "label": "Session 4 · Test",
           "out": "s04-test.html",
@@ -182,6 +226,17 @@
           "session": 5,
           "variant": "student",
           "title": "Session 5 Workbook",
+          "topics": "CED 5.3–5.5"
+        },
+        {
+          "id": "s05f",
+          "label": "Session 5 · Formula sheet",
+          "out": "s05-formulas.html",
+          "src": "Session-05-Formula-Sheet.md",
+          "kind": "md",
+          "session": 5,
+          "variant": "formulas",
+          "title": "Session 5 Formula Sheet",
           "topics": "CED 5.3–5.5"
         },
         {
@@ -223,6 +278,17 @@
           "topics": "CED 1.10–1.11"
         },
         {
+          "id": "s06f",
+          "label": "Session 6 · Formula sheet",
+          "out": "s06-formulas.html",
+          "src": "Session-06-Formula-Sheet.md",
+          "kind": "md",
+          "session": 6,
+          "variant": "formulas",
+          "title": "Session 6 Formula Sheet",
+          "topics": "CED 1.10–1.11"
+        },
+        {
           "id": "s06x",
           "label": "Session 6 · Test",
           "out": "s06-test.html",
@@ -253,6 +319,17 @@
           "session": 7,
           "variant": "student",
           "title": "Session 7 Workbook",
+          "topics": "CED 1.12–1.13"
+        },
+        {
+          "id": "s07f",
+          "label": "Session 7 · Formula sheet",
+          "out": "s07-formulas.html",
+          "src": "Session-07-Formula-Sheet.md",
+          "kind": "md",
+          "session": 7,
+          "variant": "formulas",
+          "title": "Session 7 Formula Sheet",
           "topics": "CED 1.12–1.13"
         },
         {
@@ -294,6 +371,17 @@
           "topics": "CED 2.1–2.3"
         },
         {
+          "id": "s08f",
+          "label": "Session 8 · Formula sheet",
+          "out": "s08-formulas.html",
+          "src": "Session-08-Formula-Sheet.md",
+          "kind": "md",
+          "session": 8,
+          "variant": "formulas",
+          "title": "Session 8 Formula Sheet",
+          "topics": "CED 2.1–2.3"
+        },
+        {
           "id": "s08x",
           "label": "Session 8 · Test",
           "out": "s08-test.html",
@@ -324,6 +412,17 @@
           "session": 9,
           "variant": "student",
           "title": "Session 9 Workbook",
+          "topics": "CED 2.4–2.5"
+        },
+        {
+          "id": "s09f",
+          "label": "Session 9 · Formula sheet",
+          "out": "s09-formulas.html",
+          "src": "Session-09-Formula-Sheet.md",
+          "kind": "md",
+          "session": 9,
+          "variant": "formulas",
+          "title": "Session 9 Formula Sheet",
           "topics": "CED 2.4–2.5"
         },
         {
@@ -404,6 +503,17 @@
           "topics": "CED 2.8–2.10"
         },
         {
+          "id": "s11f",
+          "label": "Session 11 · Formula sheet",
+          "out": "s11-formulas.html",
+          "src": "Session-11-Formula-Sheet.md",
+          "kind": "md",
+          "session": 11,
+          "variant": "formulas",
+          "title": "Session 11 Formula Sheet",
+          "topics": "CED 2.8–2.10"
+        },
+        {
           "id": "s11x",
           "label": "Session 11 · Test",
           "out": "s11-test.html",
@@ -434,6 +544,17 @@
           "session": 12,
           "variant": "student",
           "title": "Session 12 Workbook",
+          "topics": "CED 2.11–2.12"
+        },
+        {
+          "id": "s12f",
+          "label": "Session 12 · Formula sheet",
+          "out": "s12-formulas.html",
+          "src": "Session-12-Formula-Sheet.md",
+          "kind": "md",
+          "session": 12,
+          "variant": "formulas",
+          "title": "Session 12 Formula Sheet",
           "topics": "CED 2.11–2.12"
         },
         {
