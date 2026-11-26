@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Build session $ARGUMENTS
 
-You are building **Session $ARGUMENTS** of the AP Statistics twenty-hour course in `C:\10.AP_Statistics`. If no session number was given, work out the next one: the lowest number with no `Session-NN-Tutoring-Document.md`. Say which one you chose.
+You are building **Session $ARGUMENTS** of the AP Statistics twenty-hour course in `C:\12.Statistics_AP`. If no session number was given, work out the next one: the lowest number with no `Session-NN-Tutoring-Document.md`. Say which one you chose.
 
 ## 0. Read first
 

@@ -19,8 +19,8 @@ A session number and its CED topic range, e.g. *"Session 3, CED topics 1.7–1.9
 
 ```bash
 PYTHONIOENCODING=utf-8 python -c "
-import fitz, os; os.chdir(r'C:\10.AP_Statistics')
-d=fitz.open('ap-statistics-course-and-exam-description.pdf')
+import fitz, os; os.chdir(r'C:\12.Statistics_AP')
+d=fitz.open('Books/ap-statistics-course-and-exam-description.pdf')
 for p in [PAGES]: print('='*20,'PDFPAGE',p+1); print(d[p].get_text())"
 ```
 
