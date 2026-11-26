@@ -258,4 +258,5 @@ footer.pagefoot p{max-width:var(--read);margin-bottom:8px}
   .shell{padding:0!important}
   details{border-left-width:1px} details>*:not(summary){display:block}
   body{font-size:11pt}
+  h2,h3{break-after:avoid} table,.formula,.note{break-inside:avoid}
 }

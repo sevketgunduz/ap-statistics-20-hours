@@ -360,6 +360,17 @@
           "topics": "CED 2.6–2.7"
         },
         {
+          "id": "s10f",
+          "label": "Session 10 · Formula sheet",
+          "out": "s10-formulas.html",
+          "src": "Session-10-Formula-Sheet.md",
+          "kind": "md",
+          "session": 10,
+          "variant": "formulas",
+          "title": "Session 10 Formula Sheet",
+          "topics": "CED 2.6–2.7"
+        },
+        {
           "id": "s10x",
           "label": "Session 10 · Test",
           "out": "s10-test.html",
