@@ -20,7 +20,7 @@ This is the contract every session must satisfy. Agree it once; then sessions 3�
 ## 1. File and build layout
 
 ```
-10.AP_Statistics/
+12.Statistics_AP/
   STANDARDS.md                 this file
   Session-NN-Tutoring-Document.md      authoring source (markdown + directives)
   Session-NN-Student-Workbook.md       authoring source
@@ -190,8 +190,8 @@ Each simulation is a standalone page in `tools/`, embedded in the session with `
 | 5 | **Influence** | Move one point; watch the line swing |
 | 7 | **Sampling bias** | Compare random vs convenience sampling over many draws |
 | 11 | **Binomial explorer** | Sliders on *n* and *p* |
-| 12 | **Central Limit Theorem** | **The single most valuable tool in the course** |
-| 12 | **Normal area** | Shade and read a probability |
+| 12 | **Central Limit Theorem** ✅ built | **The single most valuable tool in the course** |
+| 12 | ~~Normal area~~ declined | A normal area is a fact, not a process; the CED wants students to sketch and shade it themselves |
 | 13–14 | **Confidence-interval coverage** | Draw 100 intervals, count how many capture *p*. Nothing else makes "95% confident" mean what it means |
 | 15 | **Power explorer** | Four sliders, one picture |
 | 20 | **Procedure chooser drill** | Scenario in, procedure out, with feedback |
@@ -238,6 +238,9 @@ Absent from the CED effective Fall 2026, still taught by the prep books. Never p
 | The Investigative Task (FRQ 6) | pdf 512–535 | 77–84 | 5S20 Ch. 14 |
 | Cumulative frequency plots (ogives) | ~12 pages | — | in passing |
 | Combining and transforming random variables | pdf 287–288 | — | 160, 174 |
+| Normal probability plots | pdf 312–313 | in the text | — |
+| Normal approximation to the binomial, continuity correction | pdf 322, 324 (mentions) | — | pdf 191–195, 274 |
+| Inflection points of the normal curve | pdf 142 | — | pdf 92 |
 
 Add a row whenever a new one is found; never remove one without re-checking the CED.
 

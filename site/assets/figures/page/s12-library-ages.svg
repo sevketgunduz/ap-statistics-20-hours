@@ -1,0 +1,160 @@
+<svg viewBox="0 0 760 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three histograms on one scale from 0 to 95 years. Top: the library service's 6,000 members by age, with two peaks, one near 10 and one near 50. Middle: the means of 1,000 random samples of 2 members, lumpy with several bumps. Bottom: the means of 1,000 random samples of 40 members, approximately normal, centred near 36 and narrow." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: var(--ink, #15201f); }
+  .ink2 { fill: var(--ink-2, #4a5654); }
+  .ink3 { fill: var(--ink-3, #6f7b79); }
+  .surf { fill: var(--surface, #ffffff); }
+  .band { fill: var(--surface-2, #eef1ef); }
+  .acc { fill: var(--accent, #1a6b63); }
+  .amb { fill: var(--amber, #7d5a11); }
+  .s0 { fill: var(--s1, #2a78d6); }
+  .s1 { fill: var(--s2, #eb6834); }
+  .s2 { fill: var(--s3, #1baf7a); }
+  .s3 { fill: var(--s4, #eda100); }
+  .s4 { fill: var(--s5, #e87ba4); }
+  .s5 { fill: var(--s6, #008300); }
+  .kink { stroke: var(--ink, #15201f); }
+  .kink2 { stroke: var(--ink-2, #4a5654); }
+  .kink3 { stroke: var(--ink-3, #6f7b79); }
+  .kacc { stroke: var(--accent, #1a6b63); }
+  .kamb { stroke: var(--amber, #7d5a11); }
+  .k0 { stroke: var(--s1, #2a78d6); }
+  .k1 { stroke: var(--s2, #eb6834); }
+  .k2 { stroke: var(--s3, #1baf7a); }
+  .k3 { stroke: var(--s4, #eda100); }
+  .k4 { stroke: var(--s5, #e87ba4); }
+  .k5 { stroke: var(--s6, #008300); }
+  .axis { stroke: var(--rule-strong, #c3c9c6); }
+  .grid { stroke: var(--rule, #dcdfdd); }
+  .ksurf { stroke: var(--surface, #ffffff); }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="480.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">The library service: members' ages, and the means of 1,000 random samples of 2 and of 40 members</text>
+<rect class="s0" x="60.5" y="156.8" width="32.7" height="3.2" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="94.2" y="88.8" width="32.7" height="71.2" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="127.9" y="71.1" width="32.7" height="88.9" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="161.6" y="147.3" width="32.7" height="12.7" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="195.2" y="152.2" width="32.7" height="7.8" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="228.9" y="146.4" width="32.7" height="13.6" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="262.6" y="138.6" width="32.7" height="21.4" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="296.3" y="130.0" width="32.7" height="30.0" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="330.0" y="122.1" width="32.7" height="37.9" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="363.7" y="117.2" width="32.7" height="42.8" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="397.3" y="116.8" width="32.7" height="43.2" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="431.0" y="120.8" width="32.7" height="39.2" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="464.7" y="128.2" width="32.7" height="31.8" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="498.4" y="136.9" width="32.7" height="23.1" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="532.1" y="145.0" width="32.7" height="15.0" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="565.8" y="151.2" width="32.7" height="8.8" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="599.4" y="155.4" width="32.7" height="4.6" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="633.1" y="157.8" width="32.7" height="2.2" fill="#2a78d6" rx="0"/>
+<rect class="s0" x="666.8" y="159.8" width="32.7" height="0.2" fill="#2a78d6" rx="0"/>
+<line class="axis" x1="60.0" y1="160.0" x2="700.0" y2="160.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<line class="axis" x1="60.0" y1="160.0" x2="60.0" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="60.0" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<line class="axis" x1="127.4" y1="160.0" x2="127.4" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="127.4" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">10</text>
+<line class="axis" x1="194.7" y1="160.0" x2="194.7" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="194.7" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">20</text>
+<line class="axis" x1="262.1" y1="160.0" x2="262.1" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="262.1" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">30</text>
+<line class="axis" x1="329.5" y1="160.0" x2="329.5" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="329.5" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">40</text>
+<line class="axis" x1="396.8" y1="160.0" x2="396.8" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="396.8" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">50</text>
+<line class="axis" x1="464.2" y1="160.0" x2="464.2" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="464.2" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">60</text>
+<line class="axis" x1="531.6" y1="160.0" x2="531.6" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="531.6" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">70</text>
+<line class="axis" x1="598.9" y1="160.0" x2="598.9" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="598.9" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">80</text>
+<line class="axis" x1="666.3" y1="160.0" x2="666.3" y2="164.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="666.3" y="175.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">90</text>
+<text class="ink" x="60.0" y="58.0" font-size="12" font-weight="700" text-anchor="start" fill="#15201f">The population: 6,000 members, μ = 36.30 years, σ = 22.43 years</text>
+<polygon class="amb" points="304.5,160.0 299.5,169.0 309.5,169.0" fill="#7d5a11"/>
+<rect class="s3" x="94.2" y="262.6" width="32.7" height="35.4" fill="#eda100" rx="0"/>
+<rect class="s3" x="127.9" y="251.9" width="32.7" height="46.1" fill="#eda100" rx="0"/>
+<rect class="s3" x="161.6" y="280.0" width="32.7" height="18.0" fill="#eda100" rx="0"/>
+<rect class="s3" x="195.2" y="251.9" width="32.7" height="46.1" fill="#eda100" rx="0"/>
+<rect class="s3" x="228.9" y="222.5" width="32.7" height="75.5" fill="#eda100" rx="0"/>
+<rect class="s3" x="262.6" y="209.1" width="32.7" height="88.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="296.3" y="223.1" width="32.7" height="74.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="330.0" y="227.2" width="32.7" height="70.8" fill="#eda100" rx="0"/>
+<rect class="s3" x="363.7" y="239.2" width="32.7" height="58.8" fill="#eda100" rx="0"/>
+<rect class="s3" x="397.3" y="243.9" width="32.7" height="54.1" fill="#eda100" rx="0"/>
+<rect class="s3" x="431.0" y="243.2" width="32.7" height="54.8" fill="#eda100" rx="0"/>
+<rect class="s3" x="464.7" y="271.3" width="32.7" height="26.7" fill="#eda100" rx="0"/>
+<rect class="s3" x="498.4" y="284.6" width="32.7" height="13.4" fill="#eda100" rx="0"/>
+<rect class="s3" x="532.1" y="295.3" width="32.7" height="2.7" fill="#eda100" rx="0"/>
+<rect class="s3" x="565.8" y="296.7" width="32.7" height="1.3" fill="#eda100" rx="0"/>
+<rect class="s3" x="599.4" y="297.3" width="32.7" height="0.7" fill="#eda100" rx="0"/>
+<line class="axis" x1="60.0" y1="298.0" x2="700.0" y2="298.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<line class="axis" x1="60.0" y1="298.0" x2="60.0" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="60.0" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<line class="axis" x1="127.4" y1="298.0" x2="127.4" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="127.4" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">10</text>
+<line class="axis" x1="194.7" y1="298.0" x2="194.7" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="194.7" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">20</text>
+<line class="axis" x1="262.1" y1="298.0" x2="262.1" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="262.1" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">30</text>
+<line class="axis" x1="329.5" y1="298.0" x2="329.5" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="329.5" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">40</text>
+<line class="axis" x1="396.8" y1="298.0" x2="396.8" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="396.8" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">50</text>
+<line class="axis" x1="464.2" y1="298.0" x2="464.2" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="464.2" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">60</text>
+<line class="axis" x1="531.6" y1="298.0" x2="531.6" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="531.6" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">70</text>
+<line class="axis" x1="598.9" y1="298.0" x2="598.9" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="598.9" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">80</text>
+<line class="axis" x1="666.3" y1="298.0" x2="666.3" y2="302.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="666.3" y="313.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">90</text>
+<text class="ink" x="60.0" y="196.0" font-size="12" font-weight="700" text-anchor="start" fill="#15201f">Means of 1,000 samples of n = 2: mean 36.68, SD 15.64 years, 411 above 40</text>
+<polygon class="amb" points="304.5,298.0 299.5,307.0 309.5,307.0" fill="#7d5a11"/>
+<rect class="s3" x="215.4" y="435.2" width="5.7" height="0.8" fill="#eda100" rx="0"/>
+<rect class="s3" x="235.7" y="432.1" width="5.7" height="3.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="242.4" y="432.1" width="5.7" height="3.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="249.1" y="422.6" width="5.7" height="13.4" fill="#eda100" rx="0"/>
+<rect class="s3" x="255.9" y="421.1" width="5.7" height="14.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="262.6" y="413.2" width="5.7" height="22.8" fill="#eda100" rx="0"/>
+<rect class="s3" x="269.3" y="396.7" width="5.7" height="39.3" fill="#eda100" rx="0"/>
+<rect class="s3" x="276.1" y="385.7" width="5.7" height="50.3" fill="#eda100" rx="0"/>
+<rect class="s3" x="282.8" y="370.7" width="5.7" height="65.3" fill="#eda100" rx="0"/>
+<rect class="s3" x="289.6" y="347.1" width="5.7" height="88.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="296.3" y="347.1" width="5.7" height="88.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="303.0" y="353.4" width="5.7" height="82.6" fill="#eda100" rx="0"/>
+<rect class="s3" x="309.8" y="364.4" width="5.7" height="71.6" fill="#eda100" rx="0"/>
+<rect class="s3" x="316.5" y="364.4" width="5.7" height="71.6" fill="#eda100" rx="0"/>
+<rect class="s3" x="323.2" y="380.1" width="5.7" height="55.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="330.0" y="389.6" width="5.7" height="46.4" fill="#eda100" rx="0"/>
+<rect class="s3" x="336.7" y="410.8" width="5.7" height="25.2" fill="#eda100" rx="0"/>
+<rect class="s3" x="343.4" y="422.6" width="5.7" height="13.4" fill="#eda100" rx="0"/>
+<rect class="s3" x="350.2" y="421.1" width="5.7" height="14.9" fill="#eda100" rx="0"/>
+<rect class="s3" x="356.9" y="427.3" width="5.7" height="8.7" fill="#eda100" rx="0"/>
+<rect class="s3" x="363.7" y="433.6" width="5.7" height="2.4" fill="#eda100" rx="0"/>
+<rect class="s3" x="370.4" y="434.4" width="5.7" height="1.6" fill="#eda100" rx="0"/>
+<line class="axis" x1="60.0" y1="436.0" x2="700.0" y2="436.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<line class="axis" x1="60.0" y1="436.0" x2="60.0" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="60.0" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<line class="axis" x1="127.4" y1="436.0" x2="127.4" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="127.4" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">10</text>
+<line class="axis" x1="194.7" y1="436.0" x2="194.7" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="194.7" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">20</text>
+<line class="axis" x1="262.1" y1="436.0" x2="262.1" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="262.1" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">30</text>
+<line class="axis" x1="329.5" y1="436.0" x2="329.5" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="329.5" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">40</text>
+<line class="axis" x1="396.8" y1="436.0" x2="396.8" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="396.8" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">50</text>
+<line class="axis" x1="464.2" y1="436.0" x2="464.2" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="464.2" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">60</text>
+<line class="axis" x1="531.6" y1="436.0" x2="531.6" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="531.6" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">70</text>
+<line class="axis" x1="598.9" y1="436.0" x2="598.9" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="598.9" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">80</text>
+<line class="axis" x1="666.3" y1="436.0" x2="666.3" y2="440.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="666.3" y="451.0" font-size="10.5" font-weight="600" text-anchor="middle" fill="#15201f">90</text>
+<text class="ink" x="60.0" y="334.0" font-size="12" font-weight="700" text-anchor="start" fill="#15201f">Means of 1,000 samples of n = 40: mean 36.09, SD 3.60 years, 143 above 40</text>
+<polygon class="amb" points="304.5,436.0 299.5,445.0 309.5,445.0" fill="#7d5a11"/>
+<text class="ink3" x="380.0" y="470.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">age, years</text>
+</svg>

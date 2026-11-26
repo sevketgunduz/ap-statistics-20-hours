@@ -1,0 +1,104 @@
+<svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dotplot of the 20 possible differences in means when the six responses 4, 5, 6, 7, 9 and 11 are reallocated three and three. The differences run from minus 4 to 4 and are symmetric about 0. The observed difference, 4, is the largest; it occurs in 1 of the 20 reallocations." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="200.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">All 20 reallocations of the six responses 7, 9, 11 | 4, 5, 6: the difference in means, A − B</text>
+<circle class="s0" cx="104.4" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="150.6" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="196.1" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="242.2" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="242.2" cy="113.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="288.4" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="333.8" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="333.8" cy="113.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="333.8" cy="96.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="380.0" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="380.0" cy="113.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="426.2" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="426.2" cy="113.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="426.2" cy="96.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="471.6" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="517.8" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="517.8" cy="113.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="563.9" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s0" cx="609.4" cy="130.0" r="7" fill="#2a78d6"/>
+<circle class="s1" cx="655.6" cy="130.0" r="7" fill="#eb6834"/>
+<line class="axis" x1="70.0" y1="140.0" x2="690.0" y2="140.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<line class="axis" x1="104.4" y1="140.0" x2="104.4" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="104.4" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">-4</text>
+<line class="axis" x1="173.3" y1="140.0" x2="173.3" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="173.3" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">-3</text>
+<line class="axis" x1="242.2" y1="140.0" x2="242.2" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="242.2" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">-2</text>
+<line class="axis" x1="311.1" y1="140.0" x2="311.1" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="311.1" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">-1</text>
+<line class="axis" x1="380.0" y1="140.0" x2="380.0" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="380.0" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<line class="axis" x1="448.9" y1="140.0" x2="448.9" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="448.9" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<line class="axis" x1="517.8" y1="140.0" x2="517.8" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="517.8" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<line class="axis" x1="586.7" y1="140.0" x2="586.7" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="586.7" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<line class="axis" x1="655.6" y1="140.0" x2="655.6" y2="144.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink" x="655.6" y="157.0" font-size="11" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<text class="s1" x="655.6" y="100.0" font-size="12" font-weight="700" text-anchor="middle" fill="#eb6834">observed: 4</text>
+<polygon class="s1" points="655.6,118.0 650.6,109.0 660.6,109.0" fill="#eb6834"/>
+<text class="ink3" x="380.0" y="186.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">difference in means, group A minus group B (each dot is one reallocation)</text>
+</svg>

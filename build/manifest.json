@@ -402,6 +402,39 @@
           "variant": "test",
           "title": "Session 11 Test",
           "topics": "CED 2.8–2.10 · 22 questions"
+        },
+        {
+          "id": "s12t",
+          "label": "Session 12 · Tutor",
+          "out": "s12-tutor.html",
+          "src": "Session-12-Tutoring-Document.md",
+          "kind": "md",
+          "session": 12,
+          "variant": "tutor",
+          "title": "Session 12, The Normal Distribution, Sampling Distributions and the Central Limit Theorem",
+          "topics": "CED 2.11–2.12"
+        },
+        {
+          "id": "s12s",
+          "label": "Session 12 · Student",
+          "out": "s12-student.html",
+          "src": "Session-12-Student-Workbook.md",
+          "kind": "md",
+          "session": 12,
+          "variant": "student",
+          "title": "Session 12 Workbook",
+          "topics": "CED 2.11–2.12"
+        },
+        {
+          "id": "s12x",
+          "label": "Session 12 · Test",
+          "out": "s12-test.html",
+          "src": "Session-12-MC-Test.md",
+          "kind": "md",
+          "session": 12,
+          "variant": "test",
+          "title": "Session 12 Test",
+          "topics": "CED 2.11–2.12 · 22 questions"
         }
       ]
     },
@@ -479,6 +512,15 @@
           "kind": "tool",
           "title": "Binomial Explorer",
           "topics": "Session 11"
+        },
+        {
+          "id": "sim9",
+          "label": "CLT Explorer",
+          "out": "tools/clt-explorer.html",
+          "src": "html-fragment:clt-explorer.html",
+          "kind": "tool",
+          "title": "Central Limit Theorem Explorer",
+          "topics": "Session 12"
         }
       ]
     }

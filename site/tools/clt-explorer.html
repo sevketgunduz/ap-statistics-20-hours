@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Limit Theorem Explorer · AP Statistics in Twenty Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,600;0,700;1,600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="page page--wide">
+<style>.page{max-width:none;padding-inline:0}.page .wrap{max-width:62rem}</style><style>
+  /* Central Limit Theorem Explorer. Scoped cx- classes; colours are course.css tokens only. */
+  .cx-wrap{max-width:62rem;margin-inline:auto;padding:30px 24px 48px}
+  @media(max-width:520px){.cx-wrap{padding-inline:14px}}
+  .cx-eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin:0 0 8px}
+  .cx-wrap h1{margin:0 0 10px}
+  .cx-lede{max-width:66ch;color:var(--ink-2);margin:0 0 20px}
+  .cx-tool{background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .cx-controls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-end;padding:16px 20px;background:var(--surface-2);border-bottom:1px solid var(--rule)}
+  .cx-ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .cx-lbl{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .cx-ctl input[type=range]{width:220px;max-width:58vw;accent-color:var(--accent)}
+  .cx-val{font-family:var(--f-mono);font-size:1rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .cx-seg{display:flex;border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden;flex-wrap:wrap}
+  .cx-seg button{appearance:none;border:0;background:var(--surface);color:var(--ink-2);cursor:pointer;font-family:var(--f-body);font-size:.82rem;font-weight:600;padding:8px 12px}
+  .cx-seg button+button{border-left:1px solid var(--rule-strong)}
+  .cx-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .cx-btns{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--rule)}
+  .cx-btn{appearance:none;font-family:var(--f-body);font-size:.88rem;font-weight:600;cursor:pointer;padding:9px 15px;border-radius:3px;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+  .cx-btn:hover{background:var(--accent-soft)}
+  .cx-btn.cx-primary{background:var(--accent);color:#fff}
+  .cx-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .cx-chart{padding:10px 16px 0}
+  .cx-chart svg{display:block;width:100%;height:auto}
+  .cx-key{display:flex;flex-wrap:wrap;gap:6px 18px;padding:2px 20px 10px;font-size:.82rem;color:var(--ink-2)}
+  .cx-key span{display:flex;align-items:center;gap:6px}
+  .cx-sw{width:13px;height:13px;border-radius:2px;display:inline-block}
+  .cx-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0;border-top:1px solid var(--rule)}
+  .cx-left{padding:14px 20px 18px;border-right:1px solid var(--rule)}
+  .cx-right{padding:14px 20px 18px;display:flex;flex-direction:column;gap:12px}
+  .cx-read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:1px solid var(--rule);border-radius:3px}
+  .cx-stat{padding:8px 11px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .cx-stat:nth-child(2n){border-right:0}
+  .cx-stat dt{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .cx-stat dd{margin:0;font-family:var(--f-mono);font-size:1.02rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .cx-say{margin:0;font-size:.93rem;color:var(--ink-2);min-height:3.2em}
+  .cx-say b{color:var(--ink)}
+  .cx-pred{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+  .cx-pred input[type=number],.cx-ev input[type=number]{width:92px;font-family:var(--f-mono);font-size:.95rem;padding:6px 8px;border:1px solid var(--rule-strong);border-radius:3px;background:var(--surface);color:var(--ink)}
+  .cx-ev{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.86rem;color:var(--ink-2)}
+  .cx-ev b{color:var(--ink)}
+  .cx-show{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--ink-2)}
+  .cx-show input{accent-color:var(--accent);width:16px;height:16px}
+  .cx-notes{display:grid;gap:12px;margin-top:18px;max-width:70ch}
+  .cx-note{border-radius:3px;padding:13px 17px}
+  .cx-note .cx-nl{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+  .cx-note p{margin:0;font-size:.92rem;color:var(--ink-2)}
+  .cx-note strong{color:var(--ink)}
+  .cx-note.teal{background:var(--accent-soft);border:1px solid var(--accent)} .cx-note.teal .cx-nl{color:var(--accent-deep)}
+  .cx-note.amber{background:var(--amber-soft);border:1px solid var(--amber-rule)} .cx-note.amber .cx-nl{color:var(--amber)}
+  @media(max-width:520px){.cx-left,.cx-right,.cx-chart{padding-inline:10px}}
+  /* svg marks */
+  .cx-t{fill:var(--ink-3);font-size:11px;font-family:var(--f-body)}
+  .cx-tk{fill:var(--ink-2);font-size:11.5px;font-family:var(--f-body);font-weight:600}
+  .cx-ttl{fill:var(--ink);font-size:12.5px;font-family:var(--f-body);font-weight:700}
+  .cx-axis{stroke:var(--rule-strong)}
+  .cx-pop{fill:var(--s1)} .cx-means{fill:var(--s4)} .cx-dot{fill:var(--s2)}
+  .cx-curve{fill:none;stroke:var(--s3);stroke-width:2.2}
+  .cx-mu{stroke:var(--amber);stroke-width:1.6}
+  .cx-last{stroke:var(--s2);stroke-width:2}
+  .cx-empty{fill:var(--ink-3);font-size:12.5px;font-family:var(--f-body);font-style:italic}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="cx-wrap">
+  <p class="cx-eyebrow">AP Statistics &middot; Session 12 &middot; CED 2.12</p>
+  <h1>Central Limit Theorem Explorer</h1>
+  <p class="cx-lede">A <b>sampling distribution</b> is the distribution of a statistic over all possible samples of one size from one population. You cannot draw them all, but you can draw a great many: each press takes random samples of size <b>n</b> from the population at the top, works out each sample's <b>mean</b>, and drops it into the lower chart. Both charts share one horizontal scale, so you can see the centre and the spread of the sample means against the population they came from.</p>
+
+  <div class="cx-tool">
+    <div class="cx-controls">
+      <div class="cx-ctl">
+        <span class="cx-lbl" id="cxPopLbl">Population</span>
+        <div class="cx-seg" role="group" aria-labelledby="cxPopLbl" id="cxPop">
+          <button type="button" data-p="stmarys" aria-pressed="true">St Mary's waits</button>
+          <button type="button" data-p="cafe" aria-pressed="false">Caf&eacute; regular fills</button>
+          <button type="button" data-p="ages" aria-pressed="false">Library members' ages</button>
+        </div>
+      </div>
+      <div class="cx-ctl">
+        <label class="cx-lbl" for="cxN">Sample size, n</label>
+        <input type="range" id="cxN" min="1" max="50" step="1" value="5">
+        <span class="cx-val" id="cxNv">5</span>
+      </div>
+    </div>
+
+    <div class="cx-btns">
+      <button type="button" class="cx-btn cx-primary" id="cxRun1">Draw 1 sample</button>
+      <button type="button" class="cx-btn" id="cxRun100">Draw 100 samples</button>
+      <button type="button" class="cx-btn" id="cxRun1000">Draw 1,000 samples</button>
+      <button type="button" class="cx-btn" id="cxClear">Clear the samples</button>
+    </div>
+
+    <div class="cx-chart">
+      <svg id="cxPopChart" viewBox="0 0 660 212" role="img" aria-label="Population histogram"></svg>
+    </div>
+    <div class="cx-chart">
+      <svg id="cxMeanChart" viewBox="0 0 660 214" role="img" aria-label="Histogram of sample means"></svg>
+    </div>
+    <div class="cx-key">
+      <span><i class="cx-sw" style="background:var(--s1)"></i> the population (it never changes)</span>
+      <span><i class="cx-sw" style="background:var(--s2)"></i> the latest sample's values, and its mean</span>
+      <span><i class="cx-sw" style="background:var(--s4)"></i> the means of all the samples drawn</span>
+      <span><i class="cx-sw" style="background:var(--amber)"></i> the population mean, &mu;</span>
+      <span><i class="cx-sw" style="background:var(--s3)"></i> a normal curve, when ticked</span>
+    </div>
+
+    <div class="cx-main">
+      <div class="cx-left">
+        <span class="cx-lbl">Predict first, then draw</span>
+        <p class="cx-say" id="cxPredSay">Before you draw anything at this sample size: what shape will the sample means make, and where will they centre? Choose a shape, type a centre, and press <b>Lock my prediction</b>.</p>
+        <div class="cx-pred">
+          <div class="cx-ctl">
+            <span class="cx-lbl" id="cxShapeLbl">Shape of the sample means</span>
+            <div class="cx-seg" role="group" aria-labelledby="cxShapeLbl" id="cxShape">
+              <button type="button" data-s="like" aria-pressed="false">Like the population</button>
+              <button type="button" data-s="less" aria-pressed="false">In between</button>
+              <button type="button" data-s="normal" aria-pressed="false">Approximately normal</button>
+            </div>
+          </div>
+          <div class="cx-ctl">
+            <label class="cx-lbl" for="cxPc">Centre of the means</label>
+            <input type="number" id="cxPc" step="0.1">
+          </div>
+          <button type="button" class="cx-btn" id="cxLock">Lock my prediction</button>
+        </div>
+        <p class="cx-say" id="cxVerdict" aria-live="polite"></p>
+      </div>
+      <div class="cx-right">
+        <dl class="cx-read">
+          <div class="cx-stat"><dt>Population mean, &mu;</dt><dd id="cxMu">&mdash;</dd></div>
+          <div class="cx-stat"><dt>Population SD, &sigma;</dt><dd id="cxSig">&mdash;</dd></div>
+          <div class="cx-stat"><dt>Samples drawn</dt><dd id="cxCount">&mdash;</dd></div>
+          <div class="cx-stat"><dt>Latest sample mean</dt><dd id="cxLast">&mdash;</dd></div>
+          <div class="cx-stat"><dt>Mean of the sample means</dt><dd id="cxMm">&mdash;</dd></div>
+          <div class="cx-stat"><dt>SD of the sample means</dt><dd id="cxMs">&mdash;</dd></div>
+        </dl>
+        <div class="cx-ev">
+          <label for="cxT">Count the sample means above</label>
+          <input type="number" id="cxT" step="0.5">
+          <span id="cxTres" aria-live="polite"></span>
+        </div>
+        <label class="cx-show"><input type="checkbox" id="cxCurve"> Show a normal curve with the same mean and SD as the sample means</label>
+        <p class="cx-say" id="cxSay" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cx-notes">
+    <div class="cx-note teal"><span class="cx-nl">Start here: St Mary's waits, samples of 5</span>
+      <p>The tool opens on the <strong>5,000 waiting times</strong> St Mary's recorded last year, a <strong>right-skewed</strong> population, with <strong>n = 5</strong> and nothing drawn. Predict the shape and the centre of the sample means and lock the prediction. Press <strong>Draw 1 sample</strong> a few times and watch one sample's five values appear under the population and its mean drop into the chart below. Then draw 1,000.</p></div>
+    <div class="cx-note amber"><span class="cx-nl">What does not change</span>
+      <p>The population chart never changes, whatever n you choose. Drawing bigger samples does <strong>not</strong> make the waits normal, and the values in one sample look like the population, skew and all. The central limit theorem is about the <strong>lower</strong> chart only: the distribution of the sample <strong>mean</strong>.</p></div>
+    <div class="cx-note teal"><span class="cx-nl">Then move n</span>
+      <p>Set <strong>n = 30</strong>, predict again, and draw 1,000. Compare the shape, the centre and the spread of the means with n = 5, and tick the normal curve to judge the shape. Then try the caf&eacute;'s fills, whose population is already normal, and the library's ages, whose population has two peaks.</p></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* STATS-BEGIN : pure functions, extracted and unit-tested in Node */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* a population stored as [value, count] pairs, expanded to one entry per individual */
+  function expand(pairs) {
+    var out = [];
+    for (var i = 0; i < pairs.length; i++) for (var j = 0; j < pairs[i][1]; j++) out.push(pairs[i][0]);
+    return out;
+  }
+  function mean(v) { var s = 0; for (var i = 0; i < v.length; i++) s += v[i]; return s / v.length; }
+  /* a population's SD is a parameter: divide by N */
+  function popSD(v) { var m = mean(v), s = 0; for (var i = 0; i < v.length; i++) s += (v[i] - m) * (v[i] - m); return Math.sqrt(s / v.length); }
+  /* the simulated means are data: sample SD, divide by (count - 1), the Session 3 convention */
+  function sampleSD(v) {
+    if (v.length < 2) return NaN;
+    var m = mean(v), s = 0; for (var i = 0; i < v.length; i++) s += (v[i] - m) * (v[i] - m); return Math.sqrt(s / (v.length - 1));
+  }
+  /* a simple random sample of n individuals, without replacement: partial Fisher-Yates on an index
+     array kept between calls (whatever its current order, every n-subset is equally likely) */
+  function drawSample(pop, idx, n, rng) {
+    var N = idx.length, out = [];
+    for (var i = 0; i < n; i++) {
+      var j = i + Math.floor(rng() * (N - i));
+      var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+      out.push(pop[idx[i]]);
+    }
+    return out;
+  }
+  function histogram(v, lo, width, nb) {
+    var c = []; for (var b = 0; b < nb; b++) c.push(0);
+    for (var i = 0; i < v.length; i++) {
+      var k = Math.floor((v[i] - lo) / width + 1e-9);
+      if (k < 0) k = 0;
+      if (k >= nb) k = nb - 1;
+      c[k]++;
+    }
+    return c;
+  }
+  function countAbove(v, t) { var c = 0; for (var i = 0; i < v.length; i++) if (v[i] > t) c++; return c; }
+  function normalPdf(x, m, s) { return Math.exp(-0.5 * ((x - m) / s) * ((x - m) / s)) / (s * Math.sqrt(2 * Math.PI)); }
+  /* STATS-END */
+
+  /* POPULATIONS-BEGIN : registered in build/datasets.json as stmarys-wait-population, the cafe model
+     (cafe-regular-fills) and library-member-ages; [value, count] pairs */
+  var POPS = {
+    stmarys: [[2,1],[3,2],[4,6],[5,9],[6,14],[7,20],[8,27],[9,34],[10,42],[11,50],[12,57],[13,66],[14,74],[15,81],[16,88],[17,94],[18,100],[19,106],[20,110],[21,114],[22,117],[23,120],[24,122],[25,123],[26,125],[27,124],[28,124],[29,124],[30,122],[31,121],[32,119],[33,116],[34,115],[35,111],[36,109],[37,105],[38,102],[39,99],[40,96],[41,92],[42,88],[43,85],[44,81],[45,78],[46,75],[47,71],[48,68],[49,65],[50,61],[51,58],[52,55],[53,53],[54,49],[55,47],[56,45],[57,41],[58,40],[59,37],[60,35],[61,33],[62,30],[63,29],[64,28],[65,25],[66,24],[67,22],[68,21],[69,20],[70,18],[71,17],[72,16],[73,15],[74,14],[75,12],[76,12],[77,12],[78,10],[79,10],[80,9],[81,8],[82,8],[83,7],[84,7],[85,6],[86,5],[87,6],[88,5],[89,4],[90,4],[91,4],[92,4],[93,3],[94,3],[95,3],[96,3],[97,2],[98,2],[99,2],[100,2],[101,2],[102,2],[103,1],[104,2],[105,1],[106,1],[107,1],[108,1],[109,1],[110,1],[111,1],[113,1],[115,1],[116,1],[119,1],[122,1],[125,1],[131,1],[143,1]],
+    cafe: [[320,1],[323,1],[324,2],[325,1],[326,3],[327,4],[328,6],[329,8],[330,11],[331,15],[332,20],[333,26],[334,34],[335,43],[336,54],[337,66],[338,81],[339,97],[340,115],[341,132],[342,151],[343,170],[344,188],[345,205],[346,220],[347,233],[348,241],[349,247],[350,250],[351,247],[352,241],[353,233],[354,220],[355,205],[356,188],[357,170],[358,151],[359,132],[360,115],[361,97],[362,81],[363,66],[364,54],[365,43],[366,34],[367,26],[368,20],[369,15],[370,11],[371,8],[372,6],[373,4],[374,3],[375,1],[376,2],[377,1],[380,1]],
+    ages: [[4,39],[5,72],[6,118],[7,173],[8,228],[9,268],[10,284],[11,269],[12,228],[13,173],[14,118],[15,72],[16,39],[17,19],[18,11],[19,12],[20,15],[21,16],[22,19],[23,20],[24,24],[25,26],[26,30],[27,32],[28,36],[29,40],[30,44],[31,47],[32,51],[33,56],[34,60],[35,64],[36,68],[37,73],[38,77],[39,80],[40,85],[41,88],[42,92],[43,95],[44,97],[45,100],[46,102],[47,104],[48,105],[49,105],[50,106],[51,105],[52,105],[53,103],[54,102],[55,100],[56,98],[57,95],[58,91],[59,89],[60,84],[61,81],[62,77],[63,72],[64,69],[65,64],[66,60],[67,55],[68,52],[69,47],[70,44],[71,39],[72,36],[73,33],[74,29],[75,27],[76,23],[77,21],[78,19],[79,16],[80,14],[81,13],[82,11],[83,9],[84,8],[85,7],[86,6],[87,5],[88,4],[89,4],[90,3]]
+  };
+  /* POPULATIONS-END */
+
+  if (typeof document === "undefined") { if (typeof module !== "undefined") module.exports = { POPS: POPS }; return; }
+
+  var META = {
+    stmarys: { name: "St Mary's waits", what: "5,000 waits", unit: "min", lo: 0, hi: 150, bin: 5, t: 45, step: 25 },
+    cafe:    { name: "café regular fills", what: "5,000 fills", unit: "ml", lo: 318, hi: 382, bin: 2, t: 352, step: 8 },
+    ages:    { name: "library members' ages", what: "6,000 members", unit: "years", lo: 0, hi: 95, bin: 5, t: 40, step: 10 }
+  };
+  var NS = "http://www.w3.org/2000/svg";
+  var rng = mulberry32((Date.now() ^ 0x0c17e12) >>> 0);
+  var MAXS = 20000;
+  var cache = {};
+  function popOf(k) {
+    if (!cache[k]) {
+      var v = expand(POPS[k]), idx = [];
+      for (var i = 0; i < v.length; i++) idx.push(i);
+      cache[k] = { v: v, idx: idx, mu: mean(v), sd: popSD(v) };
+    }
+    return cache[k];
+  }
+  var state = { p: "stmarys", n: 5, means: [], last: null, curve: false, pred: null, shape: null, t: 45 };
+
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function txt(x, y, s, cls, anchor) { var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "middle" }); t.textContent = s; return t; }
+  function f2(v) { return isFinite(v) ? v.toFixed(2) : "—"; }
+  function f3(v) { return isFinite(v) ? v.toFixed(3) : "—"; }
+  function fmt(v) { return v.toLocaleString("en-GB"); }
+
+  var X0 = 30, X1 = 640;
+  function sx(x) { var m = META[state.p]; return X0 + (x - m.lo) / (m.hi - m.lo) * (X1 - X0); }
+  function xAxis(svg, Y1) {
+    var m = META[state.p];
+    svg.appendChild(el("line", { x1: X0, y1: Y1, x2: X1, y2: Y1, "class": "cx-axis", "stroke-width": 1 }));
+    var first = Math.ceil(m.lo / m.step) * m.step;
+    for (var x = first; x <= m.hi + 1e-9; x += m.step) {
+      svg.appendChild(el("line", { x1: sx(x), y1: Y1, x2: sx(x), y2: Y1 + 4, "class": "cx-axis", "stroke-width": 1 }));
+      svg.appendChild(txt(sx(x), Y1 + 16, String(x), "cx-tk"));
+    }
+  }
+  function muMark(svg, Y1) {
+    var x = sx(popOf(state.p).mu);
+    svg.appendChild(el("line", { x1: x.toFixed(1), y1: Y1, x2: x.toFixed(1), y2: Y1 + 9, "class": "cx-mu" }));
+    svg.appendChild(el("polygon", { points: x.toFixed(1) + "," + Y1 + " " + (x - 5).toFixed(1) + "," + (Y1 + 9) + " " + (x + 5).toFixed(1) + "," + (Y1 + 9), fill: "var(--amber)" }));
+  }
+  function bars(svg, counts, lo, width, top, Y0, Y1, cls) {
+    var tot = 0; for (var i = 0; i < counts.length; i++) tot += counts[i];
+    for (var b = 0; b < counts.length; b++) {
+      if (!counts[b]) continue;
+      var h = counts[b] / tot / top * (Y1 - Y0);
+      var xa = sx(lo + b * width), xb = sx(lo + (b + 1) * width);
+      svg.appendChild(el("rect", { x: (xa + 0.5).toFixed(1), y: (Y1 - h).toFixed(1), width: Math.max(1, xb - xa - 1).toFixed(1), height: h.toFixed(1), "class": cls }));
+    }
+  }
+  function drawPop() {
+    var svg = document.getElementById("cxPopChart"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var m = META[state.p], P = popOf(state.p), nb = Math.round((m.hi - m.lo) / m.bin);
+    var c = histogram(P.v, m.lo, m.bin, nb), top = 0;
+    for (var b = 0; b < nb; b++) top = Math.max(top, c[b] / P.v.length);
+    var Y0 = 28, Y1 = 146;
+    svg.appendChild(txt(X0, 16, "The population: " + m.what + ", μ = " + f2(P.mu) + " " + m.unit + ", σ = " + f2(P.sd) + " " + m.unit, "cx-ttl", "start"));
+    bars(svg, c, m.lo, m.bin, top * 1.05, Y0, Y1, "cx-pop");
+    xAxis(svg, Y1); muMark(svg, Y1);
+    if (state.last) {
+      for (var i = 0; i < state.last.length; i++) {
+        svg.appendChild(el("circle", { cx: sx(state.last[i]).toFixed(1), cy: (Y1 + 32 + (i % 3) * 7).toFixed(1), r: 3.4, "class": "cx-dot" }));
+      }
+      svg.appendChild(txt(X1, Y1 + 60, "the latest sample's " + state.last.length + " value" + (state.last.length === 1 ? "" : "s"), "cx-t", "end"));
+    }
+    svg.setAttribute("aria-label", "Histogram of the population, " + m.what + ", mean " + f2(P.mu) + " and standard deviation " + f2(P.sd) + " " + m.unit + (state.last ? ", with the latest sample's values marked below it." : "."));
+  }
+  function meanBin() { var m = META[state.p]; return state.n >= 10 ? m.bin / 2 : m.bin; }
+  function drawMeans() {
+    var svg = document.getElementById("cxMeanChart"); while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var m = META[state.p], w = meanBin(), nb = Math.round((m.hi - m.lo) / w), k = state.means.length;
+    var Y0 = 28, Y1 = 186;
+    svg.appendChild(txt(X0, 16, "The sample means: one for each sample of n = " + state.n + (k ? " (" + fmt(k) + " drawn)" : ""), "cx-ttl", "start"));
+    if (!k) {
+      svg.appendChild(txt((X0 + X1) / 2, (Y0 + Y1) / 2, "Nothing drawn yet. Predict, lock your prediction, then draw.", "cx-empty"));
+    } else {
+      var c = histogram(state.means, m.lo, w, nb), top = 0;
+      for (var b = 0; b < nb; b++) top = Math.max(top, c[b] / k);
+      var mm = mean(state.means), ms = sampleSD(state.means);
+      var showC = state.curve && isFinite(ms) && ms > 0;
+      if (showC) top = Math.max(top, normalPdf(mm, mm, ms) * w);
+      top *= 1.05;
+      bars(svg, c, m.lo, w, top, Y0, Y1, "cx-means");
+      if (showC) {
+        var d = "";
+        for (var i = 0; i <= 300; i++) {
+          var x = m.lo + (m.hi - m.lo) * i / 300, y = normalPdf(x, mm, ms) * w / top * (Y1 - Y0);
+          d += (i ? "L" : "M") + sx(x).toFixed(1) + "," + (Y1 - y).toFixed(1);
+        }
+        svg.appendChild(el("path", { d: d, "class": "cx-curve" }));
+      }
+      var lx = sx(state.means[k - 1]);
+      svg.appendChild(el("line", { x1: lx.toFixed(1), y1: Y0 - 2, x2: lx.toFixed(1), y2: Y1, "class": "cx-last", "stroke-dasharray": "3 3" }));
+    }
+    xAxis(svg, Y1); muMark(svg, Y1);
+    svg.setAttribute("aria-label", k ? "Histogram of " + k + " sample means for samples of size " + state.n + ", centred at " + f2(mean(state.means)) + " with standard deviation " + f2(sampleSD(state.means)) + "." : "No sample means drawn yet.");
+  }
+
+  function run(times) {
+    var P = popOf(state.p);
+    for (var i = 0; i < times && state.means.length < MAXS; i++) {
+      var s = drawSample(P.v, P.idx, state.n, rng);
+      state.means.push(mean(s)); state.last = s;
+    }
+    render();
+  }
+
+  function render() {
+    var m = META[state.p], P = popOf(state.p), k = state.means.length;
+    document.getElementById("cxNv").textContent = String(state.n);
+    document.getElementById("cxMu").textContent = f2(P.mu) + " " + m.unit;
+    document.getElementById("cxSig").textContent = f2(P.sd) + " " + m.unit;
+    document.getElementById("cxCount").textContent = k ? fmt(k) : "—";
+    document.getElementById("cxLast").textContent = k ? f2(state.means[k - 1]) : "—";
+    document.getElementById("cxMm").textContent = k ? f2(mean(state.means)) : "—";
+    document.getElementById("cxMs").textContent = k > 1 ? f2(sampleSD(state.means)) : "—";
+    var tr = document.getElementById("cxTres");
+    tr.innerHTML = k ? "<b>" + fmt(countAbove(state.means, state.t)) + "</b> of " + fmt(k) + ", an estimate of <b>" + f3(countAbove(state.means, state.t) / k) + "</b>" : "";
+    var say = document.getElementById("cxSay");
+    if (!k) say.innerHTML = "Population: <b>" + m.name + "</b>. Sample size <b>n = " + state.n + "</b>. No samples drawn yet.";
+    else say.innerHTML = fmt(k) + " samples of <b>n = " + state.n + "</b>. Their means centre at <b>" + f2(mean(state.means)) + " " + m.unit +
+      "</b> (the population mean is " + f2(P.mu) + ") and vary with a standard deviation of <b>" + (k > 1 ? f2(sampleSD(state.means)) : "—") + " " + m.unit +
+      "</b> (the population's is " + f2(P.sd) + ").";
+    var v = document.getElementById("cxVerdict");
+    if (state.pred) {
+      var after = k - state.pred.start;
+      if (after >= 100) {
+        v.innerHTML = "You predicted <b>" + state.pred.shapeText + "</b>, centred at <b>" + state.pred.centre + "</b>. The " + fmt(after) + " sample means drawn since then centre at <b>" +
+          f2(mean(state.means.slice(state.pred.start))) + "</b>. Judge the shape yourself: tick the normal curve and compare.";
+      } else v.innerHTML = "Prediction locked for n = " + state.n + ". Draw at least 100 samples to compare." + (after > 0 ? " (" + after + " so far.)" : "");
+    } else v.textContent = "";
+    ["cxRun1", "cxRun100", "cxRun1000"].forEach(function (id) { document.getElementById(id).disabled = k >= MAXS; });
+    drawPop(); drawMeans();
+  }
+
+  function reset() { state.means = []; state.last = null; state.pred = null; render(); }
+  Array.prototype.forEach.call(document.querySelectorAll("#cxPop button"), function (b) {
+    b.addEventListener("click", function () {
+      state.p = b.getAttribute("data-p"); state.t = META[state.p].t;
+      document.getElementById("cxT").value = String(state.t);
+      Array.prototype.forEach.call(document.querySelectorAll("#cxPop button"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      reset();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#cxShape button"), function (b) {
+    b.addEventListener("click", function () {
+      state.shape = b.getAttribute("data-s");
+      Array.prototype.forEach.call(document.querySelectorAll("#cxShape button"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    });
+  });
+  document.getElementById("cxN").addEventListener("input", function (e) { state.n = parseInt(e.target.value, 10); reset(); });
+  document.getElementById("cxRun1").addEventListener("click", function () { run(1); });
+  document.getElementById("cxRun100").addEventListener("click", function () { run(100); });
+  document.getElementById("cxRun1000").addEventListener("click", function () { run(1000); });
+  document.getElementById("cxClear").addEventListener("click", function () { state.means = []; state.last = null; if (state.pred) state.pred.start = 0; render(); });
+  document.getElementById("cxCurve").addEventListener("change", function (e) { state.curve = e.target.checked; render(); });
+  document.getElementById("cxT").addEventListener("input", function (e) { var t = parseFloat(e.target.value); if (isFinite(t)) { state.t = t; render(); } });
+  document.getElementById("cxLock").addEventListener("click", function () {
+    var c = parseFloat(document.getElementById("cxPc").value);
+    if (!state.shape || !isFinite(c)) {
+      document.getElementById("cxVerdict").textContent = "Choose a shape and type a centre first — a prediction you did not write down is not a prediction.";
+      return;
+    }
+    var names = { like: "a shape like the population", less: "a shape in between", normal: "an approximately normal shape" };
+    /* the prediction is compared only with samples drawn after it was locked */
+    state.pred = { shapeText: names[state.shape], centre: c, start: state.means.length };
+    render();
+  });
+
+  /* opens on St Mary's right-skewed population with n = 5 and no samples drawn: the population is the
+     working state, and the activity is predict-then-draw, so no sample mean is on screen before the lock */
+  document.getElementById("cxT").value = String(state.t);
+  render();
+})();
+</script>
+
+</main>
+<script>window.COURSE_NAV={"kicker": "Session 12", "title": "Central Limit Theorem Explorer", "map": [{"label": "Course", "items": [{"href": "../index.html", "label": "Home", "current": false}, {"href": "../plan.html", "label": "The 20-hour plan", "current": false}]}, {"label": "Block A · Describing one variable", "items": [{"href": "../s01-tutor.html", "label": "Session 1 · Tutor", "current": false}, {"href": "../s01-student.html", "label": "Session 1 · Student", "current": false}, {"href": "../s01-test.html", "label": "Session 1 · Test", "current": false}, {"href": "../s02-tutor.html", "label": "Session 2 · Tutor", "current": false}, {"href": "../s02-student.html", "label": "Session 2 · Student", "current": false}, {"href": "../s02-test.html", "label": "Session 2 · Test", "current": false}, {"href": "../s03-tutor.html", "label": "Session 3 · Tutor", "current": false}, {"href": "../s03-student.html", "label": "Session 3 · Student", "current": false}, {"href": "../s03-test.html", "label": "Session 3 · Test", "current": false}]}, {"label": "Block B · Describing two variables", "items": [{"href": "../s04-tutor.html", "label": "Session 4 · Tutor", "current": false}, {"href": "../s04-student.html", "label": "Session 4 · Student", "current": false}, {"href": "../s04-test.html", "label": "Session 4 · Test", "current": false}, {"href": "../s05-tutor.html", "label": "Session 5 · Tutor", "current": false}, {"href": "../s05-student.html", "label": "Session 5 · Student", "current": false}, {"href": "../s05-test.html", "label": "Session 5 · Test", "current": false}]}, {"label": "Block C · Collecting data", "items": [{"href": "../s06-tutor.html", "label": "Session 6 · Tutor", "current": false}, {"href": "../s06-student.html", "label": "Session 6 · Student", "current": false}, {"href": "../s06-test.html", "label": "Session 6 · Test", "current": false}, {"href": "../s07-tutor.html", "label": "Session 7 · Tutor", "current": false}, {"href": "../s07-student.html", "label": "Session 7 · Student", "current": false}, {"href": "../s07-test.html", "label": "Session 7 · Test", "current": false}]}, {"label": "Block D · Probability and distributions", "items": [{"href": "../s08-tutor.html", "label": "Session 8 · Tutor", "current": false}, {"href": "../s08-student.html", "label": "Session 8 · Student", "current": false}, {"href": "../s08-test.html", "label": "Session 8 · Test", "current": false}, {"href": "../s09-tutor.html", "label": "Session 9 · Tutor", "current": false}, {"href": "../s09-student.html", "label": "Session 9 · Student", "current": false}, {"href": "../s09-test.html", "label": "Session 9 · Test", "current": false}, {"href": "../s10-tutor.html", "label": "Session 10 · Tutor", "current": false}, {"href": "../s10-student.html", "label": "Session 10 · Student", "current": false}, {"href": "../s10-test.html", "label": "Session 10 · Test", "current": false}, {"href": "../s11-tutor.html", "label": "Session 11 · Tutor", "current": false}, {"href": "../s11-student.html", "label": "Session 11 · Student", "current": false}, {"href": "../s11-test.html", "label": "Session 11 · Test", "current": false}, {"href": "../s12-tutor.html", "label": "Session 12 · Tutor", "current": false}, {"href": "../s12-student.html", "label": "Session 12 · Student", "current": false}, {"href": "../s12-test.html", "label": "Session 12 · Test", "current": false}]}, {"label": "Interactive", "items": [{"href": "../tools/unit1-explorer.html", "label": "Unit 1 Explorer", "current": false}, {"href": "../tools/boxplot-builder.html", "label": "Boxplot Builder", "current": false}, {"href": "../tools/guess-correlation.html", "label": "Guess the Correlation", "current": false}, {"href": "../tools/least-squares-fitter.html", "label": "Least-squares Fitter", "current": false}, {"href": "../tools/sampling-methods.html", "label": "Sampling Methods", "current": false}, {"href": "../tools/sampling-bias.html", "label": "Sampling Bias", "current": false}, {"href": "../tools/overbooking-simulation.html", "label": "Overbooking Simulation", "current": false}, {"href": "../tools/binomial-explorer.html", "label": "Binomial Explorer", "current": false}, {"href": "../tools/clt-explorer.html", "label": "CLT Explorer", "current": true}]}], "prev": {"href": "../tools/binomial-explorer.html", "label": "Binomial Explorer"}};</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

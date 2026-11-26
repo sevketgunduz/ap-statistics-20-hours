@@ -1,0 +1,98 @@
+<svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two histograms on the same horizontal scale from 20 to 135 pounds, each of 500 simulated sample means of monthly electricity bills. Samples of 4: means spread from about 27 to 130 pounds, peaked near 55 to 65 and skewed to the right. Samples of 40: means packed between about 52 and 86 pounds, peaked near 64 and close to symmetric." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; } .ink2 { fill: #4a5654; } .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; } .s0 { fill: #2a78d6; } .s1 { fill: #c4561d; } .acc { fill: #1a6b63; }
+  .axis { stroke: #c3c9c6; } .grid { stroke: #dcdfdd; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; } .ink2 { fill: #a5b0ad; } .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; } .s0 { fill: #3987e5; } .s1 { fill: #e0773f; } .acc { fill: #54b8ab; }
+    .axis { stroke: #3a4644; } .grid { stroke: #2a3533; }
+  }
+</style>
+<rect class="surf" x="0" y="0" width="760" height="420" fill="#ffffff"/>
+<text class="ink" x="30.0" y="30.0" font-size="15" text-anchor="start" font-weight="600" fill="#15201f">500 simulated sample means of monthly bills, two sample sizes</text>
+<text class="ink3" x="30.0" y="50.0" font-size="12" text-anchor="start" font-weight="400" fill="#6f7b79">Each bar is 5 pounds wide. Same horizontal scale in both panels.</text>
+<text class="ink" x="80.0" y="72.0" font-size="13" text-anchor="start" font-weight="600" fill="#15201f">Samples of n = 4</text>
+<line class="grid" x1="80" y1="200.0" x2="720" y2="200.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="204.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0</text>
+<line class="grid" x1="80" y1="176.0" x2="720" y2="176.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="180.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">50</text>
+<line class="grid" x1="80" y1="152.0" x2="720" y2="152.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="156.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">100</text>
+<line class="grid" x1="80" y1="128.0" x2="720" y2="128.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="132.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">150</text>
+<line class="grid" x1="80" y1="104.0" x2="720" y2="104.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="108.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">200</text>
+<line class="grid" x1="80" y1="80.0" x2="720" y2="80.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="84.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">250</text>
+<rect class="s0" x="108.3" y="199.5" width="26.8" height="0.5" fill="#2a78d6"/>
+<rect class="s0" x="136.2" y="197.6" width="26.8" height="2.4" fill="#2a78d6"/>
+<rect class="s0" x="164.0" y="192.3" width="26.8" height="7.7" fill="#2a78d6"/>
+<rect class="s0" x="191.8" y="188.5" width="26.8" height="11.5" fill="#2a78d6"/>
+<rect class="s0" x="219.6" y="182.7" width="26.8" height="17.3" fill="#2a78d6"/>
+<rect class="s0" x="247.5" y="175.5" width="26.8" height="24.5" fill="#2a78d6"/>
+<rect class="s0" x="275.3" y="159.7" width="26.8" height="40.3" fill="#2a78d6"/>
+<rect class="s0" x="303.1" y="171.2" width="26.8" height="28.8" fill="#2a78d6"/>
+<rect class="s0" x="330.9" y="176.5" width="26.8" height="23.5" fill="#2a78d6"/>
+<rect class="s0" x="358.8" y="179.4" width="26.8" height="20.6" fill="#2a78d6"/>
+<rect class="s0" x="386.6" y="176.0" width="26.8" height="24.0" fill="#2a78d6"/>
+<rect class="s0" x="414.4" y="184.2" width="26.8" height="15.8" fill="#2a78d6"/>
+<rect class="s0" x="442.2" y="191.4" width="26.8" height="8.6" fill="#2a78d6"/>
+<rect class="s0" x="470.1" y="193.3" width="26.8" height="6.7" fill="#2a78d6"/>
+<rect class="s0" x="497.9" y="197.6" width="26.8" height="2.4" fill="#2a78d6"/>
+<rect class="s0" x="525.7" y="197.6" width="26.8" height="2.4" fill="#2a78d6"/>
+<rect class="s0" x="553.5" y="199.0" width="26.8" height="1.0" fill="#2a78d6"/>
+<rect class="s0" x="581.4" y="199.5" width="26.8" height="0.5" fill="#2a78d6"/>
+<rect class="s0" x="609.2" y="199.0" width="26.8" height="1.0" fill="#2a78d6"/>
+<rect class="s0" x="664.8" y="199.5" width="26.8" height="0.5" fill="#2a78d6"/>
+<line class="axis" x1="80" y1="200" x2="720" y2="200" stroke="#c3c9c6" stroke-width="1"/>
+<text class="ink2" x="80.0" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">20</text>
+<text class="ink2" x="135.7" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">30</text>
+<text class="ink2" x="191.3" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">40</text>
+<text class="ink2" x="247.0" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">50</text>
+<text class="ink2" x="302.6" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">60</text>
+<text class="ink2" x="358.3" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">70</text>
+<text class="ink2" x="413.9" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">80</text>
+<text class="ink2" x="469.6" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">90</text>
+<text class="ink2" x="525.2" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">100</text>
+<text class="ink2" x="580.9" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">110</text>
+<text class="ink2" x="636.5" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">120</text>
+<text class="ink2" x="692.2" y="216.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">130</text>
+<text class="ink" x="80.0" y="237.0" font-size="13" text-anchor="start" font-weight="600" fill="#15201f">Samples of n = 40</text>
+<line class="grid" x1="80" y1="365.0" x2="720" y2="365.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="369.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0</text>
+<line class="grid" x1="80" y1="341.0" x2="720" y2="341.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="345.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">50</text>
+<line class="grid" x1="80" y1="317.0" x2="720" y2="317.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="321.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">100</text>
+<line class="grid" x1="80" y1="293.0" x2="720" y2="293.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="297.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">150</text>
+<line class="grid" x1="80" y1="269.0" x2="720" y2="269.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="273.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">200</text>
+<line class="grid" x1="80" y1="245.0" x2="720" y2="245.0" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="72.0" y="249.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">250</text>
+<rect class="s1" x="247.5" y="358.3" width="26.8" height="6.7" fill="#c4561d"/>
+<rect class="s1" x="275.3" y="327.1" width="26.8" height="37.9" fill="#c4561d"/>
+<rect class="s1" x="303.1" y="266.6" width="26.8" height="98.4" fill="#c4561d"/>
+<rect class="s1" x="330.9" y="292.0" width="26.8" height="73.0" fill="#c4561d"/>
+<rect class="s1" x="358.8" y="343.4" width="26.8" height="21.6" fill="#c4561d"/>
+<rect class="s1" x="386.6" y="363.6" width="26.8" height="1.4" fill="#c4561d"/>
+<rect class="s1" x="414.4" y="364.5" width="26.8" height="0.5" fill="#c4561d"/>
+<rect class="s1" x="442.2" y="364.5" width="26.8" height="0.5" fill="#c4561d"/>
+<line class="axis" x1="80" y1="365" x2="720" y2="365" stroke="#c3c9c6" stroke-width="1"/>
+<text class="ink2" x="80.0" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">20</text>
+<text class="ink2" x="135.7" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">30</text>
+<text class="ink2" x="191.3" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">40</text>
+<text class="ink2" x="247.0" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">50</text>
+<text class="ink2" x="302.6" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">60</text>
+<text class="ink2" x="358.3" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">70</text>
+<text class="ink2" x="413.9" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">80</text>
+<text class="ink2" x="469.6" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">90</text>
+<text class="ink2" x="525.2" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">100</text>
+<text class="ink2" x="580.9" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">110</text>
+<text class="ink2" x="636.5" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">120</text>
+<text class="ink2" x="692.2" y="381.0" font-size="11" text-anchor="middle" font-weight="400" fill="#4a5654">130</text>
+<text class="ink2" x="400.0" y="402.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">Sample mean bill (pounds)</text>
+<text class="ink" x="30.0" y="210.0" font-size="1" text-anchor="middle" font-weight="400" fill="#15201f"></text>
+<text class="ink3" x="22" y="210" font-size="11" text-anchor="middle" fill="#6f7b79" transform="rotate(-90 22 210)">Number of samples</text>
+</svg>
