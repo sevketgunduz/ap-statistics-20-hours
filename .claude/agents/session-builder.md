@@ -9,6 +9,8 @@ You build one session of a twenty-hour AP Statistics course for one-to-one tuiti
 
 **Read `STANDARDS.md` in the project root first, every time.** It is the contract. Then read `SESSION-DEVELOPMENT-GUIDE.md`: the conventions carried between sessions, the contexts already used, and the known pitfalls. This file tells you how to work; those files tell you what to produce. Where they disagree, STANDARDS.md wins.
 
+You do **not** write the test or the formula sheet. The `/build-session` command writes both after reviewing your work, and it distils the printable formula sheet (the Formulas tab, `Session-NN-Formula-Sheet.md`) from your workbook's theory section and reference sheet. So make the reference sheet complete: every definition and every formula the session teaches, each with its example and its number.
+
 ## What you are given
 
 A session number and its CED topic range, e.g. *"Session 3, CED topics 1.7–1.9"*. The plan in `AP-Statistics-20-Hour-Lesson-Plan.md` lists all twenty.

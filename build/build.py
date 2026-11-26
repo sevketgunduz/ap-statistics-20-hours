@@ -268,6 +268,9 @@ def nav_for(idx):
         nav["prev"] = {"href": href(FLAT[idx - 1]["out"]), "label": FLAT[idx - 1]["label"]}
     if idx < len(FLAT) - 1:
         nav["next"] = {"href": href(FLAT[idx + 1]["out"]), "label": FLAT[idx + 1]["label"]}
+    # a print button in the top bar: every formula sheet, or any item marked "printable"
+    if it.get("printable") or it.get("variant") == "formulas":
+        nav["print"] = True
     # tutor <-> student switch
     if it.get("session"):
         sibs = [o for o in FLAT if o.get("session") == it["session"]]

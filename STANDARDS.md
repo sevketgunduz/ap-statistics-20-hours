@@ -24,6 +24,8 @@ This is the contract every session must satisfy. Agree it once; then sessions 3�
   STANDARDS.md                 this file
   Session-NN-Tutoring-Document.md      authoring source (markdown + directives)
   Session-NN-Student-Workbook.md       authoring source
+  Session-NN-Formula-Sheet.md          printable definitions and formulas (the Formulas tab)
+  Session-NN-MC-Test.md                multiple-choice test
   figures/*.svg                generated diagrams, two variants per figure
   build/
     manifest.json              page order, titles, nav — the single source of truth
@@ -54,7 +56,8 @@ Supplied by `course.css` + `course.js`; authors write only the body.
 | **Tutor ↔ Student** | Segmented switch in the top bar on any page with a `session` number. |
 | **Theme** | Light/dark toggle, `d`. Persists. Respects the OS default when unset. |
 | **Expand all reveals** | `e` — opens or closes every `<details>` on the page at once. Useful when projecting. |
-| **Print** | Chrome, sidebar and simulation frames drop out; reveals print open. |
+| **Print** | Chrome, sidebar and simulation frames drop out; reveals print open; tables, formula boxes and notes do not split across pages. |
+| **Print button** | On every formula sheet (variant `formulas`) and any manifest item with `"printable": true`: a Print button in the top bar, and the key `p`. |
 
 Authors must not re-implement any of these, and must not add a second stylesheet.
 
@@ -264,4 +267,5 @@ Static output, relative paths, no build step needed at the host. Suitable for Gi
 - [ ] `manifest.json` updated; `build.py` clean
 - [ ] Homework marks total correctly; answer key complete with teacher notes
 - [ ] Reference sheet: every term has an example
+- [ ] Formula sheet written (`Session-NN-Formula-Sheet.md`, manifest `sNNf`, variant `formulas`), nothing on it new, Print button present
 - [ ] Removed-topics register updated if anything new surfaced

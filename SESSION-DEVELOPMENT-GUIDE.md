@@ -17,6 +17,7 @@ The command runs the whole sequence below for one session and stops before publi
 | 1. Scope | the command | the session's CED topics, from the plan, checked against the CED |
 | 2. Build the session | the `session-builder` agent | tutor script, workbook, figures, tool if earned, data registered |
 | 3. Review the session | the command | the checklist in *Reviewing a built session*, below |
+| 4a. Write the formula sheet | the command | `Session-NN-Formula-Sheet.md`, its manifest entry (the printable Formulas tab) |
 | 4. Write the test | the command | `Session-NN-MC-Test.md`, its figures, its manifest entry |
 | 5. Build and verify | the command | a clean `build.py`, links, nav, 400 px |
 | 6. Publish | you say "push" | one commit to `main`, which redeploys the site |
@@ -135,7 +136,29 @@ Before the test is written, check the session against this list. Every item is a
 6. **Headings.** *Questions N–M · Context* over the questions, *Answers N–M · Context* over the explanations. Answers are inside `<details>`.
 7. **Diagnosis.** A score table, then a table mapping each missed question to two **exact section headings** of the session: the *theory to reread* (a subsection of *Theory — …*) and *where it is applied* (the scenario or activity section). That is the order the session teaches in. Check every heading exists, by script.
 8. **Verification.** A script computes every number, recomputes each distractor from the error it represents, and checks that the answer letters are spread roughly evenly across A–E. Figures are rendered to PNG and inspected.
-9. **Manifest.** Entry `sNNx`, out `sNN-test.html`, variant `test`, topics `CED … · N questions`, placed after the session's student workbook.
+9. **Manifest.** Entry `sNNx`, out `sNN-test.html`, variant `test`, topics `CED … · N questions`, placed after the session's formula sheet.
+
+---
+
+## Writing the formula sheet
+
+`Session-10-Formula-Sheet.md` is the template. It is the student's one printable summary of the session, shown as the **Formulas** tab between Student and Test, with a Print button in the top bar.
+
+1. **Source.** Distil it from the finished workbook: the theory section and the reference sheet. It adds nothing. Every definition, formula, example and trap on it is already taught in the session; if something is missing from the session, fix the session, not the sheet.
+2. **Sections, in this order**, each an H2 with a distinct heading:
+   - a title line `# Session NN — Definitions and Formula Sheet`, a bold line `AP Statistics · Twenty-Hour Course · CED Topics … · one page to print and keep`, and one italic line naming the data the examples use;
+   - *Recalled from Session N*: only the earlier terms this session's rules are written in, as a table (term · definition · formula);
+   - the definitions, one bullet each, bold term, CED code, wording close to the CED's;
+   - the formulas, as a table (rule · formula · code), with any formula that holds only under a condition saying so in the rule column;
+   - worked lines from the session's own scenarios (not new contexts), showing each formula once with its number;
+   - the session's key distinction as a comparison table, where it has one;
+   - *Which rule is the question asking for?*: a table from the words in a question to the rule;
+   - the traps: the session's named errors, numbered, each with its wrong and right value.
+3. **Conventions.** The session's notation, rounding and wording exactly. Escape `|` inside table cells as `\|`. One amber `:::note` at most, for the one sentence to remember.
+4. **Not on the sheet.** No `:::yourturn`, `:::reveal`, `:::sim` or figures; no off-syllabus terms (§8); no homework answers.
+5. **Length.** About two printed A4 pages. Tables, formula boxes and notes do not split across pages, and headings stay with their text (`course.css` print rules).
+6. **Verification.** A script checks that every number on the sheet appears in the workbook or is recomputed; the build is clean; in the browser the tab order is Tutor · Student · Formulas · Test and the Print button is present.
+7. **Manifest.** Entry `sNNf`, label `Session NN · Formula sheet`, out `sNN-formulas.html`, src `Session-NN-Formula-Sheet.md`, variant `formulas`, title `Session NN Formula Sheet`, topics `CED …`, placed after the student workbook and before the test. The `formulas` variant is what adds the Print button and the `p` key; any other page can get them with `"printable": true`.
 
 ---
 

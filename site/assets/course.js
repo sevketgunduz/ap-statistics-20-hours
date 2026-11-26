@@ -57,6 +57,12 @@
       : "") +
     '<button class="tb-btn" id="navPrev" type="button" title="Previous (←)">←<span class="tb-hide-sm">Back</span></button>' +
     '<button class="tb-btn" id="navNext" type="button" title="Next (→)"><span class="tb-hide-sm">Next</span>→</button>' +
+    (NAV.print
+      ? '<button class="tb-btn" id="printBtn" type="button" aria-label="Print this page" title="Print (p)">' +
+          '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">' +
+          '<path d="M3.5 5V1.5h7V5"/><path d="M3.5 10H1.5V5h11v5h-2"/><rect x="3.5" y="8" width="7" height="4.5"/></svg>' +
+          '<span class="tb-hide-sm">Print</span></button>'
+      : "") +
     '<button class="tb-btn" id="themeBtn" type="button" title="Toggle theme (d)"></button>';
   body.insertBefore(bar, body.firstChild);
 
@@ -194,6 +200,10 @@
       : '<span class="empty"></span>');
   main.appendChild(pager);
 
+  /* ---- print button (formula sheets and other printable pages) ---- */
+  var pb = document.getElementById("printBtn");
+  if (pb) pb.addEventListener("click", function () { window.print(); });
+
   /* ---- theme button ---- */
   var tb = document.getElementById("themeBtn");
   function labelTheme() { tb.textContent = isDark() ? "Light" : "Dark"; }
@@ -212,6 +222,7 @@
     else if (e.key === "ArrowRight" && NAV.next) go(NAV.next.href);
     else if (e.key === "c") openSb(narrow() ? !body.classList.contains("sb-open") : body.classList.contains("sb-closed"));
     else if (e.key === "d") tb.click();
+    else if (e.key === "p" && pb) window.print();
     else if (e.key === "e") {           // expand/collapse every reveal on the page
       var ds = [].slice.call(main.querySelectorAll("details"));
       var anyClosed = ds.some(function (d) { return !d.open; });
