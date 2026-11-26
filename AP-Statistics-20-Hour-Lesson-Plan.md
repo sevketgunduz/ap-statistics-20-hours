@@ -168,7 +168,11 @@ Pairs sort twelve event pairs into independent, mutually exclusive, both, or nei
 
 #### Session 11 — Topics 2.8, 2.9, 2.10
 
-Random variables and their probability distributions. Expected value and standard deviation. Combining and transforming random variables. The binomial setting, and binomial mean and standard deviation.
+Random variables, and the probability distribution that lists every value with its probability. Cumulative probability distributions. Expected value and standard deviation as **parameters** of a distribution, and how to interpret each in context. The binomial setting and the justification it demands, the binomial probability formula, and binomial mean and standard deviation.
+
+> **What this session does not cover.** **Combining and transforming random variables** — the rules for the mean and variance of a sum or difference — has **zero occurrences** in the framework. Unit 2 runs 2.1 to 2.12 and contains no such topic; it belongs to the previous framework. Barron's still teaches it at pdf 287–288 and 5 Steps at pdf 160 and 174, so a student reading ahead will meet it; Princeton Review has already dropped it. It is on the removed-topics register and must not be presented as examinable.
+
+> **Why this is the longest session in the course.** The CED allots **two class periods each** to 2.8, 2.9 and 2.10 — six in all, against four for Session 9 and four for Session 10. The three topics carry **eight learning objectives** (2.8.A, 2.9.A, 2.9.B, 2.10.A–E) and about fifteen essential-knowledge statements, where Session 10 had five. Nothing is cut: §0.6 forbids deferring content to homework for time.
 
 **Activity — Predict and Confirm [CED]**
 Before running a class simulation, students predict with a neighbour what values the distribution will take and how often — for instance a binomial setting with *p* = 0.5 and *n* = 16 over 20 trials. Then run it and compare against the prediction.

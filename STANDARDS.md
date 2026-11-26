@@ -237,6 +237,7 @@ Absent from the CED effective Fall 2026, still taught by the prep books. Never p
 | Influential points / leverage as formal terms | pdf 186–191 | Ch. 4 | 105 |
 | The Investigative Task (FRQ 6) | pdf 512–535 | 77–84 | 5S20 Ch. 14 |
 | Cumulative frequency plots (ogives) | ~12 pages | — | in passing |
+| Combining and transforming random variables | pdf 287–288 | — | 160, 174 |
 
 Add a row whenever a new one is found; never remove one without re-checking the CED.
 

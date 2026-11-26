@@ -1,0 +1,104 @@
+<svg viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar graph of the binomial distribution with n equals 12 and p equals 0.100. The probabilities of 0 to 6 missed appointments are 0.282, 0.377, 0.230, 0.085, 0.021, 0.004 and 0.000. The mean 1.20 is marked and the interval 0.16 to 2.24 is shaded." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="376.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">St Mary's: X = patients who miss, among 12 booked, with n = 12 and p = 0.100</text>
+<line class="axis" x1="96.0" y1="262.0" x2="712.0" y2="262.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="266.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="96.0" y1="216.5" x2="712.0" y2="216.5" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="220.5" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="96.0" y1="171.0" x2="712.0" y2="171.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="175.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="96.0" y1="125.5" x2="712.0" y2="125.5" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="129.5" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<line class="grid" x1="96.0" y1="80.0" x2="712.0" y2="80.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="84.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.4</text>
+<text class="ink3" transform="translate(50.0,171.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X = x)</text>
+<rect class="band" x="154.1" y="78.0" width="182.9" height="184.0" fill="#eef1ef" rx="2"/>
+<rect class="s1" x="112.7" y="133.5" width="54.6" height="128.5" fill="#eb6834" rx="2"/>
+<rect class="s1" x="200.7" y="90.7" width="54.6" height="171.3" fill="#eb6834" rx="2"/>
+<rect class="s1" x="288.7" y="157.3" width="54.6" height="104.7" fill="#eb6834" rx="2"/>
+<rect class="s1" x="376.7" y="223.2" width="54.6" height="38.8" fill="#eb6834" rx="2"/>
+<rect class="s1" x="464.7" y="252.3" width="54.6" height="9.7" fill="#eb6834" rx="2"/>
+<rect class="s1" x="552.7" y="260.3" width="54.6" height="1.7" fill="#eb6834" rx="2"/>
+<rect class="s1" x="640.7" y="261.8" width="54.6" height="0.2" fill="#eb6834" rx="2"/>
+<text class="ink2" x="140.0" y="127.5" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.282</text>
+<text class="ink" x="140.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<text class="ink2" x="228.0" y="84.7" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.377</text>
+<text class="ink" x="228.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="316.0" y="151.3" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.230</text>
+<text class="ink" x="316.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="404.0" y="217.2" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.085</text>
+<text class="ink" x="404.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<text class="ink2" x="492.0" y="246.3" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.021</text>
+<text class="ink" x="492.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<text class="ink2" x="580.0" y="254.3" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.004</text>
+<text class="ink" x="580.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">5</text>
+<text class="ink2" x="668.0" y="255.8" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.000</text>
+<text class="ink" x="668.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">6</text>
+<polygon class="amb" points="245.6,262.0 239.6,273.0 251.6,273.0" fill="#7d5a11"/>
+<polygon class="amb" points="514.0,59.0 509.0,68.0 519.0,68.0" fill="#7d5a11"/>
+<text class="amb" x="524.0" y="68.0" font-size="12" font-weight="700" text-anchor="start" fill="#7d5a11">μ = np = 1.20 patients</text>
+<text class="ink3" x="404.0" y="312.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, patients who miss</text>
+<line class="kamb" x1="154.1" y1="326.0" x2="337.1" y2="326.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="154.1" y1="322.0" x2="154.1" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="337.1" y1="322.0" x2="337.1" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<text class="amb" x="245.6" y="346.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">μ ± σ = 1.20 ± 1.04, from 0.16 to 2.24 patients</text>
+<text class="ink3" x="712.0" y="26.0" font-size="11" font-weight="500" text-anchor="end" fill="#6f7b79">x = 7 to 12 are each below 0.0005</text>
+</svg>

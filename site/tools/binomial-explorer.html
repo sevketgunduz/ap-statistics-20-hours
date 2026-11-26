@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binomial Explorer · AP Statistics in Twenty Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,600;0,700;1,600&display=swap">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main class="page page--wide">
+<style>.page{max-width:none;padding-inline:0}.page .wrap{max-width:62rem}</style><style>
+  /* Binomial Explorer. Scoped bx- classes; colours are course.css tokens only. */
+  .bx-wrap{max-width:62rem;margin-inline:auto;padding:30px 24px 48px}
+  @media(max-width:520px){.bx-wrap{padding-inline:14px}}
+  .bx-eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500;margin:0 0 8px}
+  .bx-wrap h1{margin:0 0 10px}
+  .bx-lede{max-width:66ch;color:var(--ink-2);margin:0 0 20px}
+  .bx-tool{background:var(--surface);border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+  .bx-controls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:flex-end;padding:16px 20px;background:var(--surface-2);border-bottom:1px solid var(--rule)}
+  .bx-ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .bx-lbl{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+  .bx-ctl input[type=range]{width:200px;max-width:58vw;accent-color:var(--accent)}
+  .bx-val{font-family:var(--f-mono);font-size:1rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+  .bx-seg{display:flex;border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden;flex-wrap:wrap}
+  .bx-seg button{appearance:none;border:0;background:var(--surface);color:var(--ink-2);cursor:pointer;font-family:var(--f-body);font-size:.82rem;font-weight:600;padding:8px 12px}
+  .bx-seg button+button{border-left:1px solid var(--rule-strong)}
+  .bx-seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .bx-btns{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--rule)}
+  .bx-btn{appearance:none;font-family:var(--f-body);font-size:.88rem;font-weight:600;cursor:pointer;padding:9px 15px;border-radius:3px;border:1px solid var(--accent);background:transparent;color:var(--accent)}
+  .bx-btn:hover{background:var(--accent-soft)}
+  .bx-btn.bx-primary{background:var(--accent);color:#fff}
+  .bx-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .bx-chart{padding:12px 16px 6px}
+  .bx-chart svg{display:block;width:100%;height:auto}
+  .bx-key{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 20px 10px;font-size:.82rem;color:var(--ink-2)}
+  .bx-key span{display:flex;align-items:center;gap:6px}
+  .bx-sw{width:13px;height:13px;border-radius:2px;display:inline-block}
+  .bx-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:0;border-top:1px solid var(--rule)}
+  .bx-left{padding:14px 20px 18px;border-right:1px solid var(--rule)}
+  .bx-right{padding:14px 20px 18px;display:flex;flex-direction:column;gap:12px}
+  .bx-read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:1px solid var(--rule);border-radius:3px}
+  .bx-stat{padding:8px 11px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .bx-stat:nth-child(2n){border-right:0}
+  .bx-stat dt{font-family:var(--f-mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+  .bx-stat dd{margin:0;font-family:var(--f-mono);font-size:1.02rem;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .bx-say{margin:0;font-size:.93rem;color:var(--ink-2);min-height:3.2em}
+  .bx-say b{color:var(--ink)}
+  .bx-pred{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+  .bx-pred input[type=number]{width:92px;font-family:var(--f-mono);font-size:.95rem;padding:6px 8px;border:1px solid var(--rule-strong);border-radius:3px;background:var(--surface);color:var(--ink)}
+  .bx-show{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--ink-2)}
+  .bx-show input{accent-color:var(--accent);width:16px;height:16px}
+  .bx-table{width:100%;border-collapse:collapse;font-size:.84rem;table-layout:fixed}
+  .bx-table th,.bx-table td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+  .bx-table th{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600;vertical-align:bottom;white-space:normal;overflow-wrap:anywhere}
+  .bx-table td{font-family:var(--f-mono);color:var(--ink)}
+  .bx-table tr.bx-ev td{background:var(--accent-soft);font-weight:600}
+  .bx-table tr.bx-tot td{border-top:2px solid var(--rule-strong);font-weight:600}
+  .bx-scroll{max-height:252px;overflow:auto}
+  .bx-notes{display:grid;gap:12px;margin-top:18px;max-width:70ch}
+  .bx-note{border-radius:3px;padding:13px 17px}
+  .bx-note .bx-nl{display:block;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+  .bx-note p{margin:0;font-size:.92rem;color:var(--ink-2)}
+  .bx-note strong{color:var(--ink)}
+  .bx-note.teal{background:var(--accent-soft);border:1px solid var(--accent)} .bx-note.teal .bx-nl{color:var(--accent-deep)}
+  .bx-note.amber{background:var(--amber-soft);border:1px solid var(--amber-rule)} .bx-note.amber .bx-nl{color:var(--amber)}
+  @media(max-width:520px){.bx-table{font-size:.78rem}.bx-left,.bx-right,.bx-chart{padding-inline:10px}}
+  /* svg marks */
+  .bx-t{fill:var(--ink-3);font-size:11px;font-family:var(--f-body)}
+  .bx-tk{fill:var(--ink-2);font-size:11.5px;font-family:var(--f-body);font-weight:600}
+  .bx-axis{stroke:var(--rule-strong)} .bx-grid{stroke:var(--rule)}
+  .bx-exact{fill:var(--s1)} .bx-exact-ev{fill:var(--s1);stroke:var(--ink);stroke-width:1.2}
+  .bx-sim{fill:var(--s4)}
+  .bx-mu{stroke:var(--amber);stroke-width:1.6}
+  .bx-mut{fill:var(--amber);font-size:11.5px;font-family:var(--f-body);font-weight:700}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="bx-wrap">
+  <p class="bx-eyebrow">AP Statistics &middot; Session 11 &middot; CED 2.10</p>
+  <h1>Binomial Explorer</h1>
+  <p class="bx-lede">A binomial random variable counts the <b>successes</b> in <b>n</b> independent trials, each with the same probability of success <b>p</b>. Set <i>n</i> and <i>p</i>, predict what the distribution will look like and how often your chosen event will happen, then run trials and compare. The chart shows two sets of bars side by side: the <b>exact</b> probabilities from the binomial probability function, and the <b>relative frequencies</b> your simulated trials produced. The key under the chart says which colour is which.</p>
+
+  <div class="bx-tool">
+    <div class="bx-controls">
+      <div class="bx-ctl">
+        <label class="bx-lbl" for="bxN">Trials in one observation, n</label>
+        <input type="range" id="bxN" min="1" max="30" step="1" value="16">
+        <span class="bx-val" id="bxNv">16</span>
+      </div>
+      <div class="bx-ctl">
+        <label class="bx-lbl" for="bxP">Probability of success, p</label>
+        <input type="range" id="bxP" min="5" max="95" step="5" value="50">
+        <span class="bx-val" id="bxPv">0.50</span>
+      </div>
+      <div class="bx-ctl">
+        <span class="bx-lbl" id="bxEvLbl">Event to estimate</span>
+        <div class="bx-seg" role="group" aria-labelledby="bxEvLbl" id="bxEv">
+          <button type="button" data-e="eq" aria-pressed="false">X = k</button>
+          <button type="button" data-e="ge" aria-pressed="true">X &ge; k</button>
+          <button type="button" data-e="le" aria-pressed="false">X &le; k</button>
+        </div>
+      </div>
+      <div class="bx-ctl">
+        <label class="bx-lbl" for="bxK">The value k</label>
+        <input type="range" id="bxK" min="0" max="16" step="1" value="10">
+        <span class="bx-val" id="bxKv">10</span>
+      </div>
+    </div>
+
+    <div class="bx-btns">
+      <button type="button" class="bx-btn bx-primary" id="bxRun1">Run 1 trial</button>
+      <button type="button" class="bx-btn" id="bxRun20">Run 20 trials</button>
+      <button type="button" class="bx-btn" id="bxRun100">Run 100 trials</button>
+      <button type="button" class="bx-btn" id="bxRun1000">Run 1,000 trials</button>
+      <button type="button" class="bx-btn" id="bxClear">Clear the trials</button>
+    </div>
+
+    <div class="bx-chart">
+      <svg id="bxChart" viewBox="0 0 660 300" role="img" aria-label="Binomial distribution"></svg>
+    </div>
+    <div class="bx-key">
+      <span><i class="bx-sw" style="background:var(--s1)"></i> exact probability P(X = x)</span>
+      <span><i class="bx-sw" style="background:var(--s4)"></i> relative frequency in the simulated trials</span>
+      <span><i class="bx-sw" style="background:var(--amber)"></i> the mean, &mu; = np</span>
+    </div>
+
+    <div class="bx-main">
+      <div class="bx-left">
+        <span class="bx-lbl">Predict first, then confirm</span>
+        <p class="bx-say" id="bxPredSay">Before you run anything: which value of X do you think is the most likely, and in how many of 20 trials do you expect your event to happen? Write both down, type them in, and press <b>Lock my prediction</b>.</p>
+        <div class="bx-pred">
+          <div class="bx-ctl">
+            <label class="bx-lbl" for="bxPv1">Most likely value of X</label>
+            <input type="number" id="bxPv1" min="0" max="30" step="1">
+          </div>
+          <div class="bx-ctl">
+            <label class="bx-lbl" for="bxPv2">Event in how many of 20?</label>
+            <input type="number" id="bxPv2" min="0" max="20" step="1">
+          </div>
+          <button type="button" class="bx-btn" id="bxLock">Lock my prediction</button>
+        </div>
+        <p class="bx-say" id="bxVerdict" aria-live="polite"></p>
+      </div>
+      <div class="bx-right">
+        <dl class="bx-read">
+          <div class="bx-stat"><dt>Mean, &mu; = np</dt><dd id="bxMu">&mdash;</dd></div>
+          <div class="bx-stat"><dt>SD, &sigma; = &radic;(np(1&minus;p))</dt><dd id="bxSd">&mdash;</dd></div>
+          <div class="bx-stat"><dt>Trials run</dt><dd id="bxTrials">&mdash;</dd></div>
+          <div class="bx-stat"><dt>Event happened</dt><dd id="bxCount">&mdash;</dd></div>
+          <div class="bx-stat"><dt>Estimate from the trials</dt><dd id="bxEst">&mdash;</dd></div>
+          <div class="bx-stat"><dt>Exact probability</dt><dd id="bxExact">hidden</dd></div>
+        </dl>
+        <label class="bx-show"><input type="checkbox" id="bxShow"> Show the exact probability of the event</label>
+        <p class="bx-say" id="bxSay" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="bx-scroll">
+      <table class="bx-table" aria-label="Exact probabilities and simulated relative frequencies">
+        <thead><tr><th>x</th><th>Exact P(X = x)</th><th>Trials with this x</th><th>Relative frequency</th></tr></thead>
+        <tbody id="bxRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bx-notes">
+    <div class="bx-note teal"><span class="bx-nl">Start here: predict and confirm</span>
+      <p>The tool opens at <strong>n = 16, p = 0.5</strong>, the course description's own example, with the event <strong>X &ge; 10</strong>. Predict the most likely value and how often the event will happen in 20 trials, lock the prediction, then press <strong>Run 20 trials</strong>. Compare. Then run 1,000 more and watch the pale bars settle onto the coloured ones.</p></div>
+    <div class="bx-note amber"><span class="bx-nl">What twenty trials cannot do</span>
+      <p>Twenty trials place the centre and the spread reliably enough to recognise. They do <strong>not</strong> estimate a tail probability well: with X &ge; 10 the exact answer is 0.227, and runs of 20 trials routinely return 0.10 or 0.35. An estimate from a simulation is an estimate, and more trials make it better &mdash; that is the law of large numbers from Session 8, not a promise about any one run.</p></div>
+    <div class="bx-note teal"><span class="bx-nl">Then move the sliders</span>
+      <p>Hold n at 16 and drag <strong>p</strong>: the distribution slides along and &mu; = np follows it exactly, while &sigma; is largest at p = 0.5 and shrinks towards either end. Hold p at 0.2 and drag <strong>n</strong>: the distribution starts strongly right-skewed and becomes more symmetric as n grows. Both facts are in the two formulas, and neither is obvious from them.</p></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* STATS-BEGIN : pure functions, extracted and unit-tested in Node */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  /* n choose x, built multiplicatively so it stays exact for the n this tool allows */
+  function choose(n, x) {
+    if (x < 0 || x > n) return 0;
+    var r = 1;
+    for (var i = 1; i <= x; i++) r = r * (n - x + i) / i;
+    return Math.round(r);
+  }
+  /* The binomial probability function, CED 2.10.E.1 */
+  function binomProb(n, x, p) {
+    if (x < 0 || x > n) return 0;
+    return choose(n, x) * Math.pow(p, x) * Math.pow(1 - p, n - x);
+  }
+  function binomDist(n, p) {
+    var out = [];
+    for (var x = 0; x <= n; x++) out.push(binomProb(n, x, p));
+    return out;
+  }
+  /* CED 2.10.B.1 */
+  function binomMean(n, p) { return n * p; }
+  function binomSD(n, p) { return Math.sqrt(n * p * (1 - p)); }
+  /* The mean and standard deviation of any discrete distribution, CED 2.9.A.2 and 2.9.A.3 */
+  function distMean(values, probs) {
+    var m = 0;
+    for (var i = 0; i < values.length; i++) m += values[i] * probs[i];
+    return m;
+  }
+  function distSD(values, probs) {
+    var m = distMean(values, probs), v = 0;
+    for (var i = 0; i < values.length; i++) v += (values[i] - m) * (values[i] - m) * probs[i];
+    return Math.sqrt(v);
+  }
+  function inEvent(x, ev, k) {
+    if (ev === "eq") return x === k;
+    if (ev === "ge") return x >= k;
+    return x <= k;
+  }
+  /* Exact probability of the chosen event, from the distribution */
+  function eventProb(n, p, ev, k) {
+    var t = 0;
+    for (var x = 0; x <= n; x++) if (inEvent(x, ev, k)) t += binomProb(n, x, p);
+    return t;
+  }
+  /* One observation of X: n independent trials, each a success with probability p */
+  function oneObservation(n, p, rng) {
+    var s = 0;
+    for (var i = 0; i < n; i++) if (rng() < p) s++;
+    return s;
+  }
+  /* Counts of each value of X over the simulated observations */
+  function tally(obs, n) {
+    var c = []; for (var x = 0; x <= n; x++) c.push(0);
+    for (var i = 0; i < obs.length; i++) c[obs[i]]++;
+    return c;
+  }
+  function eventCount(obs, ev, k) {
+    var t = 0;
+    for (var i = 0; i < obs.length; i++) if (inEvent(obs[i], ev, k)) t++;
+    return t;
+  }
+  /* CED 2.10.D.1: the estimate of a probability from simulated data */
+  function estimate(obs, ev, k) { return obs.length ? eventCount(obs, ev, k) / obs.length : NaN; }
+  /* STATS-END */
+
+  if (typeof document === "undefined") return;
+
+  var NS = "http://www.w3.org/2000/svg";
+  var rng = mulberry32((Date.now() ^ 0x5eed11) >>> 0);
+  var MAXT = 20000;
+  var state = { n: 16, p: 0.5, ev: "ge", k: 10, obs: [], show: false, pred: null };
+  var EVTXT = { eq: "X = ", ge: "X ≥ ", le: "X ≤ " };
+
+  function el(t, a) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function txt(x, y, s, cls, anchor) { var t = el("text", { x: x, y: y, "class": cls, "text-anchor": anchor || "middle" }); t.textContent = s; return t; }
+  function f3(v) { return isFinite(v) ? v.toFixed(3) : "—"; }
+  function f2(v) { return isFinite(v) ? v.toFixed(2) : "—"; }
+  function fmt(v) { return v.toLocaleString("en-GB"); }
+  function evName() { return EVTXT[state.ev] + state.k; }
+
+  function run(m) {
+    for (var i = 0; i < m && state.obs.length < MAXT; i++) state.obs.push(oneObservation(state.n, state.p, rng));
+    render();
+  }
+
+  var X0 = 48, X1 = 648, Y0 = 18, Y1 = 246;
+  function drawChart() {
+    var svg = document.getElementById("bxChart");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var n = state.n, dist = binomDist(n, state.p), cnt = tally(state.obs, n), m = state.obs.length;
+    var top = 0;
+    for (var x = 0; x <= n; x++) {
+      if (dist[x] > top) top = dist[x];
+      if (m && cnt[x] / m > top) top = cnt[x] / m;
+    }
+    top = Math.min(1, Math.ceil(top * 10 + 0.001) / 10);
+    var step = (X1 - X0) / (n + 1), bw = Math.max(2, step * 0.36);
+    function sx(x) { return X0 + step * (x + 0.5); }
+    function sy(v) { return Y1 - v / top * (Y1 - Y0); }
+    for (var g = 0; g <= 10; g++) {
+      var val = top * g / 10;
+      if (g % 2) continue;
+      svg.appendChild(el("line", { x1: X0, y1: sy(val), x2: X1, y2: sy(val), "class": g === 0 ? "bx-axis" : "bx-grid", "stroke-width": 1 }));
+      svg.appendChild(txt(X0 - 6, sy(val) + 4, val.toFixed(2), "bx-t", "end"));
+    }
+    var lab = n > 20 ? 2 : 1;
+    for (var x2 = 0; x2 <= n; x2++) {
+      var ex = dist[x2], h1 = (Y1 - sy(ex));
+      svg.appendChild(el("rect", { x: (sx(x2) - bw - 1).toFixed(1), y: sy(ex).toFixed(1), width: bw.toFixed(1), height: Math.max(0, h1).toFixed(1), rx: 1.5, "class": inEvent(x2, state.ev, state.k) ? "bx-exact-ev" : "bx-exact" }));
+      if (m) {
+        var rf = cnt[x2] / m;
+        if (rf > 0) svg.appendChild(el("rect", { x: (sx(x2) + 1).toFixed(1), y: sy(rf).toFixed(1), width: bw.toFixed(1), height: (Y1 - sy(rf)).toFixed(1), rx: 1.5, "class": "bx-sim" }));
+      }
+      if (x2 % lab === 0) svg.appendChild(txt(sx(x2), Y1 + 16, String(x2), "bx-tk"));
+    }
+    var mu = binomMean(n, state.p);
+    svg.appendChild(el("line", { x1: sx(mu).toFixed(1), y1: Y1, x2: sx(mu).toFixed(1), y2: Y1 + 9, "class": "bx-mu" }));
+    svg.appendChild(el("polygon", { points: (sx(mu)).toFixed(1) + "," + Y1 + " " + (sx(mu) - 5).toFixed(1) + "," + (Y1 + 9) + " " + (sx(mu) + 5).toFixed(1) + "," + (Y1 + 9), fill: "var(--amber)" }));
+    svg.appendChild(txt((X0 + X1) / 2, Y1 + 38, "x, the number of successes in " + n + " trials", "bx-t"));
+    svg.appendChild(txt(X1, Y1 + 38, "μ = " + f2(mu) + ", σ = " + f2(binomSD(n, state.p)), "bx-mut", "end"));
+    svg.setAttribute("aria-label", "Binomial distribution with n = " + n + " and p = " + state.p.toFixed(2) +
+      ". Mean " + f2(mu) + ", standard deviation " + f2(binomSD(n, state.p)) +
+      (m ? ", with the relative frequencies of " + m + " simulated trials beside each exact probability." : ", with no trials run yet."));
+  }
+
+  function render() {
+    var n = state.n, p = state.p, dist = binomDist(n, p), cnt = tally(state.obs, n), m = state.obs.length;
+    document.getElementById("bxNv").textContent = String(n);
+    document.getElementById("bxPv").textContent = p.toFixed(2);
+    document.getElementById("bxKv").textContent = String(state.k);
+    document.getElementById("bxMu").textContent = f2(binomMean(n, p));
+    document.getElementById("bxSd").textContent = f2(binomSD(n, p));
+    document.getElementById("bxTrials").textContent = m ? fmt(m) : "—";
+    document.getElementById("bxCount").textContent = m ? fmt(eventCount(state.obs, state.ev, state.k)) : "—";
+    document.getElementById("bxEst").textContent = m ? f3(estimate(state.obs, state.ev, state.k)) : "—";
+    var ex = eventProb(n, p, state.ev, state.k);
+    document.getElementById("bxExact").textContent = state.show ? f3(ex) : "hidden";
+    var say = document.getElementById("bxSay");
+    if (!m) {
+      say.innerHTML = "No trials yet. The event is <b>" + evName() + "</b>; the exact probability is waiting behind the checkbox.";
+    } else {
+      say.innerHTML = "In <b>" + fmt(m) + "</b> trials the event <b>" + evName() + "</b> happened <b>" +
+        fmt(eventCount(state.obs, state.ev, state.k)) + "</b> times, so the simulation estimates its probability as <b>" +
+        f3(estimate(state.obs, state.ev, state.k)) + "</b>" +
+        (state.show ? ", against the exact <b>" + f3(ex) + "</b> from the binomial probability function." : ". Tick the box when you have committed to a prediction.");
+    }
+    var v = document.getElementById("bxVerdict");
+    var after = state.pred ? state.obs.slice(state.pred.start, state.pred.start + 20) : [];
+    if (state.pred && after.length) {
+      var best = 0;
+      for (var x = 1; x <= n; x++) if (dist[x] > dist[best]) best = x;
+      v.innerHTML = "You predicted the most likely value <b>" + state.pred.mode + "</b> (the exact distribution's is <b>" + best +
+        "</b>) and <b>" + state.pred.count + "</b> of 20 trials in the event (" +
+        "the exact probability gives <b>" + (20 * ex).toFixed(1) + "</b> on average, and " +
+        (after.length < 20 ? "the " + after.length + " trial" + (after.length === 1 ? "" : "s") + " run since you locked gave <b>"
+                           : "your first 20 trials after locking gave <b>") +
+        eventCount(after, state.ev, state.k) + "</b>" + (after.length < 20 ? " so far" : "") + ").";
+    } else if (state.pred) {
+      v.innerHTML = "Prediction locked. Now run 20 trials.";
+    } else v.textContent = "";
+    var tb = document.getElementById("bxRows");
+    tb.innerHTML = "";
+    for (var x3 = 0; x3 <= n; x3++) {
+      var tr = document.createElement("tr");
+      if (inEvent(x3, state.ev, state.k)) tr.className = "bx-ev";
+      tr.innerHTML = "<td>" + x3 + "</td><td>" + f3(dist[x3]) + "</td><td>" + (m ? fmt(cnt[x3]) : "—") +
+        "</td><td>" + (m ? f3(cnt[x3] / m) : "—") + "</td>";
+      tb.appendChild(tr);
+    }
+    var tot = document.createElement("tr"); tot.className = "bx-tot";
+    tot.innerHTML = "<td>Total</td><td>1.000</td><td>" + (m ? fmt(m) : "—") + "</td><td>" + (m ? "1.000" : "—") + "</td>";
+    tb.appendChild(tot);
+    ["bxRun1", "bxRun20", "bxRun100", "bxRun1000"].forEach(function (id) { document.getElementById(id).disabled = m >= MAXT; });
+    drawChart();
+  }
+
+  function setK() {
+    var kIn = document.getElementById("bxK");
+    kIn.max = String(state.n);
+    if (state.k > state.n) state.k = state.n;
+    kIn.value = String(state.k);
+  }
+  document.getElementById("bxN").addEventListener("input", function (e) {
+    state.n = parseInt(e.target.value, 10); state.obs = []; state.pred = null; setK(); render();
+  });
+  document.getElementById("bxP").addEventListener("input", function (e) {
+    state.p = parseInt(e.target.value, 10) / 100; state.obs = []; state.pred = null; render();
+  });
+  document.getElementById("bxK").addEventListener("input", function (e) {
+    state.k = parseInt(e.target.value, 10); render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#bxEv button"), function (b) {
+    b.addEventListener("click", function () {
+      state.ev = b.getAttribute("data-e");
+      Array.prototype.forEach.call(document.querySelectorAll("#bxEv button"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+  document.getElementById("bxRun1").addEventListener("click", function () { run(1); });
+  document.getElementById("bxRun20").addEventListener("click", function () { run(20); });
+  document.getElementById("bxRun100").addEventListener("click", function () { run(100); });
+  document.getElementById("bxRun1000").addEventListener("click", function () { run(1000); });
+  document.getElementById("bxClear").addEventListener("click", function () {
+    state.obs = []; if (state.pred) state.pred.start = 0; render();
+  });
+  document.getElementById("bxShow").addEventListener("change", function (e) { state.show = e.target.checked; render(); });
+  document.getElementById("bxLock").addEventListener("click", function () {
+    var a = parseInt(document.getElementById("bxPv1").value, 10),
+        b = parseInt(document.getElementById("bxPv2").value, 10);
+    if (isNaN(a) || isNaN(b)) {
+      document.getElementById("bxVerdict").textContent = "Type both numbers first — a prediction you did not write down is not a prediction.";
+      return;
+    }
+    /* the prediction is scored only against trials run after it was locked */
+    state.pred = { mode: a, count: b, start: state.obs.length };
+    render();
+  });
+
+  /* opens on the course description's own example with the exact distribution drawn and no trials
+     run: the activity is predict-then-run, so no simulated result may be on screen before the lock */
+  setK();
+  render();
+})();
+</script>
+
+</main>
+<script>window.COURSE_NAV={"kicker": "Session 11", "title": "Binomial Explorer", "map": [{"label": "Course", "items": [{"href": "../index.html", "label": "Home", "current": false}, {"href": "../plan.html", "label": "The 20-hour plan", "current": false}]}, {"label": "Block A · Describing one variable", "items": [{"href": "../s01-tutor.html", "label": "Session 1 · Tutor", "current": false}, {"href": "../s01-student.html", "label": "Session 1 · Student", "current": false}, {"href": "../s01-test.html", "label": "Session 1 · Test", "current": false}, {"href": "../s02-tutor.html", "label": "Session 2 · Tutor", "current": false}, {"href": "../s02-student.html", "label": "Session 2 · Student", "current": false}, {"href": "../s02-test.html", "label": "Session 2 · Test", "current": false}, {"href": "../s03-tutor.html", "label": "Session 3 · Tutor", "current": false}, {"href": "../s03-student.html", "label": "Session 3 · Student", "current": false}, {"href": "../s03-test.html", "label": "Session 3 · Test", "current": false}]}, {"label": "Block B · Describing two variables", "items": [{"href": "../s04-tutor.html", "label": "Session 4 · Tutor", "current": false}, {"href": "../s04-student.html", "label": "Session 4 · Student", "current": false}, {"href": "../s04-test.html", "label": "Session 4 · Test", "current": false}, {"href": "../s05-tutor.html", "label": "Session 5 · Tutor", "current": false}, {"href": "../s05-student.html", "label": "Session 5 · Student", "current": false}, {"href": "../s05-test.html", "label": "Session 5 · Test", "current": false}]}, {"label": "Block C · Collecting data", "items": [{"href": "../s06-tutor.html", "label": "Session 6 · Tutor", "current": false}, {"href": "../s06-student.html", "label": "Session 6 · Student", "current": false}, {"href": "../s06-test.html", "label": "Session 6 · Test", "current": false}, {"href": "../s07-tutor.html", "label": "Session 7 · Tutor", "current": false}, {"href": "../s07-student.html", "label": "Session 7 · Student", "current": false}, {"href": "../s07-test.html", "label": "Session 7 · Test", "current": false}]}, {"label": "Block D · Probability and distributions", "items": [{"href": "../s08-tutor.html", "label": "Session 8 · Tutor", "current": false}, {"href": "../s08-student.html", "label": "Session 8 · Student", "current": false}, {"href": "../s08-test.html", "label": "Session 8 · Test", "current": false}, {"href": "../s09-tutor.html", "label": "Session 9 · Tutor", "current": false}, {"href": "../s09-student.html", "label": "Session 9 · Student", "current": false}, {"href": "../s09-test.html", "label": "Session 9 · Test", "current": false}, {"href": "../s10-tutor.html", "label": "Session 10 · Tutor", "current": false}, {"href": "../s10-student.html", "label": "Session 10 · Student", "current": false}, {"href": "../s10-test.html", "label": "Session 10 · Test", "current": false}, {"href": "../s11-tutor.html", "label": "Session 11 · Tutor", "current": false}, {"href": "../s11-student.html", "label": "Session 11 · Student", "current": false}, {"href": "../s11-test.html", "label": "Session 11 · Test", "current": false}]}, {"label": "Interactive", "items": [{"href": "../tools/unit1-explorer.html", "label": "Unit 1 Explorer", "current": false}, {"href": "../tools/boxplot-builder.html", "label": "Boxplot Builder", "current": false}, {"href": "../tools/guess-correlation.html", "label": "Guess the Correlation", "current": false}, {"href": "../tools/least-squares-fitter.html", "label": "Least-squares Fitter", "current": false}, {"href": "../tools/sampling-methods.html", "label": "Sampling Methods", "current": false}, {"href": "../tools/sampling-bias.html", "label": "Sampling Bias", "current": false}, {"href": "../tools/overbooking-simulation.html", "label": "Overbooking Simulation", "current": false}, {"href": "../tools/binomial-explorer.html", "label": "Binomial Explorer", "current": true}]}], "prev": {"href": "../tools/overbooking-simulation.html", "label": "Overbooking Simulation"}};</script>
+<script src="../assets/course.js"></script>
+</body>
+</html>

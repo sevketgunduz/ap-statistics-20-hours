@@ -369,6 +369,39 @@
           "variant": "test",
           "title": "Session 10 Test",
           "topics": "CED 2.6–2.7 · 18 questions"
+        },
+        {
+          "id": "s11t",
+          "label": "Session 11 · Tutor",
+          "out": "s11-tutor.html",
+          "src": "Session-11-Tutoring-Document.md",
+          "kind": "md",
+          "session": 11,
+          "variant": "tutor",
+          "title": "Session 11, Random Variables, Their Parameters and the Binomial Distribution",
+          "topics": "CED 2.8–2.10"
+        },
+        {
+          "id": "s11s",
+          "label": "Session 11 · Student",
+          "out": "s11-student.html",
+          "src": "Session-11-Student-Workbook.md",
+          "kind": "md",
+          "session": 11,
+          "variant": "student",
+          "title": "Session 11 Workbook",
+          "topics": "CED 2.8–2.10"
+        },
+        {
+          "id": "s11x",
+          "label": "Session 11 · Test",
+          "out": "s11-test.html",
+          "src": "Session-11-MC-Test.md",
+          "kind": "md",
+          "session": 11,
+          "variant": "test",
+          "title": "Session 11 Test",
+          "topics": "CED 2.8–2.10 · 22 questions"
         }
       ]
     },
@@ -437,6 +470,15 @@
           "kind": "tool",
           "title": "Overbooking Simulation",
           "topics": "Session 8"
+        },
+        {
+          "id": "sim8",
+          "label": "Binomial Explorer",
+          "out": "tools/binomial-explorer.html",
+          "src": "html-fragment:binomial-explorer.html",
+          "kind": "tool",
+          "title": "Binomial Explorer",
+          "topics": "Session 11"
         }
       ]
     }

@@ -1,0 +1,78 @@
+<svg viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar graph of the binomial distribution with n equals 8 and p equals 0.400. The probabilities of 0 to 8 e-book borrowers are 0.017, 0.090, 0.209, 0.279, 0.232, 0.124, 0.041, 0.008 and 0.001. The mean 3.20 is marked and the interval 1.81 to 4.59 is shaded." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: var(--ink, #15201f); }
+  .ink2 { fill: var(--ink-2, #4a5654); }
+  .ink3 { fill: var(--ink-3, #6f7b79); }
+  .surf { fill: var(--surface, #ffffff); }
+  .band { fill: var(--surface-2, #eef1ef); }
+  .acc { fill: var(--accent, #1a6b63); }
+  .amb { fill: var(--amber, #7d5a11); }
+  .s0 { fill: var(--s1, #2a78d6); }
+  .s1 { fill: var(--s2, #eb6834); }
+  .s2 { fill: var(--s3, #1baf7a); }
+  .s3 { fill: var(--s4, #eda100); }
+  .s4 { fill: var(--s5, #e87ba4); }
+  .s5 { fill: var(--s6, #008300); }
+  .kink { stroke: var(--ink, #15201f); }
+  .kink2 { stroke: var(--ink-2, #4a5654); }
+  .kink3 { stroke: var(--ink-3, #6f7b79); }
+  .kacc { stroke: var(--accent, #1a6b63); }
+  .kamb { stroke: var(--amber, #7d5a11); }
+  .k0 { stroke: var(--s1, #2a78d6); }
+  .k1 { stroke: var(--s2, #eb6834); }
+  .k2 { stroke: var(--s3, #1baf7a); }
+  .k3 { stroke: var(--s4, #eda100); }
+  .k4 { stroke: var(--s5, #e87ba4); }
+  .k5 { stroke: var(--s6, #008300); }
+  .axis { stroke: var(--rule-strong, #c3c9c6); }
+  .grid { stroke: var(--rule, #dcdfdd); }
+  .ksurf { stroke: var(--surface, #ffffff); }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="376.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">The library: X = e-book borrowers among 8 members, with n = 8 and p = 0.400</text>
+<line class="axis" x1="96.0" y1="262.0" x2="712.0" y2="262.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="266.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="96.0" y1="201.3" x2="712.0" y2="201.3" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="205.3" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="96.0" y1="140.7" x2="712.0" y2="140.7" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="144.7" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="96.0" y1="80.0" x2="712.0" y2="80.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="84.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<text class="ink3" transform="translate(50.0,171.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X = x)</text>
+<rect class="band" x="254.4" y="78.0" width="189.7" height="184.0" fill="#eef1ef" rx="2"/>
+<rect class="s2" x="109.0" y="251.8" width="42.4" height="10.2" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="177.4" y="207.7" width="42.4" height="54.3" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="245.9" y="135.2" width="42.4" height="126.8" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="314.3" y="92.9" width="42.4" height="169.1" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="382.8" y="121.1" width="42.4" height="140.9" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="451.2" y="186.9" width="42.4" height="75.1" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="519.7" y="237.0" width="42.4" height="25.0" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="588.1" y="257.2" width="42.4" height="4.8" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="656.6" y="261.6" width="42.4" height="0.4" fill="#1baf7a" rx="2"/>
+<text class="ink2" x="130.2" y="245.8" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.017</text>
+<text class="ink" x="130.2" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<text class="ink2" x="198.7" y="201.7" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.090</text>
+<text class="ink" x="198.7" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="267.1" y="129.2" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.209</text>
+<text class="ink" x="267.1" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="335.6" y="86.9" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.279</text>
+<text class="ink" x="335.6" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<text class="ink2" x="404.0" y="115.1" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.232</text>
+<text class="ink" x="404.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<text class="ink2" x="472.4" y="180.9" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.124</text>
+<text class="ink" x="472.4" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">5</text>
+<text class="ink2" x="540.9" y="231.0" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.041</text>
+<text class="ink" x="540.9" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">6</text>
+<text class="ink2" x="609.3" y="251.2" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.008</text>
+<text class="ink" x="609.3" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">7</text>
+<text class="ink2" x="677.8" y="255.6" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.001</text>
+<text class="ink" x="677.8" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">8</text>
+<polygon class="amb" points="349.2,262.0 343.2,273.0 355.2,273.0" fill="#7d5a11"/>
+<polygon class="amb" points="516.0,59.0 511.0,68.0 521.0,68.0" fill="#7d5a11"/>
+<text class="amb" x="526.0" y="68.0" font-size="12" font-weight="700" text-anchor="start" fill="#7d5a11">μ = np = 3.20 members</text>
+<text class="ink3" x="404.0" y="312.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, members who borrow e-books</text>
+<line class="kamb" x1="254.4" y1="326.0" x2="444.1" y2="326.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="254.4" y1="322.0" x2="254.4" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="444.1" y1="322.0" x2="444.1" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<text class="amb" x="349.2" y="346.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">μ ± σ = 3.20 ± 1.39, from 1.81 to 4.59 members</text>
+</svg>

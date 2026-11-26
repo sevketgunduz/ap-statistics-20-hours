@@ -5075,6 +5075,365 @@
       "P_neither": 0.235,
       "P_at_least_one": 0.765,
       "exact_both": "72/306"
+    },
+    "cafe-order-size": {
+      "sessions": [
+        11
+      ],
+      "desc": "Scenario A: 400 consecutive morning orders at the cafe (Sessions 2-10), by the number of drinks in the order. X = drinks in one randomly chosen order, a discrete random variable that is deliberately NOT binomial. Chosen so that the unweighted mean of the values (3.00) differs visibly from the expected value (1.96).",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "counts": [
+        168,
+        132,
+        60,
+        28,
+        12
+      ],
+      "n": 400,
+      "probabilities": [
+        0.42,
+        0.33,
+        0.15,
+        0.07,
+        0.03
+      ],
+      "cumulative": [
+        0.42,
+        0.75,
+        0.9,
+        0.97,
+        1.0
+      ],
+      "total_drinks": 784,
+      "mu": 1.96,
+      "variance": 1.1184,
+      "sigma": 1.057544,
+      "unweighted_mean_of_values": 3.0,
+      "expected_drinks_in_400_orders": 784.0
+    },
+    "stmarys-twelve-booked": {
+      "sessions": [
+        11
+      ],
+      "desc": "Scenario B: one new St Mary's clinic session with 12 general outpatients booked. p = 0.100 is the missed-without-notice rate from the registered 1,000-record table (stmarys-appointment-outcomes, Sessions 8-10: 100 of 1,000). X = the number of the 12 who miss, modelled as binomial.",
+      "n": 12,
+      "p": 0.1,
+      "distribution": [
+        0.28243,
+        0.376573,
+        0.230128,
+        0.085233,
+        0.021308,
+        0.003788,
+        0.000491,
+        4.7e-05,
+        3e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mu": 1.2,
+      "variance": 1.08,
+      "sigma": 1.03923,
+      "P_at_least_two": 0.340998,
+      "P_at_least_one": 0.71757,
+      "not_binomial_variants": {
+        "audit_12_of_100_without_replacement": {
+          "P_exactly_two_hypergeometric": 0.2451,
+          "P_exactly_two_binomial": 0.2301,
+          "condition_broken": "constant p, and independence with it"
+        },
+        "household_of_four": {
+          "condition_broken": "independence"
+        },
+        "total_minutes_waited": {
+          "condition_broken": "X is not a count of successes"
+        }
+      }
+    },
+    "library-eight-ebooks": {
+      "sessions": [
+        11
+      ],
+      "desc": "Solo case: eight members telephoned at random from the library service's several-thousand-strong membership. p = 0.400 is the e-book borrowing rate from the registered 250-member sample (library-formats-solo, Sessions 8-10: 25 e-books only + 75 both = 100 of 250). X = the number of the eight who borrow e-books; independence is an explicitly stated assumption.",
+      "n": 8,
+      "p": 0.4,
+      "distribution": [
+        0.016796,
+        0.08958,
+        0.209019,
+        0.278692,
+        0.232243,
+        0.123863,
+        0.041288,
+        0.007864,
+        0.000655
+      ],
+      "mu": 3.2,
+      "variance": 1.92,
+      "sigma": 1.385641,
+      "P_exactly_three": 0.278692,
+      "P_at_least_one": 0.983204,
+      "P_at_most_one": 0.106376,
+      "simulation_200_calls_at_most_one": {
+        "observations": 200,
+        "event": 38,
+        "estimate": 0.19
+      }
+    },
+    "s11-theory-abstract": {
+      "sessions": [
+        11
+      ],
+      "desc": "Made-up illustrations in the Session 11 theory section: one discrete random variable X on 0-3, and one binomial with n = 4 and p = 0.25. No context.",
+      "X_values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "X_probabilities": [
+        0.1,
+        0.4,
+        0.3,
+        0.2
+      ],
+      "X_cumulative": [
+        0.1,
+        0.5,
+        0.8,
+        1.0
+      ],
+      "X_mu": 1.6,
+      "X_variance": 0.84,
+      "X_sigma": 0.916515,
+      "binomial_n": 4,
+      "binomial_p": 0.25,
+      "binomial_distribution": [
+        0.316406,
+        0.421875,
+        0.210938,
+        0.046875,
+        0.003906
+      ],
+      "binomial_mu": 1.0,
+      "binomial_sigma": 0.866025,
+      "simulated_200_sets_no_successes": 63
+    },
+    "s11-theory-education": {
+      "sessions": [
+        11
+      ],
+      "desc": "Education examples in the Session 11 theory section, continuing the Sessions 6-10 strand. (1) The district's 400 Year 11 pupils by the number of four mock papers passed - a discrete random variable that is NOT binomial. (2) The university module's moderation panel: one script in six selected at random and independently from a batch of twelve - binomial. (3) The district's summer-school lottery, 30 places from 50 applicants without replacement - not binomial.",
+      "district_mocks": {
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "counts": [
+          12,
+          28,
+          60,
+          120,
+          180
+        ],
+        "n": 400,
+        "probabilities": [
+          0.03,
+          0.07,
+          0.15,
+          0.3,
+          0.45
+        ],
+        "cumulative": [
+          0.03,
+          0.1,
+          0.25,
+          0.55,
+          1.0
+        ],
+        "mu": 3.07,
+        "variance": 1.1451,
+        "sigma": 1.070093,
+        "expected_passes_in_500_pupils": 1535.0
+      },
+      "module_moderation": {
+        "n": 12,
+        "p": "1/6",
+        "mu": 2.0,
+        "sigma": 1.290994,
+        "P_none": 0.112157,
+        "P_exactly_two": 0.296094,
+        "P_at_least_four": 0.125178,
+        "simulation": {
+          "observations": 200,
+          "seed": "python random.Random(2026)",
+          "tally": {
+            "0": 20,
+            "1": 59,
+            "2": 66,
+            "3": 31,
+            "4": 12,
+            "5": 11,
+            "6": 1
+          },
+          "estimate_at_least_four": 0.12,
+          "simulated_mean": 1.965
+        }
+      },
+      "summer_school_lottery": {
+        "applicants": 50,
+        "places": 30,
+        "small_school_applicants": 14
+      }
+    },
+    "s11-predict-run-16": {
+      "sessions": [
+        11
+      ],
+      "desc": "The Predict and Confirm activity's recorded run of the Binomial Explorer, for use when the tool is unavailable: 20 observations of a binomial with n = 16 and p = 0.5. Generated with python random.Random(seed), taking the first seed (5) whose 20 values all lay between 4 and 12, so that a one-in-a-thousand value would not distract from the comparison. Disclosed here because that is a selection.",
+      "n": 16,
+      "p": 0.5,
+      "observations": 20,
+      "seed": 5,
+      "values": [
+        4,
+        5,
+        5,
+        5,
+        7,
+        7,
+        7,
+        8,
+        8,
+        8,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        10,
+        12
+      ],
+      "tally": {
+        "4": 1,
+        "5": 3,
+        "7": 3,
+        "8": 4,
+        "9": 7,
+        "10": 1,
+        "12": 1
+      },
+      "simulated_mean": 7.85,
+      "simulated_sd": 1.954,
+      "mu": 8.0,
+      "sigma": 2.0,
+      "event_at_least_ten": {
+        "count": 2,
+        "estimate": 0.1,
+        "exact": 0.227249
+      }
+    },
+    "oakfield-clubs-hw": {
+      "sessions": [
+        11
+      ],
+      "desc": "Session 11 homework Part B: the Sessions 8-10 random sample of 200 Oakfield students, asked a new question - how many after-school clubs they attended last week. X = the number of clubs for one randomly chosen student.",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "counts": [
+        64,
+        70,
+        40,
+        18,
+        8
+      ],
+      "n": 200,
+      "probabilities": [
+        0.32,
+        0.35,
+        0.2,
+        0.09,
+        0.04
+      ],
+      "cumulative": [
+        0.32,
+        0.67,
+        0.87,
+        0.96,
+        1.0
+      ],
+      "mu": 1.18,
+      "variance": 1.2076,
+      "sigma": 1.098909
+    },
+    "gym-class-twelve-hw": {
+      "sessions": [
+        11
+      ],
+      "desc": "Session 11 homework Part C: the Sessions 1 and 9 gym's circuits class, 12 booked places, each booked member attending with probability 0.800, members booking individually. X = the number of the twelve who attend.",
+      "n": 12,
+      "p": 0.8,
+      "distribution": [
+        0.0,
+        0.0,
+        4e-06,
+        5.8e-05,
+        0.000519,
+        0.003322,
+        0.015502,
+        0.05315,
+        0.132876,
+        0.236223,
+        0.283468,
+        0.206158,
+        0.068719
+      ],
+      "mu": 9.6,
+      "sigma": 1.385641,
+      "P_all_twelve": 0.068719,
+      "P_at_least_eleven": 0.274878
+    },
+    "gym-class-sim-60-hw": {
+      "sessions": [
+        11
+      ],
+      "desc": "Session 11 homework Part D: 60 simulated classes on the gym-class-twelve-hw model, generated with python random.Random(11), used unedited. Supports CED 2.10.D - estimating binomial probabilities from simulation data.",
+      "observations": 60,
+      "seed": 11,
+      "tally": {
+        "6": 1,
+        "7": 6,
+        "8": 7,
+        "9": 16,
+        "10": 13,
+        "11": 11,
+        "12": 6
+      },
+      "total_attendances": 571,
+      "simulated_mean": 9.516667,
+      "estimate_at_least_eleven": 0.283333,
+      "exact_at_least_eleven": 0.274878,
+      "estimate_all_twelve": 0.1,
+      "exact_all_twelve": 0.068719
     }
   }
 }

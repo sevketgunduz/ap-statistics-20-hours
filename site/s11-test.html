@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 11 Test · AP Statistics in Twenty Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,600;0,700;1,600&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+<main class="page">
+<h1>Session 11 — Multiple-Choice Test</h1>
+<p class="standfirst"><strong>AP Statistics · Twenty-Hour Course · CED Topics 2.8, 2.9, 2.10</strong> <strong>22 questions · 40 minutes · calculator and the AP formula sheet permitted, as in the exam</strong></p>
+<hr>
+<h2>Before you start</h2>
+<p>Every question is set in a scenario, and none can be answered by reciting a formula. The formulas are on the sheet; what the test checks is whether you choose the right one, use it on the right numbers, and say what the result means.</p>
+<p><strong>Why twenty-two questions.</strong> Topics 2.8, 2.9 and 2.10 carry <strong>eight learning objectives</strong> between them — more than any earlier session — so twenty-two questions test every one of them at least twice. The binomial justification (2.10.A) is tested four times, because it is the one objective in the session that is marked on what you write rather than what you calculate.</p>
+<p><strong>The habit this test is built to catch.</strong> Most wrong answers below are errors the session named: averaging the possible values instead of weighting them, stopping at the variance and calling it σ, reading a cumulative table for "more than", leaving C(n, x) out of the binomial formula, asserting a binomial model instead of justifying it, and treating a simulated estimate as the probability itself.</p>
+<p><strong>What is not here.</strong> Combining or transforming random variables — the rules for the mean and variance of a sum — is not in the course description, and no question needs it. Neither is the geometric distribution; one question describes a setting the prep books call geometric, and asks only why it is not binomial.</p>
+<h3>What is being tested</h3>
+<div class="tbl"><table><thead><tr><th>Q</th><th>CED objective</th><th>Bloom level</th></tr></thead><tbody><tr><td>1</td><td>2.8.A.2 The probabilities of a distribution sum to 1</td><td>Application</td></tr><tr><td>2</td><td>2.8.A.5 Reading a cumulative probability</td><td>Application</td></tr><tr><td>3</td><td>2.8.A.5 "More than" from a cumulative distribution</td><td>Analysis</td></tr><tr><td>4</td><td>2.9.A.2 Expected value of a discrete random variable</td><td>Application</td></tr><tr><td>5</td><td>2.9.B.1 Interpreting the mean in context</td><td>Analysis</td></tr><tr><td>6</td><td>2.9.A.3 Standard deviation of a discrete random variable</td><td>Application</td></tr><tr><td>7</td><td>2.9.B.1, 2.9.A.1 Interpreting σ, and σ as a parameter</td><td><strong>Synthesis</strong></td></tr><tr><td>8</td><td>2.10.A.1 A complete binomial justification</td><td>Analysis</td></tr><tr><td>9</td><td>2.10.E.1 The binomial probability function</td><td>Application</td></tr><tr><td>10</td><td>2.10.E.1, 2.8.A.5 "At least" from two binomial terms</td><td><strong>Synthesis</strong></td></tr><tr><td>11</td><td>2.10.E.1 "At least one" through the complement</td><td>Application</td></tr><tr><td>12</td><td>2.10.B.1 Binomial mean and standard deviation</td><td>Application</td></tr><tr><td>13</td><td>2.10.C.1, 2.10.B.1 What a binomial mean does not promise</td><td>Analysis</td></tr><tr><td>14</td><td>2.10.C.1 Interpreting a binomial probability</td><td>Analysis</td></tr><tr><td>15</td><td>2.10.A.1 Drawing without replacement from a small group</td><td>Analysis</td></tr><tr><td>16</td><td>2.10.A.1 Which of five settings is binomial</td><td>Analysis</td></tr><tr><td>17</td><td>2.10.A.1 Naming the condition that fails</td><td><strong>Synthesis</strong></td></tr><tr><td>18</td><td>2.10.D.1 Estimating a probability from simulated data</td><td>Application</td></tr><tr><td>19</td><td>2.10.D.1 An estimate is not the probability</td><td>Analysis</td></tr><tr><td>20</td><td>2.10.D.1, 2.8.A.3 Planning a simulation correctly</td><td><strong>Synthesis</strong></td></tr><tr><td>21</td><td>2.9.A.1 A parameter against a statistic</td><td><strong>Synthesis</strong></td></tr><tr><td>22</td><td>2.8.A.4, 2.9.A.3 Comparing spread from two graphs</td><td><strong>Synthesis</strong></td></tr></tbody></table></div>
+<p>Six questions at synthesis, eight at analysis, eight at application. Every learning objective is tested at least twice.</p>
+<hr>
+<hr>
+<h1>The test</h1>
+<h2>Questions 1–7 · The post office's parcels</h2>
+<blockquote>A post office recorded the number of parcels posted by each of <strong>500 customers</strong> at its counter. Let X be the number of parcels posted by a randomly chosen customer. Its probability distribution is<div class="tbl"><table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>P(X = x)</td><td>0.500</td><td>0.300</td><td>0.150</td><td>?</td></tr></tbody></table></div>The probability for x = 4 has not been printed.</blockquote>
+<p><strong>1.</strong> The missing probability, P(X = 4), is</p>
+<ul><li><strong>(A)</strong> 0.950</li><li><strong>(B)</strong> 0.250</li><li><strong>(C)</strong> 0.050</li><li><strong>(D)</strong> 0.150</li><li><strong>(E)</strong> 0.200</li></ul>
+<p><strong>2.</strong> Using the completed distribution, the probability that a randomly chosen customer posts <strong>at most 2</strong> parcels is</p>
+<ul><li><strong>(A)</strong> 0.800</li><li><strong>(B)</strong> 0.300</li><li><strong>(C)</strong> 0.500</li><li><strong>(D)</strong> 0.200</li><li><strong>(E)</strong> 0.950</li></ul>
+<p><strong>3.</strong> The post office plans a separate counter for customers posting <strong>more than two</strong> parcels. A clerk reads 0.800 from the cumulative distribution and reports that figure. The probability that a customer posts more than two parcels is</p>
+<ul><li><strong>(A)</strong> 0.800</li><li><strong>(B)</strong> 0.500</li><li><strong>(C)</strong> 0.150</li><li><strong>(D)</strong> 0.200</li><li><strong>(E)</strong> 0.050</li></ul>
+<p><strong>4.</strong> The expected value of X is</p>
+<ul><li><strong>(A)</strong> 0.25 parcels</li><li><strong>(B)</strong> 1.75 parcels</li><li><strong>(C)</strong> 2.50 parcels</li><li><strong>(D)</strong> 0.44 parcels</li><li><strong>(E)</strong> 1.00 parcel</li></ul>
+<p><strong>5.</strong> Which sentence correctly interprets the expected value of X?</p>
+<ul><li><strong>(A)</strong> Most customers post 1.75 parcels.</li><li><strong>(B)</strong> A typical customer posts 2 parcels, because 1.75 rounds to 2.</li><li><strong>(C)</strong> 1.75 is the most likely number of parcels for a single customer to post.</li><li><strong>(D)</strong> Every group of four customers posts 7 parcels between them.</li><li><strong>(E)</strong> Over very many customers at this post office, the mean number of parcels per customer is 1.75 parcels.</li></ul>
+<p><strong>6.</strong> The standard deviation of X is</p>
+<ul><li><strong>(A)</strong> 0.00 parcels</li><li><strong>(B)</strong> 0.79 parcels</li><li><strong>(C)</strong> 0.89 parcels</li><li><strong>(D)</strong> 1.12 parcels</li><li><strong>(E)</strong> 1.16 parcels</li></ul>
+<p><strong>7.</strong> Which statement about the standard deviation found in question 6 is correct?</p>
+<ul><li><strong>(A)</strong> Individual customers' numbers of parcels typically differ from the mean of 1.75 by about 0.89 parcels; and 0.89 is a parameter, a single fixed value of this distribution.</li><li><strong>(B)</strong> Every customer posts between 0.86 and 2.64 parcels.</li><li><strong>(C)</strong> About 89% of customers post within one parcel of the mean.</li><li><strong>(D)</strong> The standard deviation will change each time the post office records another 500 customers.</li><li><strong>(E)</strong> The mean number of parcels per customer changes by about 0.89 from one day to the next.</li></ul>
+<hr>
+<h2>Questions 8–14 · The garden centre's seed packets</h2>
+<blockquote>A garden centre sells packets of <strong>10 seeds</strong>. The supplier states that each seed germinates with probability <strong>0.9</strong>, independently of the other seeds. Let X be the number of seeds in a packet that germinate.</blockquote>
+<p><strong>8.</strong> Which response is a complete justification that X is a binomial random variable?</p>
+<ul><li><strong>(A)</strong> X is binomial: two outcomes, fixed n, independent trials, same p.</li><li><strong>(B)</strong> X is binomial because it counts something and there are 10 seeds.</li><li><strong>(C)</strong> X is binomial because 0.9 is close to 1, so almost every seed germinates.</li><li><strong>(D)</strong> Each seed either germinates (a success) or does not; there is a fixed number of seeds, n = 10, in every packet; the supplier states the seeds germinate independently; and every seed has the same probability of germinating, p = 0.9. So X is binomial with n = 10 and p = 0.9.</li><li><strong>(E)</strong> X is binomial because its mean, np = 9, is a whole number.</li></ul>
+<p><strong>9.</strong> The probability that <strong>exactly 9</strong> of the 10 seeds germinate is</p>
+<ul><li><strong>(A)</strong> 0.039</li><li><strong>(B)</strong> 0.387</li><li><strong>(C)</strong> 0.349</li><li><strong>(D)</strong> 0.736</li><li><strong>(E)</strong> 0.000</li></ul>
+<p><strong>10.</strong> The probability that <strong>at least 9</strong> of the 10 seeds germinate is</p>
+<ul><li><strong>(A)</strong> 0.387</li><li><strong>(B)</strong> 0.264</li><li><strong>(C)</strong> 0.651</li><li><strong>(D)</strong> 0.613</li><li><strong>(E)</strong> 0.736</li></ul>
+<p><strong>11.</strong> The probability that <strong>at least one</strong> of the 10 seeds fails to germinate is</p>
+<ul><li><strong>(A)</strong> 0.100</li><li><strong>(B)</strong> 1.000</li><li><strong>(C)</strong> 0.651</li><li><strong>(D)</strong> 0.349</li><li><strong>(E)</strong> 0.387</li></ul>
+<p><strong>12.</strong> The mean and standard deviation of X are</p>
+<ul><li><strong>(A)</strong> μ = 9.00 seeds, σ = 0.90 seeds</li><li><strong>(B)</strong> μ = 9.00 seeds, σ = 0.95 seeds</li><li><strong>(C)</strong> μ = 0.90 seeds, σ = 0.95 seeds</li><li><strong>(D)</strong> μ = 9.00 seeds, σ = 3.00 seeds</li><li><strong>(E)</strong> μ = 1.00 seed, σ = 0.95 seeds</li></ul>
+<p><strong>13.</strong> The supplier's catalogue says: <em>"The mean is 9, so every packet you buy will have exactly 9 seeds that germinate."</em> Which response is best?</p>
+<ul><li><strong>(A)</strong> Wrong. 9 is the mean over very many packets. Individual packets typically differ from 9 by about 0.95 seeds, and only about 38.7% of packets have exactly 9 that germinate.</li><li><strong>(B)</strong> Right: the mean of a binomial distribution is the number that occurs in every set of trials.</li><li><strong>(C)</strong> Wrong, because the mean should be 10: with p as high as 0.9, every seed is expected to germinate.</li><li><strong>(D)</strong> Wrong, but only in its wording: it should say "about 9", since every packet has 8, 9 or 10 seeds that germinate.</li><li><strong>(E)</strong> Right, provided every packet is bought from the same garden centre.</li></ul>
+<p><strong>14.</strong> The probability that all 10 seeds in a packet germinate is 0.349. Which sentence interprets this correctly?</p>
+<ul><li><strong>(A)</strong> Each seed has a 34.9% chance of germinating.</li><li><strong>(B)</strong> 34.9% of all the seeds the garden centre sells will germinate.</li><li><strong>(C)</strong> If you buy three packets, one of them will have all 10 seeds germinate.</li><li><strong>(D)</strong> In about 34.9% of packets of 10 seeds, all 10 seeds germinate.</li><li><strong>(E)</strong> There is a 34.9% chance that a given seed fails to germinate.</li></ul>
+<hr>
+<h2>Questions 15–17 · Binomial or not</h2>
+<p><strong>15.</strong> A teacher chooses <strong>8</strong> of the <strong>24</strong> students in a class, one after another and without replacement, to read aloud. <strong>10</strong> of the 24 students are left-handed. Let X be the number of left-handed students among the 8 chosen. Which response is best?</p>
+<ul><li><strong>(A)</strong> X is binomial with n = 8 and p = 10 ÷ 24 = 0.417: each chosen student is left-handed or not, and 8 are chosen.</li><li><strong>(B)</strong> X is not binomial, because p = 0.417 is not 0.5.</li><li><strong>(C)</strong> X is not binomial, because X could be 0, and a binomial count must be at least 1.</li><li><strong>(D)</strong> X is binomial: the 10% condition lets draws without replacement be treated as independent.</li><li><strong>(E)</strong> X is not binomial. The students are chosen without replacement from only 24, so the trials are not independent and p does not stay the same: once a left-handed student has been chosen, the probability that the next one is left-handed is 9 ÷ 23 = 0.391, not 0.417.</li></ul>
+<p><strong>16.</strong> Which of these random variables is binomial?</p>
+<ul><li><strong>(A)</strong> The number of rolls of a die needed to get the first six.</li><li><strong>(B)</strong> The total time, in minutes, taken by 10 telephone calls.</li><li><strong>(C)</strong> The number of heads in 20 tosses of a fair coin.</li><li><strong>(D)</strong> The number of red cards among 5 cards dealt from a shuffled deck of 52.</li><li><strong>(E)</strong> The number of rainy days in one week in a town.</li></ul>
+<p><strong>17.</strong> A student sits a 10-question quiz. The first five questions are easy, and she answers each correctly with probability 0.9; the last five are hard, and she answers each correctly with probability 0.4. Let X be the number she answers correctly. Which response is best?</p>
+<ul><li><strong>(A)</strong> X is not binomial: the probability of success is not the same on every trial — 0.9 on the five easy questions and 0.4 on the five hard ones.</li><li><strong>(B)</strong> X is binomial with n = 10 and p = 0.65, the average of 0.9 and 0.4.</li><li><strong>(C)</strong> X is not binomial, because the number of questions is not fixed.</li><li><strong>(D)</strong> X is not binomial, because each answer has more than two possible outcomes.</li><li><strong>(E)</strong> X is binomial, because she answers every question independently.</li></ul>
+<hr>
+<h2>Questions 18–20 · The call centre's simulation</h2>
+<blockquote>At a call centre, each call is resolved on the first attempt with probability <strong>0.7</strong>, independently of other calls. Let X be the number of calls resolved first time out of <strong>6</strong> calls. A supervisor simulated <strong>50 observations</strong>, each one a set of 6 calls, and recorded X for each.<div class="tbl"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>Total</th></tr></thead><tbody><tr><td>Observations</td><td>0</td><td>0</td><td>5</td><td>11</td><td>15</td><td>12</td><td>7</td><td><strong>50</strong></td></tr></tbody></table></div></blockquote>
+<p><strong>18.</strong> From the simulation, the estimate of P(X ≥ 5) is</p>
+<ul><li><strong>(A)</strong> 0.420</li><li><strong>(B)</strong> 0.380</li><li><strong>(C)</strong> 0.240</li><li><strong>(D)</strong> 3.167</li><li><strong>(E)</strong> 0.140</li></ul>
+<p><strong>19.</strong> The supervisor writes: <em>"The simulation proves that P(X ≥ 5) = 0.380."</em> The exact value from the binomial probability function is 0.420. Which response is best?</p>
+<ul><li><strong>(A)</strong> The supervisor is right: 50 observations are enough to establish a probability exactly.</li><li><strong>(B)</strong> The simulation is faulty, because 0.380 is not the exact value 0.420.</li><li><strong>(C)</strong> The supervisor should have run 6 observations, one for each call.</li><li><strong>(D)</strong> The supervisor is wrong: 0.380 is an estimate from these 50 observations, and another run would give a different one. The exact value is 0.420, and more observations would tend to bring the estimate closer to it.</li><li><strong>(E)</strong> The supervisor is right, and 0.420 should be replaced by 0.380, because simulated data outrank a formula.</li></ul>
+<p><strong>20.</strong> A new supervisor wants to estimate P(X ≥ 5) by simulation. Which plan is correct?</p>
+<ul><li><strong>(A)</strong> Simulate 50 calls, each resolved with probability 0.7; the estimate is (number of calls resolved) ÷ 50.</li><li><strong>(B)</strong> Simulate many sets of 6 calls; the estimate is (number of sets with X ≥ 5) ÷ 6.</li><li><strong>(C)</strong> Simulate calls one at a time until a call is not resolved; the estimate is (number of runs of 5 or more resolved calls) ÷ (number of runs).</li><li><strong>(D)</strong> Simulate one set of 6 calls; the probability is 1 if X ≥ 5 and 0 otherwise.</li><li><strong>(E)</strong> Simulate one set of 6 calls, each resolved with probability 0.7, and record X, the number resolved; repeat for many sets; the estimate is (number of sets with X ≥ 5) ÷ (number of sets).</li></ul>
+<hr>
+<h2>Questions 21–22 · Two more</h2>
+<p><strong>21.</strong> The number of passengers on one trip of an office lift has this distribution, with mean <strong>μ = 2.60 passengers</strong>.</p>
+<div class="tbl"><table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>P(X = x)</td><td>0.15</td><td>0.30</td><td>0.35</td><td>0.20</td></tr></tbody></table></div>
+<p>An engineer counts the passengers on 30 trips and finds a mean of 2.90 passengers. Which statement is correct?</p>
+<ul><li><strong>(A)</strong> μ = 2.60 is a parameter, a single fixed value of the distribution. 2.90 is a statistic from 30 trips; another 30 trips would give a different value, and its differing from 2.60 does not show that μ has changed.</li><li><strong>(B)</strong> μ should now be updated to 2.90, because it was measured more recently.</li><li><strong>(C)</strong> The best value for μ is (2.60 + 2.90) ÷ 2 = 2.75.</li><li><strong>(D)</strong> Both 2.60 and 2.90 are parameters, because both are means.</li><li><strong>(E)</strong> The 30 trips prove the distribution is wrong, because 2.90 is not 2.60.</li></ul>
+<p><strong>22.</strong> The graphs show the probability distributions of two random variables, P and Q, drawn on the same scale. Both have mean 2.</p>
+<figure><div class="figscroll"><svg viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar graphs on the same vertical scale, for random variables taking the values 0 to 4. Distribution P has probabilities 0.10, 0.20, 0.40, 0.20 and 0.10, piled up in the middle. Distribution Q has probabilities 0.30, 0.15, 0.10, 0.15 and 0.30, piled up at the two ends. A triangle under each axis marks the mean, which is 2 in both." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; } .ink2 { fill: #4a5654; } .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; } .s0 { fill: #2a78d6; } .acc { fill: #1a6b63; }
+  .kink { stroke: #15201f; } .axis { stroke: #c3c9c6; } .grid { stroke: #dcdfdd; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; } .ink2 { fill: #a5b0ad; } .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; } .s0 { fill: #3987e5; } .acc { fill: #54b8ab; }
+    .kink { stroke: #e9edeb; } .axis { stroke: #3a4644; } .grid { stroke: #2a3533; }
+  }
+</style>
+<rect class="surf" x="0" y="0" width="760" height="352" fill="#ffffff"/>
+<text class="ink" x="30.0" y="30.0" font-size="15" text-anchor="start" font-weight="600" fill="#15201f">Two probability distributions, drawn on the same scale</text>
+<text class="ink3" x="30.0" y="50.0" font-size="12" text-anchor="start" font-weight="400" fill="#6f7b79">Height of each bar = P(X = x)</text>
+<text class="ink" x="215.0" y="70.0" font-size="15" text-anchor="middle" font-weight="600" fill="#15201f">Distribution P</text>
+<line class="grid" x1="70.0" y1="224.2" x2="360.0" y2="224.2" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="228.2" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.1</text>
+<line class="grid" x1="70.0" y1="186.4" x2="360.0" y2="186.4" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="190.4" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.2</text>
+<line class="grid" x1="70.0" y1="148.7" x2="360.0" y2="148.7" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="152.7" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.3</text>
+<line class="grid" x1="70.0" y1="110.9" x2="360.0" y2="110.9" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="114.9" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.4</text>
+<text class="ink3" x="62.0" y="266.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0</text>
+<rect class="s0" x="80.0" y="224.2" width="38.0" height="37.8" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="99.0" y="218.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.10</text>
+<text class="ink" x="99.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">0</text>
+<rect class="s0" x="138.0" y="186.4" width="38.0" height="75.6" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="157.0" y="180.4" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.20</text>
+<text class="ink" x="157.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">1</text>
+<rect class="s0" x="196.0" y="110.9" width="38.0" height="151.1" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="215.0" y="104.9" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.40</text>
+<text class="ink" x="215.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">2</text>
+<rect class="s0" x="254.0" y="186.4" width="38.0" height="75.6" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="273.0" y="180.4" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.20</text>
+<text class="ink" x="273.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">3</text>
+<rect class="s0" x="312.0" y="224.2" width="38.0" height="37.8" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="331.0" y="218.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.10</text>
+<text class="ink" x="331.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">4</text>
+<line class="axis" x1="70.0" y1="262" x2="360.0" y2="262" stroke="#c3c9c6" stroke-width="1.5"/>
+<polygon class="acc" points="215.0,266 209.0,277 221.0,277" fill="#1a6b63"/>
+<text class="ink3" x="215.0" y="318.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6f7b79">x, the value of the random variable</text>
+<text class="ink" x="585.0" y="70.0" font-size="15" text-anchor="middle" font-weight="600" fill="#15201f">Distribution Q</text>
+<line class="grid" x1="440.0" y1="224.2" x2="730.0" y2="224.2" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="228.2" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.1</text>
+<line class="grid" x1="440.0" y1="186.4" x2="730.0" y2="186.4" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="190.4" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.2</text>
+<line class="grid" x1="440.0" y1="148.7" x2="730.0" y2="148.7" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="152.7" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.3</text>
+<line class="grid" x1="440.0" y1="110.9" x2="730.0" y2="110.9" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="114.9" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.4</text>
+<text class="ink3" x="432.0" y="266.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0</text>
+<rect class="s0" x="450.0" y="148.7" width="38.0" height="113.3" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="469.0" y="142.7" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.30</text>
+<text class="ink" x="469.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">0</text>
+<rect class="s0" x="508.0" y="205.3" width="38.0" height="56.7" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="527.0" y="199.3" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.15</text>
+<text class="ink" x="527.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">1</text>
+<rect class="s0" x="566.0" y="224.2" width="38.0" height="37.8" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="585.0" y="218.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.10</text>
+<text class="ink" x="585.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">2</text>
+<rect class="s0" x="624.0" y="205.3" width="38.0" height="56.7" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="643.0" y="199.3" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.15</text>
+<text class="ink" x="643.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">3</text>
+<rect class="s0" x="682.0" y="148.7" width="38.0" height="113.3" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="701.0" y="142.7" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.30</text>
+<text class="ink" x="701.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">4</text>
+<line class="axis" x1="440.0" y1="262" x2="730.0" y2="262" stroke="#c3c9c6" stroke-width="1.5"/>
+<polygon class="acc" points="585.0,266 579.0,277 591.0,277" fill="#1a6b63"/>
+<text class="ink3" x="585.0" y="318.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6f7b79">x, the value of the random variable</text>
+<polygon class="acc" points="36,334 30,344 42,344" fill="#1a6b63"/>
+<text class="ink3" x="50.0" y="344.0" font-size="12" text-anchor="start" font-weight="400" fill="#6f7b79">marks the mean of each distribution</text>
+</svg></div><figcaption>Each bar's height is the probability of that value. The triangles mark the means.</figcaption></figure>
+<p>Which statement is correct?</p>
+<ul><li><strong>(A)</strong> P has the larger standard deviation, because its tallest bar is taller.</li><li><strong>(B)</strong> Q has the larger standard deviation: more of its probability sits at 0 and 4, two units from the mean, while most of P's sits at or next to 2.</li><li><strong>(C)</strong> They have the same standard deviation, because they have the same mean and the same five values.</li><li><strong>(D)</strong> Q has the larger standard deviation, because it has more bars.</li><li><strong>(E)</strong> The standard deviations cannot be compared without knowing how many observations each graph is based on.</li></ul>
+<hr>
+<hr>
+<h1>Answers and explanations</h1>
+<p>Each explanation says why the key is right <strong>and what each wrong option reveals.</strong></p>
+<blockquote><strong>Answers are collapsed.</strong> Click a question to open it, or press <strong><code>e</code></strong> to open every explanation at once — useful when the test is on a shared screen.</blockquote>
+<h2>Answers 1–7 · The post office's parcels</h2>
+<details>
+<summary><strong>Question 1</strong></summary>
+<p><strong>Answer: (C)</strong></p>
+<p>The probabilities of a discrete distribution sum to 1 (2.8.A.2), so the missing one is whatever is left: P(X = 4) = 1 − (0.500 + 0.300 + 0.150) = 1 − 0.950 = <strong>0.050</strong>.</p>
+<ul><li><strong>(A)</strong> 0.950 is the sum of the three printed probabilities — the step before subtracting from 1, mistaken for the answer.</li><li><strong>(B)</strong> 0.250 treats the four values as equally likely, one chance in four each. That is only true if the outcomes are equally likely, and the printed probabilities show they are not.</li><li><strong>(D)</strong> 0.150 copies the neighbouring entry.</li><li><strong>(E)</strong> 0.200 is 1 − (0.500 + 0.300): it forgets the 0.150 for x = 3.</li></ul>
+</details>
+<details>
+<summary><strong>Question 2</strong></summary>
+<p><strong>Answer: (A)</strong></p>
+<p>"At most 2" means 2 <strong>or fewer</strong>, so P(X ≤ 2) = P(X = 1) + P(X = 2) = 0.500 + 0.300 = <strong>0.800</strong>. That is the cumulative probability at x = 2 (2.8.A.5).</p>
+<ul><li><strong>(B)</strong> 0.300 is P(X = 2) alone, which leaves out the customers who post one parcel.</li><li><strong>(C)</strong> 0.500 is P(X &lt; 2), which leaves out x = 2 itself. "At most" includes the value.</li><li><strong>(D)</strong> 0.200 is P(X &gt; 2), the complement.</li><li><strong>(E)</strong> 0.950 is P(X ≤ 3), the cumulative probability one value too far along.</li></ul>
+</details>
+<details>
+<summary><strong>Question 3</strong></summary>
+<p><strong>Answer: (D)</strong></p>
+<p>A cumulative distribution gives "at most", so "more than two" must come from its complement: P(X &gt; 2) = 1 − P(X ≤ 2) = 1 − 0.800 = <strong>0.200</strong>. As a check, P(X = 3) + P(X = 4) = 0.150 + 0.050 = 0.200.</p>
+<ul><li><strong>(A)</strong> 0.800 is the clerk's error: a cumulative probability read straight off the table for "more than". It answers the opposite question.</li><li><strong>(B)</strong> 0.500 is P(X ≥ 2). "More than two" does not include 2.</li><li><strong>(C)</strong> 0.150 counts only the customers with exactly three parcels and forgets those with four.</li><li><strong>(E)</strong> 0.050 counts only the top value.</li></ul>
+</details>
+<details>
+<summary><strong>Question 4</strong></summary>
+<p><strong>Answer: (B)</strong></p>
+<p>The expected value weights each value by its probability: E(X) = Σ x·P(x) = 1(0.500) + 2(0.300) + 3(0.150) + 4(0.050) = 0.500 + 0.600 + 0.450 + 0.200 = <strong>1.75 parcels</strong>. As a check from the counts: 875 parcels across 500 customers is 1.75.</p>
+<ul><li><strong>(A)</strong> 0.25 is the mean of the four probabilities. The probabilities always sum to 1, so their mean is 1 ÷ 4 whatever the distribution — it says nothing about parcels.</li><li><strong>(C)</strong> 2.50 is the unweighted mean of the values 1, 2, 3 and 4 — the session's named error. It would be right only if every value were equally likely, and half the customers post just one parcel.</li><li><strong>(D)</strong> 0.44 is 1.75 ÷ 4: the correct sum of products, then wrongly divided by the number of values. Σ x·P(x) is already the mean; the probabilities have done the dividing.</li><li><strong>(E)</strong> 1.00 is the <strong>most likely</strong> value, the mode. It is not the mean.</li></ul>
+</details>
+<details>
+<summary><strong>Question 5</strong></summary>
+<p><strong>Answer: (E)</strong></p>
+<p>The expected value is a long-run average (2.9.A.2), and it describes a specific population (2.9.B.1): over very many customers at this post office, the mean is 1.75 parcels per customer. A complete interpretation has the number, the units, "over very many", and the population.</p>
+<ul><li><strong>(A)</strong> No customer posts 1.75 parcels: it is not a possible value. A mean need not be one.</li><li><strong>(B)</strong> Rounding the mean to a possible value turns a long-run average into a claim about one customer, and the claim is wrong too — more customers post 1 parcel than 2.</li><li><strong>(C)</strong> The most likely value is 1, with probability 0.500. The mean and the mode are different things.</li><li><strong>(D)</strong> The expected value promises nothing about any particular small group. Four customers could post anything from 4 to 16 parcels between them.</li></ul>
+</details>
+<details>
+<summary><strong>Question 6</strong></summary>
+<p><strong>Answer: (C)</strong></p>
+<p>σ = √[Σ(x − μ)²·P(x)] with μ = 1.75:</p>
+<p>(1 − 1.75)²(0.500) + (2 − 1.75)²(0.300) + (3 − 1.75)²(0.150) + (4 − 1.75)²(0.050) = 0.28125 + 0.01875 + 0.234375 + 0.253125 = 0.7875</p>
+<p>So V(X) = 0.79 and σ = √0.7875 = <strong>0.89 parcels</strong>.</p>
+<ul><li><strong>(A)</strong> 0.00 comes from leaving out the squaring. The weighted deviations from the mean always sum to exactly 0, which is precisely why the formula squares them.</li><li><strong>(B)</strong> 0.79 is the <strong>variance</strong>, V(X). The calculation stopped one step early, before the square root — the session's named error. It is also in the wrong units: parcels squared.</li><li><strong>(D)</strong> 1.12 treats 1, 2, 3 and 4 as equally likely and ignores the probabilities altogether.</li><li><strong>(E)</strong> 1.16 uses the formula correctly but puts the unweighted mean, 2.50, in place of μ = 1.75.</li></ul>
+</details>
+<details>
+<summary><strong>Question 7</strong></summary>
+<p><strong>Answer: (A)</strong></p>
+<p>σ is the typical distance of individual values from the mean over the long run (2.9.A.3), and it is a <strong>parameter</strong> (2.9.A.1): a single fixed value describing this distribution. Both halves of the statement are right.</p>
+<ul><li><strong>(B)</strong> treats 1.75 ± 0.89 as the range of all values. Customers post 1, 2, 3 or 4 parcels; 3 and 4 lie outside that band, and a fifth of customers post one of them.</li><li><strong>(C)</strong> reads σ as a percentage. It is measured in parcels, not percent.</li><li><strong>(D)</strong> confuses a parameter with a <strong>statistic</strong>. Recording another 500 customers would give a new statistic; σ is a property of the distribution and stays fixed.</li><li><strong>(E)</strong> σ describes how individual customers vary, not how a daily average moves.</li></ul>
+</details>
+<h2>Answers 8–14 · The garden centre's seed packets</h2>
+<details>
+<summary><strong>Question 8</strong></summary>
+<p><strong>Answer: (D)</strong></p>
+<p>2.10.A is Skill 4.B, <em>justify a claim</em>, so the justification is where the marks are. A complete one names <strong>all four conditions in the setting's own words</strong> — two outcomes, with the success named; a fixed n; independent trials; the same p on every trial — and only then states the conclusion with its parameters.</p>
+<ul><li><strong>(A)</strong> names the four conditions without saying what any of them is in this setting. A bare list scores nothing: it would read the same for any setting, true or not.</li><li><strong>(B)</strong> gives two conditions at most, loosely, and leaves out independence and the same p.</li><li><strong>(C)</strong> The size of p is irrelevant. A binomial model works for any p from 0 to 1.</li><li><strong>(E)</strong> Whether np is a whole number has nothing to do with whether X is binomial.</li></ul>
+</details>
+<details>
+<summary><strong>Question 9</strong></summary>
+<p><strong>Answer: (B)</strong></p>
+<p>P(X = 9) = C(10, 9) × 0.9⁹ × 0.1¹ = 10 × 0.387420 × 0.1 = <strong>0.387</strong>. C(10, 9) = 10 counts the ten different seeds that could be the one that fails.</p>
+<ul><li><strong>(A)</strong> 0.039 is 0.9⁹ × 0.1 with C(10, 9) left out — the probability of one <strong>particular</strong> arrangement, such as "only the tenth seed fails". The coefficient counts how many arrangements there are.</li><li><strong>(C)</strong> 0.349 is P(X = 10), the probability that all ten germinate.</li><li><strong>(D)</strong> 0.736 is P(X ≥ 9), which also includes ten.</li><li><strong>(E)</strong> 0.000 swaps the exponents: 10 × 0.9¹ × 0.1⁹ is the probability that exactly one seed <strong>germinates</strong>.</li></ul>
+</details>
+<details>
+<summary><strong>Question 10</strong></summary>
+<p><strong>Answer: (E)</strong></p>
+<p>"At least 9" is 9 or 10: P(X ≥ 9) = P(X = 9) + P(X = 10) = 0.387 + 0.349 = <strong>0.736</strong>. Because the two values cannot both happen in one packet, their probabilities add.</p>
+<ul><li><strong>(A)</strong> 0.387 is P(X = 9) alone and leaves out ten.</li><li><strong>(B)</strong> 0.264 is P(X ≤ 8), the complement — "fewer than 9".</li><li><strong>(C)</strong> 0.651 is 1 − P(X = 10) = P(X ≤ 9).</li><li><strong>(D)</strong> 0.613 is 1 − P(X = 9): a complement taken of the wrong event.</li></ul>
+</details>
+<details>
+<summary><strong>Question 11</strong></summary>
+<p><strong>Answer: (C)</strong></p>
+<p>"At least one fails" is the complement of "<strong>none</strong> fails", which is all ten germinating. So P(at least one fails) = 1 − P(X = 10) = 1 − 0.349 = <strong>0.651</strong>.</p>
+<ul><li><strong>(A)</strong> 0.100 is the probability that <strong>one particular</strong> seed fails, not that at least one of ten does.</li><li><strong>(B)</strong> 1.000 adds 0.1 ten times. That double-counts every packet in which more than one seed fails — the same error as a union found by adding — and treats failure as certain.</li><li><strong>(D)</strong> 0.349 is P(X = 10), the complement itself, not 1 minus it.</li><li><strong>(E)</strong> 0.387 is "<strong>exactly</strong> one fails", P(X = 9). "At least one" also includes two, three or more failing.</li></ul>
+</details>
+<details>
+<summary><strong>Question 12</strong></summary>
+<p><strong>Answer: (B)</strong></p>
+<p>For a binomial variable, μ = np = 10 × 0.9 = <strong>9.00 seeds</strong> and σ = √(np(1 − p)) = √(10 × 0.9 × 0.1) = √0.90 = <strong>0.95 seeds</strong>.</p>
+<ul><li><strong>(A)</strong> σ = 0.90 is the <strong>variance</strong>, np(1 − p), with the square root left off.</li><li><strong>(C)</strong> μ = 0.90 is p itself — the probability for one seed, not the expected number out of ten.</li><li><strong>(D)</strong> σ = 3.00 is √(np), with the factor (1 − p) dropped.</li><li><strong>(E)</strong> μ = 1.00 is n(1 − p), the expected number of seeds that <strong>fail</strong>. The success here is germinating.</li></ul>
+</details>
+<details>
+<summary><strong>Question 13</strong></summary>
+<p><strong>Answer: (A)</strong></p>
+<p>μ = 9 is a long-run average over very many packets (2.10.C.1), and σ = 0.95 says individual packets typically miss it by about one seed. P(X = 9) = 0.387, so fewer than two packets in five have exactly 9 germinate.</p>
+<ul><li><strong>(B)</strong> No distribution with σ &gt; 0 produces its mean every time. That is what a non-zero standard deviation means.</li><li><strong>(C)</strong> The expected number of seeds that germinate is np = 9, not 10. One seed in ten fails, on average.</li><li><strong>(D)</strong> has the right instinct and a false fact: 7.0% of packets have 7 or fewer seeds germinate, so not every packet has 8, 9 or 10.</li><li><strong>(E)</strong> Where the packet is bought has no bearing on it. The claim fails for every packet everywhere.</li></ul>
+</details>
+<details>
+<summary><strong>Question 14</strong></summary>
+<p><strong>Answer: (D)</strong></p>
+<p>A binomial probability describes <strong>sets of n trials</strong>, here packets of 10 seeds. Over very many packets, about 34.9% have all ten seeds germinate.</p>
+<ul><li><strong>(A)</strong> is about one individual seed. Each seed germinates with probability 0.9; 0.349 is the probability for a whole packet. The session's reference sheet lists exactly this kind of sentence — <em>"each patient has a 23% chance"</em> — as one that does not score.</li><li><strong>(B)</strong> About 90% of seeds germinate in the long run. 34.9% describes packets, not seeds.</li><li><strong>(C)</strong> A probability promises nothing over three packets. It is possible that none of the three, or all three, have every seed germinate.</li><li><strong>(E)</strong> A given seed fails with probability 0.1.</li></ul>
+</details>
+<h2>Answers 15–17 · Binomial or not</h2>
+<details>
+<summary><strong>Question 15</strong></summary>
+<p><strong>Answer: (E)</strong></p>
+<p>The class has only 24 students and none is put back, so each choice changes what is left. P(first is left-handed) = 10 ÷ 24 = 0.417. If the first is left-handed, P(second is left-handed) = 9 ÷ 23 = 0.391; if not, it is 10 ÷ 23 = 0.435. The trials are not independent, and the probability of success does not stay the same. A not-binomial answer names the condition that fails and what breaks it, as this one does.</p>
+<ul><li><strong>(A)</strong> checks two conditions — two outcomes and a fixed n — and asserts a binomial model without checking the other two. Session 10's error in a new form: the product of probabilities used before independence was established.</li><li><strong>(B)</strong> A binomial p can be any value from 0 to 1.</li><li><strong>(C)</strong> A binomial count runs from 0 to n. X = 0 is always a possible value.</li><li><strong>(D)</strong> The 10% condition is CED content for Unit 3 (3.2.B.1), and it gives no licence in Unit 2. Here it would not apply anyway: 8 is a third of 24.</li></ul>
+</details>
+<details>
+<summary><strong>Question 16</strong></summary>
+<p><strong>Answer: (C)</strong></p>
+<p>Each toss lands heads (success) or not; there are a fixed 20 tosses; tosses are independent; and P(heads) = 0.5 on every toss. All four conditions hold.</p>
+<ul><li><strong>(A)</strong> The number of trials is not fixed: it is decided by the results, since rolling stops at the first six. The prep books call this setting geometric; it is not in this course.</li><li><strong>(B)</strong> X is not a count of successes. It is a total time, which is not a count of anything.</li><li><strong>(D)</strong> Cards are dealt without replacement from a finite deck, so the probability that the next card is red changes with every card dealt: the trials are not independent.</li><li><strong>(E)</strong> Whether one day is rainy is linked to whether the day before was, so the days are not independent; and the chance of rain is not the same on every day.</li></ul>
+</details>
+<details>
+<summary><strong>Question 17</strong></summary>
+<p><strong>Answer: (A)</strong></p>
+<p>The setting states two different probabilities of success: 0.9 on five trials and 0.4 on the other five. The "same p" condition fails in plain sight, and the answer names it.</p>
+<ul><li><strong>(B)</strong> Averaging the two probabilities builds a binomial model the setting does not describe. It happens to give the right mean, 6.5 correct answers, but not the right distribution, so every probability calculated from it would be wrong.</li><li><strong>(C)</strong> There are exactly 10 questions. n is fixed.</li><li><strong>(D)</strong> Each answer is either correct (a success) or not. That is two outcomes, however many options the question offers.</li><li><strong>(E)</strong> Independence is only one of the four conditions. A setting that satisfies it but fails another is still not binomial.</li></ul>
+</details>
+<h2>Answers 18–20 · The call centre's simulation</h2>
+<details>
+<summary><strong>Question 18</strong></summary>
+<p><strong>Answer: (B)</strong></p>
+<p>The estimate is the number of observations in which the event occurred, divided by the number of observations (2.10.D.1). X ≥ 5 occurred in 12 + 7 = 19 of the 50 observations, so the estimate is 19 ÷ 50 = <strong>0.380</strong>.</p>
+<ul><li><strong>(A)</strong> 0.420 is the <strong>exact</strong> value from the binomial probability function. It is correct, but it is not an estimate from these data, which is what the question asked for.</li><li><strong>(C)</strong> 0.240 counts only X = 5, 12 ÷ 50, and leaves out the 7 observations with X = 6.</li><li><strong>(D)</strong> 3.167 is 19 ÷ 6, dividing by the number of calls in one observation instead of the number of observations. A probability cannot exceed 1, so this one fails the 0-to-1 check before any other reasoning is needed.</li><li><strong>(E)</strong> 0.140 counts only X = 6, 7 ÷ 50.</li></ul>
+</details>
+<details>
+<summary><strong>Question 19</strong></summary>
+<p><strong>Answer: (D)</strong></p>
+<p>A simulation gives an <strong>estimate</strong>, never a proof. A second run of 50 would give a different number. The gap between 0.380 and 0.420 is ordinary variation from one run to the next, and the law of large numbers (2.3.A.7) says more observations would tend to close it. Where an exact value is available, the comparison between the two is the point.</p>
+<ul><li><strong>(A)</strong> No finite number of observations establishes a probability exactly. 50 are enough to see the shape and centre of the distribution, and too few to pin a probability down to within a few hundredths — as this run shows.</li><li><strong>(B)</strong> A difference of 0.04 in 50 observations is what an honest simulation produces. A run that matched the exact value to three decimal places would be the surprising one.</li><li><strong>(C)</strong> One observation is a set of 6 calls. Six observations would give a far worse estimate, not a better one.</li><li><strong>(E)</strong> reverses the relationship: the exact value is what the estimate is trying to reach.</li></ul>
+</details>
+<details>
+<summary><strong>Question 20</strong></summary>
+<p><strong>Answer: (E)</strong></p>
+<p>Each part of a sound plan is there. One <strong>observation</strong> is a set of n = 6 calls, each resolved with the right probability, 0.7. The recorded value is X, the count of successes. The process is repeated many times. The estimate is the number of observations with the event, divided by the number of observations.</p>
+<ul><li><strong>(A)</strong> simulates single calls, so it estimates p = 0.7, the probability for <strong>one call</strong>, not the probability for a set of six.</li><li><strong>(B)</strong> divides by 6, the number of calls in one observation, instead of the number of sets.</li><li><strong>(C)</strong> stops when a call is not resolved, so the number of trials is not fixed. That is the setting from question 16(A), and it models a different variable.</li><li><strong>(D)</strong> One observation is a single 0 or 1. It cannot estimate a probability.</li></ul>
+</details>
+<h2>Answers 21–22 · Two more</h2>
+<details>
+<summary><strong>Question 21</strong></summary>
+<p><strong>Answer: (A)</strong></p>
+<p>μ = Σ x·P(x) = 1(0.15) + 2(0.30) + 3(0.35) + 4(0.20) = 2.60 passengers. It is a <strong>parameter</strong>: a single fixed value of the distribution (2.9.A.1). The engineer's 2.90 is a <strong>statistic</strong>: a mean of 30 trips drawn from that distribution. A different 30 trips would give a different statistic, so the two numbers differing is expected.</p>
+<ul><li><strong>(B)</strong> A recent statistic does not replace a parameter.</li><li><strong>(C)</strong> Averaging a parameter with a statistic gives a number that describes neither.</li><li><strong>(D)</strong> "Mean" names a calculation, not a status. The mean of the distribution is a parameter; the mean of 30 observed trips is a statistic.</li><li><strong>(E)</strong> A 30-trip mean of 2.90 is the kind of value this distribution produces. Session 1's distinction applies unchanged: statistics vary from sample to sample, and parameters do not.</li></ul>
+</details>
+<details>
+<summary><strong>Question 22</strong></summary>
+<p><strong>Answer: (B)</strong></p>
+<p>The standard deviation measures how far values typically lie from the mean, weighted by probability. In Q, 0.60 of the probability sits at 0 and 4, two units from the mean; in P, 0.80 of it sits at 1, 2 or 3, within one unit. Computed: σ for P is 1.10 and σ for Q is 1.64.</p>
+<ul><li><strong>(A)</strong> The height of the tallest bar measures how concentrated a distribution is at one value. P's tall bar sits exactly on the mean, which makes its spread <em>smaller</em>, not larger.</li><li><strong>(C)</strong> Two distributions can share a mean and a set of values and still have very different spreads. That is what this pair shows.</li><li><strong>(D)</strong> Both distributions have five bars.</li><li><strong>(E)</strong> These are probability distributions, not samples. Their standard deviations are parameters and are fixed by the probabilities shown; there are no observations to count.</li></ul>
+</details>
+<hr>
+<hr>
+<h1>Marking and diagnosis</h1>
+<h2>Score</h2>
+<p>One mark per question. <strong>Total 22.</strong></p>
+<div class="tbl"><table><thead><tr><th>Score</th><th>Reading</th></tr></thead><tbody><tr><td>19–22</td><td>Secure. Session 12 can build the normal distribution straight on top.</td></tr><tr><td>15–18</td><td>Sound. Reteach only the items missed, using the table below.</td></tr><tr><td>10–14</td><td>The formulas are there but are not yet chosen from the words. Re-run Scenario B before Session 12.</td></tr><tr><td>0–9</td><td>Reteach Session 11. Session 12's sampling distributions are distributions of exactly this kind, and they will not hold.</td></tr></tbody></table></div>
+<h2>What each miss points to</h2>
+<p>Each row names the <strong>theory to reread</strong> and <strong>where it is applied</strong>, in the order the session teaches them.</p>
+<div class="tbl"><table><thead><tr><th>Missed</th><th>Theory to reread</th><th>Where it is applied</th></tr></thead><tbody><tr><td>1</td><td>The probability distribution of a discrete random variable (2.8.A.2)</td><td>The 400 orders, and the probability distribution they give</td></tr><tr><td>2, 3</td><td>The cumulative probability distribution (2.8.A.5)</td><td>The graph of the distribution, and the cumulative version</td></tr><tr><td>4</td><td>The expected value of a discrete random variable (2.9.A.2)</td><td>The owner's "the average order is three drinks"</td></tr><tr><td>5, 7</td><td>Interpreting μ and σ for a specific population (2.9.B.1)</td><td>What the café may now write about an order</td></tr><tr><td>6, 22</td><td>The standard deviation of a discrete random variable, and its variance (2.9.A.3) · Table, graph or function: three ways to show the same distribution (2.8.A.4)</td><td>The spread of the order size, and what one order typically does · The graph of the distribution, and the cumulative version</td></tr><tr><td>8, 15, 16, 17</td><td>The binomial random variable, and the four things that must hold (2.10.A.1)</td><td>Justifying the binomial model for the twelve booked patients · Two settings at the same clinic that are not binomial</td></tr><tr><td>9, 10, 11</td><td>The binomial probability function (2.10.E.1)</td><td>Exactly one, none, and at least two: the binomial probability function at work</td></tr><tr><td>12</td><td>The mean and standard deviation of a binomial distribution (2.10.B.1)</td><td>The mean and standard deviation of the number who miss</td></tr><tr><td>13, 14</td><td>Interpreting a binomial mean, standard deviation and probability (2.10.C.1)</td><td>The manager's "1.2 patients a session, so book one extra" · What St Mary's may now write about a session</td></tr><tr><td>18, 19</td><td>Estimating a binomial probability from simulated data (2.10.D.1)</td><td>Twenty trials, and how the prediction fared · A thousand trials, and the estimate that gets better</td></tr><tr><td>20</td><td>Where a distribution comes from: the rules of probability, or a simulation (2.8.A.3) · Estimating a binomial probability from simulated data (2.10.D.1)</td><td>The prediction, written down before anything is run</td></tr><tr><td>21</td><td>Parameters, and why a parameter is a single fixed value (2.9.A.1)</td><td>Twenty trials, and how the prediction fared</td></tr></tbody></table></div>
+<blockquote><strong>The three misses to treat as urgent.</strong> <strong>Question 4 or 6.</strong> Averaging the labels instead of weighting them, and stopping at the variance, are the two errors that survive a correct understanding of everything else. Both give a confident, wrong number. <strong>Question 8 or 15.</strong> 2.10.A is marked on what is written: a model asserted rather than justified scores nothing, however good the arithmetic that follows. <strong>Question 14.</strong> A binomial probability describes sets of trials, never one individual, and Session 12's sampling distributions rest on reading probabilities at the right level.</blockquote>
+<hr>
+<p><em>CED references: Topic 2.8 (2.8.A.1–5), Topic 2.9 (2.9.A.1–3, 2.9.B.1), Topic 2.10 (2.10.A.1, 2.10.B.1, 2.10.C.1, 2.10.D.1, 2.10.E.1). Course and Exam Description effective Fall 2026; formulas as printed on its reference sheet, pdf page 233.</em></p>
+<p><em>Every number in this test was computed and checked by script: every distribution sums to 1, every probability is exact to 3 decimal places, every mean and standard deviation was computed both from its formula and from the full distribution, and each distractor was recomputed from the specific error it represents so that none can coincide with its key. The call centre's 50 observations come from one simulation run whose seed was fixed before it ran; the run was not chosen for its result.</em></p>
+</main>
+<script>window.COURSE_NAV={"kicker": "CED 2.8–2.10 · 22 questions", "title": "Session 11 Test", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "plan.html", "label": "The 20-hour plan", "current": false}]}, {"label": "Block A · Describing one variable", "items": [{"href": "s01-tutor.html", "label": "Session 1 · Tutor", "current": false}, {"href": "s01-student.html", "label": "Session 1 · Student", "current": false}, {"href": "s01-test.html", "label": "Session 1 · Test", "current": false}, {"href": "s02-tutor.html", "label": "Session 2 · Tutor", "current": false}, {"href": "s02-student.html", "label": "Session 2 · Student", "current": false}, {"href": "s02-test.html", "label": "Session 2 · Test", "current": false}, {"href": "s03-tutor.html", "label": "Session 3 · Tutor", "current": false}, {"href": "s03-student.html", "label": "Session 3 · Student", "current": false}, {"href": "s03-test.html", "label": "Session 3 · Test", "current": false}]}, {"label": "Block B · Describing two variables", "items": [{"href": "s04-tutor.html", "label": "Session 4 · Tutor", "current": false}, {"href": "s04-student.html", "label": "Session 4 · Student", "current": false}, {"href": "s04-test.html", "label": "Session 4 · Test", "current": false}, {"href": "s05-tutor.html", "label": "Session 5 · Tutor", "current": false}, {"href": "s05-student.html", "label": "Session 5 · Student", "current": false}, {"href": "s05-test.html", "label": "Session 5 · Test", "current": false}]}, {"label": "Block C · Collecting data", "items": [{"href": "s06-tutor.html", "label": "Session 6 · Tutor", "current": false}, {"href": "s06-student.html", "label": "Session 6 · Student", "current": false}, {"href": "s06-test.html", "label": "Session 6 · Test", "current": false}, {"href": "s07-tutor.html", "label": "Session 7 · Tutor", "current": false}, {"href": "s07-student.html", "label": "Session 7 · Student", "current": false}, {"href": "s07-test.html", "label": "Session 7 · Test", "current": false}]}, {"label": "Block D · Probability and distributions", "items": [{"href": "s08-tutor.html", "label": "Session 8 · Tutor", "current": false}, {"href": "s08-student.html", "label": "Session 8 · Student", "current": false}, {"href": "s08-test.html", "label": "Session 8 · Test", "current": false}, {"href": "s09-tutor.html", "label": "Session 9 · Tutor", "current": false}, {"href": "s09-student.html", "label": "Session 9 · Student", "current": false}, {"href": "s09-test.html", "label": "Session 9 · Test", "current": false}, {"href": "s10-tutor.html", "label": "Session 10 · Tutor", "current": false}, {"href": "s10-student.html", "label": "Session 10 · Student", "current": false}, {"href": "s10-test.html", "label": "Session 10 · Test", "current": false}, {"href": "s11-tutor.html", "label": "Session 11 · Tutor", "current": false}, {"href": "s11-student.html", "label": "Session 11 · Student", "current": false}, {"href": "s11-test.html", "label": "Session 11 · Test", "current": true}]}, {"label": "Interactive", "items": [{"href": "tools/unit1-explorer.html", "label": "Unit 1 Explorer", "current": false}, {"href": "tools/boxplot-builder.html", "label": "Boxplot Builder", "current": false}, {"href": "tools/guess-correlation.html", "label": "Guess the Correlation", "current": false}, {"href": "tools/least-squares-fitter.html", "label": "Least-squares Fitter", "current": false}, {"href": "tools/sampling-methods.html", "label": "Sampling Methods", "current": false}, {"href": "tools/sampling-bias.html", "label": "Sampling Bias", "current": false}, {"href": "tools/overbooking-simulation.html", "label": "Overbooking Simulation", "current": false}, {"href": "tools/binomial-explorer.html", "label": "Binomial Explorer", "current": false}]}], "prev": {"href": "s11-student.html", "label": "Session 11 · Student"}, "next": {"href": "tools/unit1-explorer.html", "label": "Unit 1 Explorer"}, "variants": [{"href": "s11-tutor.html", "label": "Tutor", "current": false}, {"href": "s11-student.html", "label": "Student", "current": false}, {"href": "s11-test.html", "label": "Test", "current": true}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

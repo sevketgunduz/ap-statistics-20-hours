@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 11, Random Variables, Their Parameters and the Binomial Distribution · AP Statistics in Twenty Hours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,600;0,700;1,600&display=swap">
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+<main class="page">
+<h1>Session 11 — Random Variables, Their Parameters and the Binomial Distribution</h1>
+<p class="standfirst"><strong>AP Statistics · Twenty-Hour Course · One-to-one tutoring edition</strong><br><strong>CED Topics 2.8, 2.9, 2.10 · Skills 3.A, 3.B, 3.C, 3.D, 4.B, 4.D · about 246 minutes, plus the 30-minute Session 9 test</strong></p>
+<hr>
+<h2>Where this session sits</h2>
+<p>Sessions 8 to 10 built probability on top of a table of counts. Every question was about one randomly chosen individual, and every answer was a share of a group: 250 of 294 Villages students, 60 of 400 first appointments. Today the object of study changes. Instead of asking <em>what is the probability of this event</em>, we attach a <strong>number</strong> to each outcome of a random process and then describe the whole collection of numbers at once. That object is a <strong>random variable</strong>, and the list of its values with their probabilities is a <strong>probability distribution</strong> (2.8).</p>
+<p>Once a distribution exists it can be summarised, and the two summaries are the ones Unit 1 used on data: a centre and a spread. Here they are <strong>parameters</strong> rather than statistics, because they describe the distribution itself and not a sample from it — a single fixed value each (2.9.A.1). The expected value μ is the long-run average of the random variable, and the standard deviation σ is the typical distance of its values from that average (2.9). Both must be interpreted for a specific population, which is a separate learning objective and a separate mark (2.9.B).</p>
+<p>The session's second half is one particular random variable that turns up everywhere: the <strong>count of successes in n independent trials</strong>, each with the same probability p. That is the <strong>binomial</strong> random variable (2.10). Its four conditions have to be <em>justified</em>, not asserted — the course description makes that a Skill 4.B objective of its own. Its probabilities come from a formula that is printed on the exam's reference sheet, and so do its mean and standard deviation. What is not printed, and what the marks are actually for, is knowing when the model applies and what the answers mean.</p>
+<p>Both scenarios carry forward. The <strong>café</strong>, whose drinks-per-hour and loyalty data have run since Session 2, supplies a distribution built from 400 till records — a random variable that is <em>not</em> binomial, worked end to end. <strong>St Mary's clinic</strong>, whose 1,000 appointment records have run since Session 8, supplies the binomial: twelve patients booked into one session, each missing with the probability the records give.</p>
+<h3>Learning objectives for topics 2.8, 2.9 and 2.10</h3>
+<p>Verbatim from the course description.</p>
+<div class="tbl"><table><thead><tr><th>Code</th><th>Objective</th><th>Skill</th></tr></thead><tbody><tr><td>2.8.A</td><td>Construct a probability distribution for a discrete random variable.</td><td>3.A</td></tr><tr><td>2.9.A</td><td>Calculate the mean and standard deviation for a discrete random variable.</td><td>3.B</td></tr><tr><td>2.9.B</td><td>Interpret the mean and standard deviation for a discrete random variable.</td><td>4.D</td></tr><tr><td>2.10.A</td><td>Justify why a random variable is or is not a binomial random variable.</td><td>4.B</td></tr><tr><td>2.10.B</td><td>Calculate the mean and standard deviation for a binomial distribution.</td><td>3.D</td></tr><tr><td>2.10.C</td><td>Interpret the mean, standard deviation, and probabilities for a binomial distribution.</td><td>4.D</td></tr><tr><td>2.10.D</td><td>Estimate probabilities of binomial random variables using data from a simulation.</td><td>3.C</td></tr><tr><td>2.10.E</td><td>Calculate probabilities for a binomial distribution.</td><td>3.C</td></tr></tbody></table></div>
+<p>The skills, verbatim: <strong>3.A</strong> <em>Construct tabular and graphical representations of data and distributions.</em> · <strong>3.B</strong> <em>Calculate summary statistics, relative positions of points within a distribution, and predicted responses.</em> · <strong>3.C</strong> <em>Calculate and estimate expected counts, percentages, probabilities, and intervals.</em> · <strong>3.D</strong> <em>Calculate means, standard deviations, and parameters for probability distributions.</em> · <strong>4.B</strong> <em>Justify a claim based on statistical calculations and results.</em> · <strong>4.D</strong> <em>Interpret statistical calculations and results to assess meaning or a claim.</em></p>
+<p>Eight objectives and fifteen essential-knowledge statements — 2.8.A.1 to 2.8.A.5, 2.9.A.1 to 2.9.A.3, 2.9.B.1, 2.10.A.1, 2.10.B.1, 2.10.C.1, 2.10.D.1 and 2.10.E.1. Every one is stated in the theory section and then applied at least twice.</p>
+<h3>What the course description does and does not ask for</h3>
+<p>Read this before teaching. On these three topics the prep books carry a whole extra topic that the 2026 framework does not have, and several names it never uses.</p>
+<ul><li><strong>Combining and transforming random variables is not in this framework.</strong> There is no rule here for the mean or the variance of a sum or a difference of random variables, and no rule for what happens to μ and σ when a random variable is multiplied by a constant. Eight separate phrasings were searched through the whole course description and every one returns <strong>zero</strong> occurrences; Unit 2 runs 2.1 to 2.12 and contains no such topic. Barron's still teaches it at pdf 287–288 and 5 Steps at pdf 160 and 174. <strong>Teach none of it</strong>, and if the student raises it, use the red box below.</li><li><strong>Every formula this session needs is printed on the exam's reference sheet</strong>, which is reproduced in the course description at pdf page 233. Section II of that sheet gives P(A ∪ B), P(A | B), μ and σ for a discrete random variable, the binomial probability function, and μ = np with σ = √(np(1 − p)). The student does not memorise any of them. What the sheet cannot do is tell them which one applies, and that is where every mark on this topic is.</li><li><strong>"Variance" is content here</strong>, but only as far as 2.9.A.3 takes it: the square of the standard deviation of a random variable, written V(X). There is no further use of variance in Unit 2 — in particular, no adding of variances, because that belongs to the topic the framework has dropped.</li><li><strong>2.9.A.1's definition of a parameter is the one from Session 1</strong>, now stated for a probability distribution: a numerical value measuring a characteristic of a probability distribution of a random variable, or of a population, whose value is a single fixed value. Recall the parameter-and-statistic distinction; do not re-teach it.</li><li><strong>The binomial conditions must be justified, not listed.</strong> 2.10.A is Skill 4.B, the justification skill. A complete answer names each condition <em>and</em> says what in the setting satisfies it, in the setting's own words.</li><li><strong>Session 10's content is assumed.</strong> Conditional probability (2.6.A.1), the general multiplication rule (2.6.A.2), independence (2.7.A.1) and the union (2.7.A.3) are recalled by name where they are used, and not re-taught. Independence matters today because 2.10.A.1 requires the trials to be <strong>independent</strong>; the probability that the first two of twelve patients both miss is last session's product form, used with its condition checked.</li><li><strong>The framework gives no numerical licence for treating draws without replacement as independent in Unit 2.</strong> The <strong>10% condition</strong> does exist in the course description — it is essential knowledge 3.2.B.1.ii and reappears in every proportion and mean procedure in Units 3 and 4 — but it belongs to sampling distributions, not to the binomial setting. In Unit 2 the honest move is to state the independence assumption out loud and say what would break it.</li></ul>
+<div class="note red"><span class="lbl">Off-syllabus content and off-syllabus names, not taught as examinable</span><p><strong>Combining and transforming random variables</strong> — the mean and variance of a sum or difference, and the effect of adding or multiplying by a constant — has <strong>zero occurrences</strong> in the course description and is on the removed-topics register. Barron's pdf 287–288 and 5 Steps pdf 160 and 174 still teach it. Nothing in this session, this homework or this course's tests uses it.</p>
+<p><strong>Geometric distributions</strong> (Barron's pdf 296–298, 5 Steps pdf 191–198) remain on the register: zero occurrences, and — checked directly — the Fall 2026 formula sheet at pdf page 233 does <strong>not</strong> print them either. "The number of trials until the first success" is not a distribution this course knows.</p>
+<p>Three <strong>names</strong> that are absent from the framework, though the ideas behind two of them are not. A <strong>probability histogram</strong> (5 Steps pdf 167) is what the framework calls a <strong>graph</strong> of the distribution (2.8.A.4); draw it, call it a graph. A <strong>Bernoulli trial</strong> (5 Steps pdf 192) is what the framework calls a trial with two possible outcomes. <strong>binompdf</strong> and <strong>binomcdf</strong> (Barron's pdf 292–294, 5 Steps pdf 193–196) are calculator keys, not framework terms: they are allowed in the exam and they are not an answer on their own, because a justification needs the formula and the numbers in it.</p></div>
+<h3>What the formula sheet gives you in the exam</h3>
+<p>Checked against the course description's own copy of the sheet, pdf page 233, section II. Students who know this stop wasting revision time on memorising and start spending it on recognition.</p>
+<div class="tbl"><table><thead><tr><th>On the sheet, free</th><th>Not on the sheet — you supply it</th></tr></thead><tbody><tr><td>μ = E(X) = Σ xᵢ · P(xᵢ)</td><td>that the probabilities must sum to 1</td></tr><tr><td>σ = √[ Σ (xᵢ − μ)² · P(xᵢ) ]</td><td>that V(X) = σ², and what σ means in context</td></tr><tr><td>P(X = x) = C(n, x) pˣ (1 − p)ⁿ⁻ˣ</td><td>the four conditions that let you use it at all</td></tr><tr><td>μ = np and σ = √(np(1 − p))</td><td>that these two apply <strong>only</strong> to a binomial</td></tr><tr><td>P(A ∪ B) and P(A | B), from Sessions 9 and 10</td><td>which of them the question is asking for</td></tr></tbody></table></div>
+<h3>Timing and who talks</h3>
+<p><strong>The Session 9 test comes first.</strong> Following the pattern of the earlier sessions — Session 7's test opened Session 9, Session 8's opened Session 10 — give Session 9's multiple-choice test at the start of this session, before the homework debrief: 16 questions, 30 minutes, as the test page states. The pattern has not been confirmed as a rule; if your own plan differs, follow it. The clock below starts when the test is finished.</p>
+<div class="tbl"><table><thead><tr><th>Minutes</th><th>Segment</th><th>Who talks</th></tr></thead><tbody><tr><td>0–16</td><td>Homework debrief and diagnostic</td><td>Student</td></tr><tr><td>16–92</td><td><strong>Theory</strong>: random variables; the distribution and its two rules; where a distribution comes from; table, graph and function; the cumulative distribution; parameters; expected value; standard deviation and variance; interpreting both; the binomial setting and its four conditions; the binomial probability function; np and √(np(1 − p)); interpreting a binomial; estimating from a simulation (2.8–2.10)</td><td>Both</td></tr><tr><td>92–134</td><td><strong>Scenario A</strong>: the café's 400 orders — a distribution, its graph, its cumulative version, μ, σ and V(X), and the owner's unweighted average</td><td>Both</td></tr><tr><td>134–160</td><td><strong>Activity</strong>: Predict and Confirm with the Binomial Explorer, n = 16 and p = 0.5</td><td>Student</td></tr><tr><td>160–208</td><td><strong>Scenario B</strong>: St Mary's — twelve booked patients, the binomial justified, its probabilities, its mean and standard deviation, and two settings that are not binomial</td><td>Both</td></tr><tr><td>208–232</td><td>Solo case: the library's eight members and their e-books</td><td>Student</td></tr><tr><td>232–246</td><td>Teach it back, set homework</td><td>Student</td></tr><tr class="tot"><td><strong>Total</strong></td><td><strong>246 minutes of teaching, after the 30-minute Session 9 test</strong></td><td></td></tr></tbody></table></div>
+<p>The course description allots <strong>six class periods</strong> to these three topics — two each — against four for Session 9 and four for Session 10. This is the longest session in the course, and deliberately so: eight learning objectives, fifteen essential-knowledge statements, four formulas and one model whose conditions carry their own marks. Nothing is cut, compressed or moved into the homework; the homework practises what the session has already taught.</p>
+<hr>
+<h2>0–16 min · Homework debrief and diagnostic</h2>
+<h3>The Session 10 homework: two lists and two errors</h3>
+<p>The student arrives with the Session 10 homework self-marked. Ask for the two lists: <em>"Which did you get wrong, and which did you put a question mark on?"</em> Spend the time on those only.</p>
+<p><strong>The two errors to check for specifically:</strong></p>
+<ul><li><strong>Part D: the product form used before independence was established.</strong> D3 asked for the probability that both of two patients drawn from Hillcrest's 18 would recommend it; the answer is (9 ÷ 18) × (8 ÷ 17) = 0.235, and D4 asked why 0.500 × 0.500 = 0.250 is wrong. A student who multiplied two unconditional probabilities has imported a rule without its condition. Six minutes here, because <strong>today's binomial model is built on exactly that condition</strong>: 2.10.A.1 requires the n trials to be <strong>independent</strong>, and the whole reason the clinic's twelve booked patients can be modelled binomially — while an audit of twelve records drawn from a day's list cannot — is the difference D3 and D4 were about.</li><li><strong>Part C: a union found by adding, with the overlap left double-counted.</strong> C2 asked for P(Central ∪ borrows both formats) and C3 named the 45 members counted twice. Four minutes, and then point forward: today the union is still available, but the question will more often be <em>at least one</em>, where the efficient route is the complement, 1 − P(none), with the multiplication rule underneath it.</li></ul>
+<p>Worth a minute each if they were wrong: <strong>A5</strong>, the derivation of P(A ∩ B) = P(A) × P(B), which is the single line that makes the binomial formula's pˣ(1 − p)ⁿ⁻ˣ make sense; and <strong>E6</strong>, the two Hillcrest draws, which is the first thing the binomial conditions will exclude.</p>
+<p>Then the diagnostic.</p>
+<h3>Four diagnostic questions on values, chances and what to expect</h3>
+<p>Four quick questions, answers out loud. They test what today is built on: a sample space with numbers attached, the product form with its condition, and the difference between a parameter and a statistic.</p>
+<p><strong>Q1.</strong> <em>"One fair six-sided die is rolled. Write down every possible value of the number showing, with its probability. What do the probabilities add to, and why must they?"</em></p>
+<p><strong>Q2.</strong> <em>"Three fair coins are tossed. What is the probability all three come up heads? Name the rule you used and the condition it needs."</em></p>
+<p><strong>Q3.</strong> <em>"Of Oakfield's 200 surveyed students, 95 have a school lunch. If 40 students are chosen at random, how many would you expect to have a school lunch? Say how you got the number."</em></p>
+<p><strong>Q4.</strong> <em>"A school's 900 students have a mean of 1.4 siblings each. Is 1.4 a parameter or a statistic? Can any one student have 1.4 siblings?"</em></p>
+<div class="tbl"><table><thead><tr><th>What you hear</th><th>What it means</th><th>Where to start</th></tr></thead><tbody><tr><td>Q1: six values, each 1 ÷ 6, "they add to 1 because one of them must happen"</td><td>The idea of a distribution is already there; only the name is new</td><td>Move briskly through the first three theory subsections and spend the time saved on the binomial conditions</td></tr><tr><td>Q1: the probabilities given but no reason they total 1</td><td>2.8.A.2's second sentence is the gap, and it is the check that catches half of all table errors</td><td>Teach <em>The probability distribution of a discrete random variable</em> slowly, and insist on the Σ P(x) = 1 check on every table today</td></tr><tr><td>Q2: 0.125, "multiplication, and the tosses are independent"</td><td>Session 10 landed, and the binomial formula's power terms will follow easily</td><td>Say so; the binomial is this answer with the counting put in front of it</td></tr><tr><td>Q2: 0.125 with no condition named, or 3 × 0.5 = 1.5</td><td>The product form has no condition attached to it</td><td>Rerun Session 10's derivation before the binomial subsections, or 2.10.A.1's "independent" will be read as decoration</td></tr><tr><td>Q3: 19, "40 × 0.475"</td><td>The expected count is already intuitive; np will be a name for something they do</td><td>Introduce μ = np as the formula for what they just did, and spend the time on σ</td></tr><tr><td>Q3: "you cannot know"</td><td>True of any single sample, and not what the question asks</td><td>Teach <em>The expected value of a discrete random variable</em> as a long-run average, and come back to this question at the end of it</td></tr><tr><td>Q4: "parameter — it describes all 900 — and no student can have 1.4 siblings"</td><td>Ready for 2.9.A.1 and for the session's first trap</td><td>Confirm, and tell them the café's owner is about to make the opposite mistake</td></tr><tr><td>Q4: "statistic", or "so 1.4 must be wrong"</td><td>Session 1's distinction has faded, and the attainability trap is live</td><td>Reteach nothing: ask who the 1.4 describes. Then make <em>Parameters, and why a parameter is a single fixed value</em> the slowest subsection of the theory</td></tr></tbody></table></div>
+<hr>
+<h2>16–92 min · Theory — random variables, their parameters and the binomial distribution</h2>
+<p>Every concept the session uses is stated here, before any scenario data. Put each subsection on the shared screen, read the rule with the student, and have them say what it does <strong>not</strong> say. Each subsection carries two examples doing different jobs: the <em>Illustration</em> is deliberately bare, so the structure shows with nothing to distract from it, and the <em>Education example</em> is a study of the kind this course is about, so the rule is seen doing something. Read bare first and concrete second.</p>
+<p>The bare case is one made-up random variable <strong>X</strong> taking the values 0, 1, 2 and 3, and later one made-up binomial with n = 4 and p = 0.25. The café, St Mary's and the library come afterwards and apply these rules; when a question there needs a definition, point back to the subsection here.</p>
+<p><strong>The education examples continue the strand from Sessions 6 to 10</strong>: the <strong>district</strong> — its 400 Year 11 pupils, now recorded by how many of the four mock papers each one passed, and its summer-school lottery of 50 applicants for 30 places — and the <strong>university's first-year statistics module</strong>, whose marking moderation panel selects one script in six at random, independently, from each marker's batch of twelve.</p>
+<p><strong>The made-up random variable, for reference.</strong></p>
+<div class="tbl"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead><tbody><tr><td>P(X = x)</td><td>0.100</td><td>0.400</td><td>0.300</td><td>0.200</td></tr></tbody></table></div>
+<div class="checks"><span class="chk">Σ P(X = x) = 0.100 + 0.400 + 0.300 + 0.200 = 1</span><span class="chk">every probability is between 0 and 1 (2.4.A.3, Session 9)</span></div>
+<h3>What Sessions 8 to 10 established, and the object today adds (2.1–2.7 recalled)</h3>
+<p>Retrieval, not teaching. Make the student give all six back before anything new is said.</p>
+<div class="tbl"><table><thead><tr><th>From Sessions 8–10</th><th>In one line</th><th>Code</th></tr></thead><tbody><tr><td>Sample space</td><td>all possible <strong>nonoverlapping</strong> outcomes of a random process</td><td>2.4.A.1</td></tr><tr><td>P(E) by counting</td><td>outcomes in E ÷ outcomes in the sample space, if they are equally likely</td><td>2.4.A.2</td></tr><tr><td>The complement</td><td>P(E′) = 1 − P(E), which is how "at least one" is computed</td><td>2.4.A.4</td></tr><tr><td>Conditional probability</td><td>P(A | B) = P(A ∩ B) ÷ P(B) — the cell over the conditioning total</td><td>2.6.A.1</td></tr><tr><td>Independence</td><td>knowing about A does not change the probability of B; then P(A ∩ B) = P(A) × P(B)</td><td>2.7.A.1</td></tr><tr><td>Estimating by simulation</td><td>model the chance device, define a trial and the event, run many trials, estimate = trials with the event ÷ trials</td><td>2.3.A</td></tr></tbody></table></div>
+<p>What those sessions could not do. Every probability so far attached to <strong>one event at a time</strong>. There was no single object holding <em>all</em> the outcomes of a process together with their probabilities, and therefore nothing to take an average of. A table of counts has a mean only because the data are sitting there; a random process has one only once every outcome has a number and a probability. Supplying that object is topic 2.8, and the two summaries that follow from it are topic 2.9.</p>
+<p><em>Illustration:</em> Session 9 could say that for the made-up X above, P(X = 1) = 0.400 and P(X ≥ 2) = 0.500. What it could not say is what X is <strong>on average</strong> — that question needs all four values and all four probabilities at once.</p>
+<p><em>Education example:</em> the district knows that of its 400 Year 11 pupils, 180 passed all four mock papers and 12 passed none. Sessions 8 to 10 could give the probability that a randomly chosen pupil passed all four, 0.450, and the probability of passing at least one, 0.970. The governors' question — <em>how many papers does a pupil pass on average, and how much do pupils vary?</em> — needs the whole distribution, and is today's.</p>
+<h3>Random variables (2.8.A.1)</h3>
+<p>A <strong>random variable</strong> is a variable whose values have <strong>numerical outcomes</strong> that result from a random phenomenon. Write the variable with a capital letter, X, and a particular value with a small letter, x; "X = 2" is then an event, and P(X = 2) is its probability.</p>
+<p>The word doing the work is <em>numerical</em>. Session 8's two-way tables held categorical outcomes — bus, car, walk — and a random variable requires a number attached to each outcome of the random process. Sometimes the number is already there (the drinks in an order); sometimes it is a <strong>count of outcomes of interest</strong> (how many of twelve patients miss). A <strong>discrete</strong> random variable, which is all of Unit 2 until topic 2.11, takes values that are countable: you can list them.</p>
+<p>What it does not say. It does not say the values must be equally likely — that was Session 9's counting formula, and it is a special case. It does not say the values must be whole numbers, only numerical. And it does not say the variable is random in the loose sense of "haphazard": the randomness is in the <em>phenomenon</em>, and X is a perfectly definite function of its outcome.</p>
+<p><em>Illustration:</em> for the made-up X, the possible values are 0, 1, 2 and 3. "X = 1" is an event with probability 0.400; "X" on its own is not a number, it is the variable.</p>
+<p><em>Education example:</em> for one of the district's 400 Year 11 pupils chosen at random, let <strong>X = the number of the four mock papers that pupil passed</strong>. Its possible values are 0, 1, 2, 3 and 4 — a numerical outcome of a random phenomenon, the random choice of the pupil. The pupil's <em>form group</em> is also an outcome of that choice, and is not a random variable, because it is not a number.</p>
+<h3>The probability distribution of a discrete random variable (2.8.A.2)</h3>
+<p>A <strong>probability distribution</strong> for a discrete random variable shows the probability associated with <strong>every possible value</strong> of the random variable. The sum of the probabilities over all possible values is <strong>1</strong>.</p>
+<div class="formula">Σ P(X = x) = 1, the sum taken over every possible value x
+
+P(X = x) — the probability that the random variable takes the particular value x
+every P(X = x) is between 0 and 1 (2.4.A.3)</div>
+<p>Two conditions, then: no value is left out, and the probabilities total 1. They are not decorations. The total is the arithmetic check that catches a missed value or a mis-typed probability, and it is the first thing to write under any distribution you have constructed.</p>
+<p>What it does not say. It does not say the probabilities are equal. It does not say the values have to start at 0 or run consecutively. It does not permit a probability above 1 or below 0, so a distribution containing 1.2 is not a rounding problem but a wrong distribution. And it does not say a value with probability 0 must be omitted — if a value is possible in principle and has probability 0.000 to three places, write it down and say so.</p>
+<p><em>Illustration:</em> the table above is a probability distribution: four values, each with a probability, totalling 0.100 + 0.400 + 0.300 + 0.200 = 1. Drop the value 3 and the remaining probabilities total 0.800, which is the signal that a value is missing.</p>
+<p><em>Education example:</em> the district's 400 Year 11 pupils, by the number of the four mock papers passed — 12 passed none, 28 passed one, 60 passed two, 120 passed three and 180 passed all four. Dividing each count by 400 gives the distribution of X for a randomly chosen pupil:</p>
+<div class="tbl"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>P(X = x)</td><td>0.030</td><td>0.070</td><td>0.150</td><td>0.300</td><td>0.450</td></tr></tbody></table></div>
+<div class="checks"><span class="chk">counts 12 + 28 + 60 + 120 + 180 = 400</span><span class="chk">probabilities 0.030 + 0.070 + 0.150 + 0.300 + 0.450 = 1</span></div>
+<h3>Where a distribution comes from: the rules of probability, or a simulation (2.8.A.3)</h3>
+<p>A discrete probability distribution can be <strong>determined using the rules of probability</strong> or <strong>estimated with a simulation</strong>. Those are the only two sources, and they answer different needs.</p>
+<p>The rules of probability give the distribution <strong>exactly</strong>, and they are what you use when the random phenomenon is simple enough to analyse: a die, a draw from a known population, n independent trials with a known p. A <strong>simulation</strong> gives an <strong>estimate</strong>, and it is what you use when the process is too tangled to analyse — Session 8's overbooked clinic was exactly that case — or when you want to check an analysis you do not trust. Session 8's five steps are unchanged: model the chance device, define one trial, define the event, run many trials, and estimate the probability as the number of trials with the event divided by the number of trials.</p>
+<p>What it does not say. It does not say the simulation gives the probability; it gives an <strong>estimate</strong> of it, and a different run gives a different estimate. It does not say more trials remove the error — they shrink it, which is the law of large numbers from Session 8 (2.3.A.7) and is a statement about the long run only. And it does not say the two routes compete: where both are available, agreement between them is the best check there is, and this session's activity is built on exactly that comparison.</p>
+<p><em>Illustration:</em> the made-up X above could be given to you as a table (the rules of probability route, finished), or you could run 1,000 trials of whatever process produces it and read off relative frequencies of 0.093, 0.411, 0.289 and 0.207. The second is an estimate of the first.</p>
+<p><em>Education example:</em> the university module's moderation panel selects one script in six at random. The probability that a batch of twelve contains exactly two selected scripts can be computed exactly — it is 0.296, later in this section — or estimated by simulating 200 batches, which gave 66 batches with exactly two and so an estimate of 0.330. The exact route is available here, so use it; the simulation's job is to show that the model behaves as claimed.</p>
+<h3>Table, graph or function: three ways to show the same distribution (2.8.A.4)</h3>
+<p>A discrete probability distribution can be represented as a <strong>graph</strong>, a <strong>table</strong>, or a <strong>function</strong> showing the probabilities associated with the values of the random variable. All three are the same object; the exam asks for whichever is useful, and Skill 3.A is the constructing of them.</p>
+<p>The <strong>table</strong> lists x across the top and P(X = x) underneath. The <strong>graph</strong> puts x on the horizontal axis and the probability on the vertical, one bar per value, bars separated because the values are discrete; its shape is described exactly as Unit 1 described a distribution's shape. The <strong>function</strong> is a rule, like the binomial probability function later in this section, which returns P(X = x) when you feed it x.</p>
+<figure><div class="figscroll"><svg viewBox="0 0 760 366" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar graphs of the made-up random variable X, which takes the values 0, 1, 2 and 3 with probabilities 0.10, 0.40, 0.30 and 0.20. The left graph is the probability distribution with the mean 1.60 marked. The right graph is the cumulative distribution, with bars 0.10, 0.50, 0.80 and 1.00." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="366.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">Probability distribution of X</text>
+<text class="ink" x="420.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">Cumulative probability distribution of X</text>
+<line class="axis" x1="78.0" y1="250.0" x2="350.0" y2="250.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="70.0" y="254.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="78.0" y1="212.0" x2="350.0" y2="212.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="70.0" y="216.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="78.0" y1="174.0" x2="350.0" y2="174.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="70.0" y="178.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="78.0" y1="136.0" x2="350.0" y2="136.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="70.0" y="140.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<line class="grid" x1="78.0" y1="98.0" x2="350.0" y2="98.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="70.0" y="102.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.4</text>
+<line class="grid" x1="78.0" y1="60.0" x2="350.0" y2="60.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="70.0" y="64.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.5</text>
+<text class="ink3" transform="translate(32.0,155.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X = x)</text>
+<rect class="s0" x="90.9" y="212.0" width="42.2" height="38.0" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="158.9" y="98.0" width="42.2" height="152.0" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="226.9" y="136.0" width="42.2" height="114.0" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="294.9" y="174.0" width="42.2" height="76.0" fill="#2a78d6" rx="2"/>
+<text class="ink3" x="214.0" y="300.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, the value of X</text>
+<text class="ink2" x="112.0" y="206.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.100</text>
+<text class="ink" x="112.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<text class="ink2" x="180.0" y="92.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.400</text>
+<text class="ink" x="180.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="248.0" y="130.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.300</text>
+<text class="ink" x="248.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="316.0" y="168.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.200</text>
+<text class="ink" x="316.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<polygon class="amb" points="220.8,250.0 214.8,261.0 226.8,261.0" fill="#7d5a11"/>
+<polygon class="amb" points="254.0,39.0 249.0,48.0 259.0,48.0" fill="#7d5a11"/>
+<text class="amb" x="264.0" y="48.0" font-size="12" font-weight="700" text-anchor="start" fill="#7d5a11">μ = 1.60</text>
+<text class="amb" x="214.0" y="324.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">the four bars total 1</text>
+<line class="axis" x1="468.0" y1="250.0" x2="740.0" y2="250.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="460.0" y="254.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="468.0" y1="212.0" x2="740.0" y2="212.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="460.0" y="216.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="468.0" y1="174.0" x2="740.0" y2="174.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="460.0" y="178.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.4</text>
+<line class="grid" x1="468.0" y1="136.0" x2="740.0" y2="136.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="460.0" y="140.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.6</text>
+<line class="grid" x1="468.0" y1="98.0" x2="740.0" y2="98.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="460.0" y="102.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.8</text>
+<line class="grid" x1="468.0" y1="60.0" x2="740.0" y2="60.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="460.0" y="64.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">1.0</text>
+<text class="ink3" transform="translate(422.0,155.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X ≤ x)</text>
+<rect class="s2" x="480.9" y="231.0" width="42.2" height="19.0" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="548.9" y="155.0" width="42.2" height="95.0" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="616.9" y="98.0" width="42.2" height="152.0" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="684.9" y="60.0" width="42.2" height="190.0" fill="#1baf7a" rx="2"/>
+<text class="ink2" x="502.0" y="225.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.100</text>
+<text class="ink" x="502.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<text class="ink2" x="570.0" y="149.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.500</text>
+<text class="ink" x="570.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="638.0" y="92.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.800</text>
+<text class="ink" x="638.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="706.0" y="54.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">1.000</text>
+<text class="ink" x="706.0" y="276.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<text class="ink3" x="604.0" y="300.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, the value of X</text>
+<text class="amb" x="604.0" y="324.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">the last bar always reaches 1</text>
+</svg>
+</div><figcaption>The same random variable twice. Left: P(X = x), four bars totalling 1, with the mean marked on the axis. Right: P(X ≤ x), which can only climb and must finish at 1.</figcaption></figure>
+<p>What it does not say. It does not say the graph is a histogram of data: the vertical axis is a probability, not a frequency, and nothing was measured. It does not say the bars touch — they are separate because the values are separate. And it does not say the three forms are interchangeable in an exam answer: if the question says <em>construct a probability distribution</em>, a table or a graph is an answer and a sentence is not.</p>
+<p><em>Illustration:</em> the figure above is the made-up X as a graph; the table at the head of this section is the same variable; and "P(X = x) = 0.1, 0.4, 0.3, 0.2 for x = 0, 1, 2, 3" is the same again, written as a rule.</p>
+<p><em>Education example:</em> the district reports its mock-paper distribution as a table in the governors' papers and as a graph in the slide deck. The graph makes one thing visible that the table hides: the distribution is strongly <strong>left-skewed</strong> — most pupils pass three or four papers and a thin tail passes none or one — which is the shape Unit 1 taught them to describe, now describing probabilities instead of data.</p>
+<h3>The cumulative probability distribution (2.8.A.5)</h3>
+<p>A <strong>cumulative probability distribution</strong> can be represented as a table or a function and shows the probability of being <strong>less than or equal to</strong> each value of the discrete random variable.</p>
+<div class="formula">P(X ≤ x) = the sum of P(X = v) for every possible value v that is at most x
+
+the final entry is always 1, because every value is at most the largest one</div>
+<p>It is the running total of the distribution, in order of x, and it exists because the questions people actually ask are usually <em>at most</em>, <em>at least</em>, <em>fewer than</em> or <em>more than</em> rather than <em>exactly</em>. Two translations are worth writing in the margin once and never deriving again: <strong>P(X &gt; x) = 1 − P(X ≤ x)</strong>, and for a whole-number variable <strong>P(X ≥ x) = 1 − P(X ≤ x − 1)</strong>.</p>
+<p>What it does not say. It does not say <em>less than</em>: P(X ≤ 2) includes x = 2, and P(X &lt; 2) does not. The whole of the difference between the two is one bar, and on a whole-number variable that bar is usually large. It does not run downwards — a cumulative distribution can only climb or stay level, so a decreasing one has an arithmetic error in it. And it is not a second distribution: it is the same information, re-added.</p>
+<p><em>Illustration:</em> for the made-up X, the cumulative distribution is 0.100, 0.500, 0.800 and 1.000 at x = 0, 1, 2 and 3. So P(X ≤ 1) = 0.500, while P(X &lt; 1) = P(X = 0) = 0.100, and P(X &gt; 1) = 1 − 0.500 = 0.500.</p>
+<p><em>Education example:</em> the district's cumulative distribution for the mock papers is 0.030, 0.100, 0.250, 0.550 and 1.000. The line the governors wanted — <em>what share of pupils pass at most two papers?</em> — is P(X ≤ 2) = <strong>0.250</strong>, and the follow-up — <em>what share pass at least three?</em> — is 1 − 0.250 = <strong>0.750</strong>. One table answers both, and reading 0.550 for the second is the error that the word <em>at least</em> invites.</p>
+<h3>Parameters, and why a parameter is a single fixed value (2.9.A.1)</h3>
+<p>A numerical value measuring a characteristic of a <strong>probability distribution of a random variable, or a population</strong>, is a <strong>parameter</strong>. The value of a parameter is a <strong>single, fixed value</strong>.</p>
+<p>This is Session 1's parameter-and-statistic distinction, now attached to a distribution rather than to a population of individuals. The mean of a probability distribution is a parameter; the mean of 40 observations drawn from it is a statistic, and it varies from sample to sample, which is exactly what Session 1's Sample &amp; Estimate tool showed. Everything in this session's second half — μ, σ, V(X), np — is a parameter.</p>
+<p>What it does not say. It does not say a parameter is unknown: here they are all computed exactly, because the distribution is given. It does not say a parameter is a value the variable can take — μ = 1.6 for the made-up X, and X is never 1.6. And it does not say "fixed" means "unchanging across settings": change p and you have a different distribution with a different parameter, not a parameter that moved.</p>
+<p><em>Illustration:</em> for the made-up X, μ = 1.60 is a parameter: one number, describing the distribution. Simulate 20 observations of X and average them and you get something near 1.60 but rarely equal to it — that average is a statistic.</p>
+<p><em>Education example:</em> μ = <strong>3.07</strong> papers is a parameter of the district's distribution, fixed by the 400 pupils' results. When the district's improvement team takes a random sample of 40 pupils and finds a mean of 3.15 papers, that is a <strong>statistic</strong>: a different 40 pupils would give a different number, while 3.07 does not move. Session 1 made exactly this distinction about a proportion; it is the same distinction about a mean.</p>
+<h3>The expected value of a discrete random variable (2.9.A.2)</h3>
+<p>The <strong>expected value</strong>, or <strong>mean</strong>, of a probability distribution is a parameter, denoted <strong>E(X)</strong> or <strong>μ</strong>. For a discrete random variable it is calculated as the sum of each value multiplied by its probability.</p>
+<div class="formula">μ = E(X) = Σ xᵢ · P(xᵢ)
+
+xᵢ — a possible value of the random variable
+P(xᵢ) — the probability of that value
+the sum runs over every possible value</div>
+<p>It is a <strong>weighted</strong> average: each value counts in proportion to how probable it is, which is why a value with probability 0.03 barely moves it. The interpretation the course description gives is the one to say out loud every time: the expected value is the <strong>long-run average outcome</strong> of the random variable — the average you would approach if the random phenomenon were repeated indefinitely.</p>
+<p>What it does not say. It does not say the average of the possible values. Averaging 0, 1, 2 and 3 gives 1.5, and the expected value of the made-up X is 1.6; the two agree only when the probabilities happen to be equal, and that is the session's first trap. It does not say a value the variable can take — expected values are routinely impossible outcomes, and 1.6 is one. It does not say what will happen next time: μ says nothing about one observation. And it is not the most likely value — that is the tallest bar, which for the made-up X is 1, not 1.6.</p>
+<p><em>Illustration:</em> for the made-up X, μ = 0(0.100) + 1(0.400) + 2(0.300) + 3(0.200) = 0 + 0.400 + 0.600 + 0.600 = <strong>1.60</strong>. The unweighted average of 0, 1, 2 and 3 is 1.5 — close here, and that closeness is a coincidence of these numbers, not a method.</p>
+<p><em>Education example:</em> for the district's mock papers, μ = 0(0.030) + 1(0.070) + 2(0.150) + 3(0.300) + 4(0.450) = <strong>3.07</strong> papers. Over very many pupils the average number of papers passed is 3.07, and no single pupil passes 3.07 papers. The district's head of year can use it to plan: 500 pupils next year, on the same distribution, means about 500 × 3.07 = <strong>1,535</strong> paper passes in total.</p>
+<h3>The standard deviation of a discrete random variable, and its variance (2.9.A.3)</h3>
+<p>The <strong>standard deviation</strong> of a probability distribution is a parameter, denoted <strong>SD(X)</strong> or <strong>σ</strong>, and is the square root of the probability-weighted average squared distance from the mean. The <strong>square</strong> of the standard deviation is the <strong>variance</strong>, written <strong>V(X)</strong>.</p>
+<div class="formula">σ = SD(X) = √[ Σ (xᵢ − μ)² · P(xᵢ) ]        V(X) = σ²
+
+xᵢ — a possible value   ·   μ — the mean from 2.9.A.2   ·   P(xᵢ) — the probability of that value</div>
+<p>Work it in four columns: the value, its distance from μ, that distance squared, and the square multiplied by the probability. Add the last column and take the square root. The interpretation the course description gives is again the one to say: σ is the <strong>typical deviation of the values of the random variable from the mean, over the long run</strong>.</p>
+<p>What it does not say. It does not say the largest distance from the mean, nor the average distance without squaring. It does not have the same units squared — σ is in the variable's own units, while V(X) is in units squared and is therefore a number you report but rarely interpret. It does not divide by n − 1: that was Session 3's <em>sample</em> standard deviation, computed from data; this is a parameter computed from probabilities, and nothing is subtracted from anything. And μ must be computed first — using a rounded μ here is the commonest arithmetic slip in the whole topic, so keep μ exact.</p>
+<p><em>Illustration:</em> for the made-up X, with μ = 1.60: (0 − 1.6)² (0.1) = 0.256, (1 − 1.6)² (0.4) = 0.144, (2 − 1.6)² (0.3) = 0.048, (3 − 1.6)² (0.2) = 0.392. The total is V(X) = <strong>0.84</strong>, so σ = √0.84 = <strong>0.92</strong>.</p>
+<p><em>Education example:</em> for the district's mock papers, the four-column calculation gives 0.283 + 0.300 + 0.172 + 0.001 + 0.389, so V(X) = <strong>1.15 papers squared</strong> and σ = <strong>1.07 papers</strong>. Typically a pupil's number of passes is about 1.07 papers away from the average of 3.07 — which, given that the variable only runs from 0 to 4, is a large spread, and is the governors' real finding.</p>
+<h3>Interpreting μ and σ for a specific population (2.9.B.1)</h3>
+<p>The mean and standard deviation for the probability distribution of a discrete random variable <strong>should be interpreted in the context of a specific population</strong>. That is a learning objective of its own — 2.9.B, Skill 4.D — and it is where marks are lost by students whose arithmetic is perfect.</p>
+<p>A complete interpretation of <strong>μ</strong> has three parts: the number, its <strong>units</strong>, and the words <em>on average</em> or <em>in the long run</em>, attached to the <strong>named population</strong>. A complete interpretation of <strong>σ</strong> has the same three parts with <em>typically differs from the mean by</em>. Two sentences, every time:</p>
+<blockquote><em>"Over very many [individuals] from [this population], the mean [variable] is [μ] [units]."</em><br><em>"Individual [variables] typically differ from that mean by about [σ] [units]."</em></blockquote>
+<p>What it does not say. It does not accept "the average is 3.07" with no population and no units. It does not accept "σ = 1.07 means the data are spread out", which says nothing a reader could use. It does not license a prediction about one individual: μ is not what the next one will be, and σ is not a maximum error. And it does not license generalising past the population the distribution came from — the district's distribution is the district's.</p>
+<p><em>Illustration:</em> for the made-up X: <em>"over very many repetitions, X averages 1.60, and individual values of X typically differ from 1.60 by about 0.92."</em> Strip away either the "over very many" or the number's units and the sentence stops being an interpretation.</p>
+<p><em>Education example:</em> for the district: <em>"Over very many Year 11 pupils in this district, the mean number of mock papers passed is 3.07 papers."</em> And: <em>"An individual pupil's number of passes typically differs from 3.07 by about 1.07 papers."</em> Note what the second sentence lets the district do that the first does not: plan for the pupils who pass one or two, who are a real fraction of the cohort and are invisible in the mean.</p>
+<h3>The binomial random variable, and the four things that must hold (2.10.A.1)</h3>
+<p>A <strong>binomial random variable X</strong> is a discrete random variable that counts the <strong>number of successes</strong> in repeated <strong>independent</strong> trials, <strong>n</strong>, that have <strong>only two possible outcomes</strong> (success or failure), with the probability of success <strong>p</strong> and the probability of failure <strong>1 − p</strong>.</p>
+<p>Unpacked into the four things a setting must have, which is the form the justification takes:</p>
+<div class="tbl"><table><thead><tr><th>#</th><th>Condition</th><th>What to check in the setting</th></tr></thead><tbody><tr><td>1</td><td><strong>Two outcomes</strong> per trial</td><td>each trial can be labelled success or failure, with nothing in between</td></tr><tr><td>2</td><td><strong>A fixed number of trials, n</strong></td><td>n is decided before you start, not determined by the results</td></tr><tr><td>3</td><td><strong>Independent</strong> trials</td><td>the outcome of one trial does not change the probability for any other</td></tr><tr><td>4</td><td><strong>The same p</strong> on every trial</td><td>the probability of success does not drift between trials</td></tr></tbody></table></div>
+<p>And then X must be the <strong>count of successes</strong>, not something else measured on the same trials.</p>
+<p>2.10.A is Skill 4.B, <strong>justify</strong>. A list of four condition names earns little; the mark is for saying, in the setting's own words, what makes each one true or false. If one fails, name <strong>which</strong>, and why.</p>
+<p>What it does not say. It does not say "success" means good — a missed appointment is a success if X counts missed appointments, and the label is yours to choose and state. It does not say the trials happen in sequence; twelve patients booked into one session are twelve trials even though they are not in order. It does not say p must be small or n large. And it does not give a numerical rule for draws without replacement in Unit 2. Drawing without replacement always changes the probability a little; what decides the verdict is how much. When the group drawn from is small compared with the number drawn — four tickets from a bag of eight, twelve records from a list of 100 — the change is visible, and the verdict is <strong>not binomial</strong>, naming constant p and independence. When the group is very large compared with the number drawn — eight calls from a membership of several thousand — the change is negligible, and the binomial model may be used provided the justification states independence <strong>as an assumption</strong>. The numerical form of that judgement, the 10% condition (3.2.B.1.ii), arrives with sampling distributions in Session 13.</p>
+<p><em>Illustration:</em> four independent trials, each a success with probability 0.25, and X = the number of successes. Two outcomes, n = 4 fixed, independent, p = 0.25 throughout: binomial. Change one thing — let the trials be four draws without replacement from a bag of eight tickets, two of which win — and condition 4 fails, because after the first draw p is 1 ÷ 7 or 2 ÷ 7, never 0.25 again.</p>
+<p><em>Education example:</em> the university module. The moderation panel selects <strong>one script in six at random and independently</strong> from a marker's batch of <strong>twelve</strong>; let <strong>Y = the number of the twelve selected</strong>. Two outcomes per script (selected, not selected); n = 12 fixed; independent, because the panel's draw for one script does not depend on any other; p = 1 ÷ 6 for every script, because the rule is the same for all of them. <strong>Binomial.</strong> Now two variables in the same strand that are <strong>not</strong>: the district's <strong>X</strong>, the number of the four mock papers a pupil passed, fails independence <em>and</em> constant p — a pupil who passes paper 1 is more likely to pass paper 2, and the papers are not equally hard; and the district's <strong>summer-school lottery</strong>, 30 places drawn without replacement from 50 applicants, fails constant p, because after each name is drawn the pool is smaller. Three settings in one strand, one binomial and two not, and in each case the failing condition is nameable.</p>
+<h3>The binomial probability function (2.10.E.1)</h3>
+<p>The probability that a binomial random variable X has <strong>exactly x successes</strong> in n independent trials, when the probability of success is p, is given by the <strong>binomial probability function</strong>.</p>
+<div class="formula">P(X = x) = C(n, x) · pˣ · (1 − p)ⁿ⁻ˣ,   for x = 0, 1, 2, …, n
+
+C(n, x) — the number of ways to choose which x of the n trials are the successes
+pˣ — the probability that those x trials are all successes
+(1 − p)ⁿ⁻ˣ — the probability that the other n − x trials are all failures</div>
+<p>The formula is on the reference sheet. Its three factors are worth saying aloud once, because they are Session 10's rules in sequence: the two powers are the product form for independent events, and C(n, x) counts the equally probable arrangements that all give the same count. On a TI-84 the factor C(n, x) is <code>nCr</code>.</p>
+<p>What it does not say. It does not give P(X ≤ x) or P(X ≥ x): those need a sum of terms, or a complement. It does not apply unless the four conditions hold, which is why 2.10.A comes first in the teaching order and should come first in an answer. And the exponents are not interchangeable — pˣ goes with the successes, (1 − p)ⁿ⁻ˣ with the failures, and swapping them is the commonest slip when p is above 0.5.</p>
+<p><em>Illustration:</em> n = 4, p = 0.25. P(X = 1) = C(4, 1) × 0.25¹ × 0.75³ = 4 × 0.25 × 0.421875 = <strong>0.422</strong>. The whole distribution is 0.316, 0.422, 0.211, 0.047, 0.004, which totals 1.000 as every distribution must.</p>
+<p><em>Education example:</em> for the module's batch of twelve, Y is binomial with n = 12 and p = 1 ÷ 6. P(Y = 2) = C(12, 2) × (1 ÷ 6)² × (5 ÷ 6)¹⁰ = 66 × 0.0278 × 0.1615 = <strong>0.296</strong>. The panel's real question is <em>how often does a batch contain no selected script at all?</em>, which is P(Y = 0) = (5 ÷ 6)¹² = <strong>0.112</strong> — about one batch in nine, which the panel had assumed was impossible.</p>
+<h3>The mean and standard deviation of a binomial distribution (2.10.B.1)</h3>
+<p>If a random variable is binomial, its mean is <strong>np</strong> and its standard deviation is <strong>√(np(1 − p))</strong>.</p>
+<div class="formula">μ = np        σ = √(np(1 − p))        V(X) = np(1 − p)
+
+n — the number of trials   ·   p — the probability of success on each trial</div>
+<p>Both are on the reference sheet, and both are shortcuts: they give exactly what 2.9.A.2 and 2.9.A.3 would give if you built the whole distribution and summed, which is worth demonstrating once and never repeating. The mean is the intuitive one — twelve trials at probability 0.1 average 1.2 successes — and the standard deviation is not intuitive at all, which is what the Binomial Explorer is for.</p>
+<p>What it does not say. It does not apply to any other distribution: np is a binomial result, and using it on the café's order sizes in the next section would be nonsense, because there is no n and no p. It does not say μ is attainable — np = 1.2 patients. It does not say σ is largest when n is largest alone; σ depends on p as well, and for fixed n it is largest at p = 0.5 and shrinks towards 0 as p approaches 0 or 1. And it is not a substitute for the conditions: if the setting is not binomial, neither formula is available.</p>
+<p><em>Illustration:</em> n = 4, p = 0.25 gives μ = 4 × 0.25 = <strong>1.00</strong> and σ = √(4 × 0.25 × 0.75) = √0.75 = <strong>0.87</strong>. Check it the long way from the distribution 0.316, 0.422, 0.211, 0.047, 0.004: Σ x P(x) = 1.00, and Σ (x − 1)² P(x) = 0.75. The shortcut and the definition agree, as they must.</p>
+<p><em>Education example:</em> for the module's batch of twelve scripts, μ = 12 × (1 ÷ 6) = <strong>2.00 scripts</strong> and σ = √(12 × (1 ÷ 6) × (5 ÷ 6)) = √1.667 = <strong>1.29 scripts</strong>. The panel's staffing plan assumed "two per batch"; the standard deviation says batches routinely contain none or four, and the plan has to cope with that, not with the average.</p>
+<h3>Interpreting a binomial mean, standard deviation and probability (2.10.C.1)</h3>
+<p>The mean, standard deviation, and probabilities for a binomial distribution <strong>should be interpreted in context</strong>. Same objective as 2.9.B, now with the three quantities a binomial produces, and the same rule: number, units, population, long run.</p>
+<blockquote><strong>μ:</strong> <em>"Over very many [sets of n trials], the mean number of [successes] is [np]."</em><br><strong>σ:</strong> <em>"The number of [successes] in a set of n typically differs from [np] by about [σ]."</em><br><strong>A probability:</strong> <em>"In about [100 × P]% of [sets of n trials], exactly / at least [x] [successes] occur."</em></blockquote>
+<p>The third is the one students mangle, because a binomial probability is a statement about <strong>repetitions of the whole set of n trials</strong>, not about one trial and not about one individual.</p>
+<p>What it does not say. It does not say "1.2 patients will miss" — no session loses 1.2 patients, and the sentence that fixes it is <em>on average, over many sessions</em>. It does not say the mean is what to plan for: planning uses the spread, and that is the practical point of σ. And a probability of 0.230 does not mean "230 out of every 1,000 patients"; it means 230 of every 1,000 <strong>sessions of twelve patients</strong>.</p>
+<p><em>Illustration:</em> n = 4, p = 0.25, μ = 1.00, σ = 0.87, P(X = 1) = 0.422. <em>"Over very many sets of four trials, the mean number of successes is 1.00, individual sets typically differ from that by about 0.87 successes, and about 42.2% of sets contain exactly one success."</em></p>
+<p><em>Education example:</em> the module. <em>"Over very many batches of twelve scripts, the mean number selected for moderation is 2.00 scripts."</em> <em>"The number selected from a batch typically differs from 2.00 by about 1.29 scripts."</em> <em>"About 11.2% of batches contain no selected script at all."</em> The third sentence is the one that changed the panel's procedure, and note that it is about batches, not about scripts.</p>
+<h3>Estimating a binomial probability from simulated data (2.10.D.1)</h3>
+<p>A probability distribution can be constructed using the rules of probability <strong>or estimated with a simulation</strong> — the same statement as 2.8.A.3, restated for the binomial because it is a separate objective, 2.10.D, Skill 3.C.</p>
+<p>The method is Session 8's, unchanged. Model one trial with a chance device that has the right probability; define one <strong>observation</strong> as n of those trials and record the count of successes; repeat for many observations; and estimate the probability of an event as</p>
+<div class="formula">estimated probability = (number of observations in which the event occurred) ÷ (number of observations)</div>
+<p>What it does not say. It does not say the estimate equals the probability: it is an estimate, and a second run gives a different one. It does not say twenty observations are enough — twenty place the centre and the spread well enough to recognise, and estimate a tail probability badly, which the activity demonstrates on purpose. It does not replace the exact calculation where one is available; where both exist, the comparison is the point. And the estimate's error shrinks with more observations, by the law of large numbers (2.3.A.7), which says nothing about any particular run.</p>
+<p><em>Illustration:</em> n = 4, p = 0.25, 200 simulated observations, of which 63 had no successes. The estimate of P(X = 0) is 63 ÷ 200 = <strong>0.315</strong>, against the exact 0.316. Another 200 observations would give something else near it.</p>
+<p><em>Education example:</em> the module's panel simulated 200 batches of twelve scripts, each script selected with probability 1 ÷ 6. The results were 20 batches with none selected, 59 with one, 66 with two, 31 with three, 12 with four, 11 with five and 1 with six. The estimate of P(Y ≥ 4) is (12 + 11 + 1) ÷ 200 = 24 ÷ 200 = <strong>0.120</strong>, against the exact <strong>0.125</strong>; and the simulated mean number selected per batch is 393 ÷ 200 = <strong>1.97</strong> scripts, against np = 2.00. Close, and not equal, which is what an estimate is.</p>
+<h3>Eight check questions before the scenarios</h3>
+<p>Ask all eight. If any goes wrong, reread that subsection's "what it does not say" paragraph before Scenario A.</p>
+<p><strong>C1.</strong> <em>"What makes something a random variable, and what is the difference between X and x?"</em> → <em>A variable whose values are numerical outcomes of a random phenomenon (2.8.A.1). X is the variable, x a particular value, and "X = x" is an event.</em></p>
+<p><strong>C2.</strong> <em>"I give you a distribution whose probabilities total 0.94. What do you say?"</em> → <em>It is not a probability distribution: the probabilities over all possible values must total 1, so a value is missing or a probability is wrong (2.8.A.2).</em></p>
+<p><strong>C3.</strong> <em>"Give me P(X ≤ 1), P(X &lt; 1) and P(X &gt; 1) for the made-up X."</em> → <em>0.500, 0.100 and 0.500. "At most 1" includes x = 1; "less than 1" does not; "more than 1" is 1 − P(X ≤ 1) (2.8.A.5).</em></p>
+<p><strong>C4.</strong> <em>"Compute μ for the made-up X, then tell me two things μ is not."</em> → <em>μ = 1.60. It is not the average of the values 0 to 3, which is 1.5, and it is not a value X can take. It is the long-run average (2.9.A.2).</em></p>
+<p><strong>C5.</strong> <em>"Compute σ for the made-up X and interpret it in one sentence."</em> → <em>V(X) = 0.84, so σ = 0.92: over the long run, values of X typically differ from 1.60 by about 0.92 (2.9.A.3, 2.9.B.1).</em></p>
+<p><strong>C6.</strong> <em>"A bag holds eight tickets, two of them winners. Four are drawn without replacement and X counts the winners. Binomial? Justify."</em> → <em>No. Two outcomes and n = 4 fixed, but the draws are not independent and p changes with each draw — after one winner is removed it is 1 ÷ 7, not 2 ÷ 8 (2.10.A.1).</em></p>
+<p><strong>C7.</strong> <em>"n = 4 and p = 0.25. Give me P(X = 1), μ and σ, and say where each formula came from."</em> → <em>P(X = 1) = C(4,1)(0.25)(0.75)³ = 0.422 (2.10.E.1); μ = np = 1.00 and σ = √(np(1 − p)) = 0.87 (2.10.B.1). All three are on the reference sheet.</em></p>
+<p><strong>C8.</strong> <em>"I simulate 200 sets of four trials and 63 have no successes. What have I got, and what have I not got?"</em> → <em>An estimate of P(X = 0), 0.315, from 2.10.D.1. Not the probability: another 200 sets give another estimate, and the exact value here is 0.316.</em></p>
+<hr>
+<h2>92–134 min · Scenario A — the café's order size: a distribution built from 400 orders</h2>
+<p>The café from Sessions 2 to 10. Its till records the number of <strong>drinks</strong> in each order; the owner has pulled the <strong>400 orders</strong> from last week's morning period and wants to know what a typical order looks like and how much orders vary, because the question in front of her is whether to put in a second machine.</p>
+<p><strong>The trap this scenario carries: the mean of the possible values instead of the probability-weighted mean.</strong> The owner's own summary — <em>"orders run from one to five drinks, so the average is three"</em> — is the error, and it is attractive because it is a genuine average of genuine numbers. The real expected value is 1.96, and the gap of more than a whole drink is the difference between needing a second machine and not. The scenario's second half carries the companion misreading: that μ should be a possible order size.</p>
+<h3>The 400 orders, and the probability distribution they give</h3>
+<div class="tbl"><table><thead><tr><th>Drinks in the order, x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Total</th></tr></thead><tbody><tr><td>Orders</td><td>168</td><td>132</td><td>60</td><td>28</td><td>12</td><td><strong>400</strong></td></tr></tbody></table></div>
+<div class="checks"><span class="chk">counts 168 + 132 + 60 + 28 + 12 = 400</span></div>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"One of these 400 orders is chosen at random. Define the random variable in a sentence, using a capital letter."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Let X = the number of drinks in the chosen order. A numerical outcome of a random phenomenon, with possible values 1, 2, 3, 4, 5.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Random variables (2.8.A.1)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Build the probability distribution. What do you divide by, and what must your row total?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Each count ÷ 400; the probabilities must total 1. P = 0.420, 0.330, 0.150, 0.070, 0.030, totalling 1.000.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The probability distribution of a discrete random variable (2.8.A.2)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Which of the two sources did that distribution come from?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">The rules of probability, applied to a known set of 400 orders — not a simulation. It is exact for these 400 orders.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Where a distribution comes from: the rules of probability, or a simulation (2.8.A.3)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Give me P(X = 2) and P(X ≥ 4), and say what each one is about."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">P(X = 2) = 0.330: of the 400 orders, 33.0% were for exactly two drinks. P(X ≥ 4) = 0.070 + 0.030 = 0.100.</span></div><div class="line ifsay"><span class="lbl">If they write 0.33</span><span class="txt">"Three decimal places, as in every session since Session 8. 0.330."</span></div></div>
+<div class="tbl"><table><thead><tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>P(X = x)</td><td>0.420</td><td>0.330</td><td>0.150</td><td>0.070</td><td>0.030</td></tr></tbody></table></div>
+<div class="checks"><span class="chk">0.420 + 0.330 + 0.150 + 0.070 + 0.030 = 1</span><span class="chk">each probability is between 0 and 1</span></div>
+<h3>The graph of the distribution, and the cumulative version</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Draw the graph. What goes on each axis, and should the bars touch?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">x on the horizontal axis, P(X = x) on the vertical; separate bars, because the values are discrete. Not a histogram of data — the vertical axis is a probability.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Table, graph or function: three ways to show the same distribution (2.8.A.4)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Describe its shape in Unit 1's language."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Unimodal, right-skewed, with a peak at one drink and a thin tail out to five. Most orders are small.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Now the cumulative distribution. Give me all five entries."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">0.420, 0.750, 0.900, 0.970, 1.000 — each one the running total, finishing at 1.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The cumulative probability distribution (2.8.A.5)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"The owner asks what share of orders are 'two drinks or fewer' and what share are 'more than two'. Give both, and say which entry you used."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">P(X ≤ 2) = 0.750 straight from the cumulative table; P(X &gt; 2) = 1 − 0.750 = 0.250.</span></div><div class="line ifsay"><span class="lbl">If they give 0.900 for 'more than two'</span><span class="txt">"That is P(X ≤ 3). Read your own sentence: more than two does not include two, and it does not include three either — it is everything above two, which is the complement of at most two."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"And 'fewer than two'?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">P(X &lt; 2) = P(X = 1) = 0.420 — one whole bar smaller than P(X ≤ 2), and that bar is 0.330 of the distribution.</span></div></div>
+<figure><div class="figscroll"><svg viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar graph of the café order size distribution: one drink 0.420, two 0.330, three 0.150, four 0.070, five 0.030. The mean, 1.96 drinks, is marked with a dashed line, and the interval one standard deviation either side of it, 0.90 to 3.02 drinks, is shaded." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="376.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">The café's order size X: the probability distribution</text>
+<line class="axis" x1="96.0" y1="262.0" x2="712.0" y2="262.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="266.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="96.0" y1="220.7" x2="712.0" y2="220.7" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="224.7" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="96.0" y1="179.3" x2="712.0" y2="179.3" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="183.3" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="96.0" y1="138.0" x2="712.0" y2="138.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="142.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<line class="grid" x1="96.0" y1="96.7" x2="712.0" y2="96.7" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="100.7" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.4</text>
+<text class="ink3" transform="translate(50.0,169.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X = x)</text>
+<rect class="band" x="145.6" y="74.0" width="260.6" height="188.0" fill="#eef1ef" rx="2"/>
+<rect class="s0" x="119.4" y="88.4" width="76.4" height="173.6" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="242.6" y="125.6" width="76.4" height="136.4" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="365.8" y="200.0" width="76.4" height="62.0" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="489.0" y="233.1" width="76.4" height="28.9" fill="#2a78d6" rx="2"/>
+<rect class="s0" x="612.2" y="249.6" width="76.4" height="12.4" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="157.6" y="82.4" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.420</text>
+<text class="ink" x="157.6" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="280.8" y="119.6" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.330</text>
+<text class="ink" x="280.8" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="404.0" y="194.0" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.150</text>
+<text class="ink" x="404.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<text class="ink2" x="527.2" y="227.1" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.070</text>
+<text class="ink" x="527.2" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<text class="ink2" x="650.4" y="243.6" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.030</text>
+<text class="ink" x="650.4" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">5</text>
+<polygon class="amb" points="275.9,262.0 269.9,273.0 281.9,273.0" fill="#7d5a11"/>
+<polygon class="amb" points="562.0,55.0 557.0,64.0 567.0,64.0" fill="#7d5a11"/>
+<text class="amb" x="572.0" y="64.0" font-size="12" font-weight="700" text-anchor="start" fill="#7d5a11">μ = 1.96 drinks</text>
+<text class="ink3" x="404.0" y="312.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, drinks in one order</text>
+<line class="kamb" x1="145.6" y1="326.0" x2="406.2" y2="326.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="145.6" y1="322.0" x2="145.6" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="406.2" y1="322.0" x2="406.2" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<text class="amb" x="275.9" y="346.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">μ ± σ = 1.96 ± 1.06, from 0.90 to 3.02 drinks</text>
+</svg>
+</div><figcaption>The 400 orders as a probability distribution. The triangle on the axis is μ = 1.96 drinks; the shaded band runs one standard deviation either side of it.</figcaption></figure>
+<h3>The owner's "the average order is three drinks"</h3>
+<p>This is the trap. The owner's note to her supplier reads:</p>
+<blockquote><em>"Orders run from one to five drinks, so the average order is three drinks. At 400 orders a morning that is 1,200 drinks, and one machine cannot do it."</em></blockquote>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Is three right? Before computing anything, say what she has averaged."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">She has averaged the possible <strong>values</strong>, 1 to 5, not the distribution. That treats all five order sizes as equally probable, and they are not: 0.420 of orders are a single drink.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The expected value of a discrete random variable (2.9.A.2)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Compute the expected value properly. Show the five products."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">1(0.420) + 2(0.330) + 3(0.150) + 4(0.070) + 5(0.030) = 0.420 + 0.660 + 0.450 + 0.280 + 0.150 = <strong>1.96 drinks</strong>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Check it against the raw counts, without probabilities."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Total drinks = 168(1) + 132(2) + 60(3) + 28(4) + 12(5) = 784, and 784 ÷ 400 = 1.96. Same number: the expected value is the ordinary mean of the 400 orders.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"So how many drinks does her 400-order morning actually need?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">400 × 1.96 = <strong>784</strong>, not 1,200. Her estimate was 53% too high, and the second machine may not be needed.</span></div><div class="line ifsay"><span class="lbl">If "but 1.96 is not a possible order"</span><span class="txt">"Correct, and it is not meant to be. No order is 1.96 drinks. The expected value is the long-run average, and a long-run average of a whole-number variable is almost never a whole number."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Her mistake has a one-line description. Give it."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">She averaged the values instead of weighting each value by its probability. The expected value is a weighted average, and the weights are the probabilities.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"When would she have been right?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Only if all five order sizes were equally probable, each 0.200 — then Σ x P(x) = 3.00. The equal-weights case is the special case, not the rule.</span></div></div>
+<blockquote><strong>The sentence to write down:</strong> <em>The expected value is Σ xᵢ · P(xᵢ) — every value counted in proportion to its probability. The unweighted average of the possible values is a different number, and it is only correct when the probabilities happen to be equal.</em></blockquote>
+<h3>The spread of the order size, and what one order typically does</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Four columns: value, distance from μ, that distance squared, and the square times the probability. Fill them in."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">(1 − 1.96)²(0.420) = 0.387; (2 − 1.96)²(0.330) = 0.001; (3 − 1.96)²(0.150) = 0.162; (4 − 1.96)²(0.070) = 0.291; (5 − 1.96)²(0.030) = 0.277.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The standard deviation of a discrete random variable, and its variance (2.9.A.3)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Total them. What have you got, and what are its units?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">V(X) = <strong>1.12 drinks squared</strong> — the variance. Then σ = √1.1184 = <strong>1.06 drinks</strong>, in the variable's own units.</span></div><div class="line ifsay"><span class="lbl">If they stop at 1.12</span><span class="txt">"That is the variance, V(X). The standard deviation is its square root, and it is the one with the usable units."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Why did the x = 4 and x = 5 columns contribute so much, when so few orders are that size?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Because the distance is squared: a five-drink order is 3.04 away, and 3.04² = 9.24, which survives being multiplied by a probability of only 0.030. Squaring is what makes the far tail matter.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Now interpret both numbers, in two sentences, for the café."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt"><em>"Over very many morning orders at this café, the mean order is 1.96 drinks."</em> <em>"An individual order typically differs from 1.96 by about 1.06 drinks."</em></span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Interpreting μ and σ for a specific population (2.9.B.1)</em>.</span></div><div class="line ifsay"><span class="lbl">If "the orders are spread out"</span><span class="txt">"That sentence would be true of any café in the world. Put the number, the units and the population in it."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Which of the two numbers answers her actual question about a second machine?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Both, and σ more than μ: the average load is 784 drinks a morning, but the variation between orders — and so between mornings — is what makes a queue. A plan built on the mean alone has nothing to say about the busy half-hour.</span></div></div>
+<h3>What the café may now write about an order</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"One short paragraph for the supplier, using today's rules. Write it."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Something like: <em>"Of 400 morning orders, the number of drinks per order has the distribution 0.420, 0.330, 0.150, 0.070, 0.030 for one to five drinks. The expected value is 1.96 drinks per order, so 400 orders need about 784 drinks, not 1,200. Individual orders typically differ from 1.96 by about 1.06 drinks, and 0.750 of orders are for two drinks or fewer."</em></span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"What may that paragraph not claim?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">That the next order will be 1.96 drinks, or 2; that these figures hold for the afternoon, or for another café (Session 6's scope of inference); and that the distribution will stay the same if the menu changes.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Is X binomial? Answer before the next section."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">No — there is no n and no p, no trials, and X is not a count of successes in repeated trials; it is a count of drinks in a single order. np would be meaningless here.</span></div></div>
+<hr>
+<h2>134–160 min · Activity — Predict and Confirm with n = 16 and p = 0.5</h2>
+<p>The course description's own Sample Instructional Activity for topic 2.10, adapted for one student. Its instruction is to <strong>predict</strong> what values a distribution will take and how often, <strong>before</strong> running the simulation, and then to run it and compare — and its own example is <em>a binomial setting with p = 0.5 and n = 16, over 20 trials</em>. That is exactly what the tool opens on.</p>
+<p>The rule of the activity is the rule of every prediction: <strong>it does not count unless it was written down first.</strong> Make the student type both numbers into the tool and press <em>Lock my prediction</em> before anything is run.</p>
+<div class="sim"><div class="sim-head"><span class="lbl">Interactive</span><span class="ttl">Binomial Explorer</span><a href="tools/binomial-explorer.html" target="_blank" rel="noopener">Open full screen &#8599;</a></div><div class="sim-body"><iframe src="tools/binomial-explorer.html" height="1180" loading="lazy" title="Binomial Explorer"></iframe></div><div class="sim-why"><p>Set n and p, predict, then run trials. Two sets of bars sit side by side: the exact probabilities from the binomial probability function (2.10.E.1), and the relative frequencies your trials produced (2.10.D.1); the key under the chart says which colour is which. The exact probability of your chosen event stays hidden until you tick the box, so the prediction has to be committed first.</p></div></div>
+<h3>The prediction, written down before anything is run</h3>
+<div class="script"><div class="line intro"><span class="lbl">Set up</span><span class="txt">The tool opens at n = 16, p = 0.5, with the event X ≥ 10. Each observation is sixteen independent trials, each a success with probability 0.5 — the course description's example.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Before you touch anything: what values can X take, and which do you think is the most likely?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">0 to 16, seventeen values; most likely 8, because successes and failures are equally probable and 8 is half of 16.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"How often do you expect X ≥ 10 in 20 trials? Give a number, not a feeling."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Anything reasoned. A good argument: X ≥ 10 is a bit less than half the distribution because 8 is the centre, so perhaps 5 or 6 of 20.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Type both into the tool and lock them. Now predict the shape in words."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Symmetric, unimodal, centred at 8, with nearly everything between 4 and 12.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"And μ and σ, before you look at the readout?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">μ = np = 16 × 0.5 = 8.00, σ = √(16 × 0.5 × 0.5) = √4 = 2.00.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The mean and standard deviation of a binomial distribution (2.10.B.1)</em>.</span></div></div>
+<h3>Twenty trials, and how the prediction fared</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Run 20 trials. Read me the three numbers: trials, times the event happened, and the estimate."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Whatever the run gives. A typical run: 20 trials, 2 with X ≥ 10, estimate 0.100.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Estimating a binomial probability from simulated data (2.10.D.1)</em>: estimate = observations with the event ÷ observations.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Was your prediction of the most likely value right?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">The simulated mode is often not 8 in 20 trials — 9 and 7 are common. The exact distribution's mode is 8.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Now tick the box and compare your estimate with the exact probability."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Exact P(X ≥ 10) = <strong>0.227</strong>. A 20-trial estimate of 0.100 or 0.350 is entirely ordinary, and is a long way from 0.227 in relative terms.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"So what did 20 trials get right, and what did it get wrong?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Right: the centre, near 8, and the spread, roughly 4 to 12. Wrong: the tail probability, which needs far more trials to pin down.</span></div><div class="line ifsay"><span class="lbl">If "so the simulation is useless"</span><span class="txt">"It is an estimate, and it told you the shape in twenty tries. Ask it for a tail and it needs hundreds. That is not a flaw in the method, it is the method's precision."</span></div></div>
+<figure><div class="figscroll"><svg viewBox="0 0 760 382" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paired bar graph comparing the exact binomial probabilities for n equals 16 and p equals 0.5 with the relative frequencies of one recorded run of 20 simulated trials, for x from 2 to 14. The mean 8 and the standard deviation 2 are marked." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="382.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">Predict and confirm: n = 16 and p = 0.5, against one recorded run of 20 trials</text>
+<rect class="s0" x="30.0" y="40.0" width="12.0" height="12.0" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="48.0" y="50.0" font-size="12" font-weight="500" text-anchor="start" fill="#4a5654">exact probability P(X = x)</text>
+<rect class="s3" x="270.0" y="40.0" width="12.0" height="12.0" fill="#eda100" rx="2"/>
+<text class="ink2" x="288.0" y="50.0" font-size="12" font-weight="500" text-anchor="start" fill="#4a5654">relative frequency in the 20 simulated trials</text>
+<line class="axis" x1="96.0" y1="262.0" x2="712.0" y2="262.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="266.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="96.0" y1="216.1" x2="712.0" y2="216.1" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="220.1" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="96.0" y1="170.1" x2="712.0" y2="170.1" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="174.1" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="96.0" y1="124.2" x2="712.0" y2="124.2" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="128.2" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<text class="ink3" transform="translate(50.0,177.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">probability</text>
+<rect class="s0" x="103.1" y="261.2" width="15.6" height="0.8" fill="#2a78d6" rx="2"/>
+<text class="ink" x="119.7" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<rect class="s0" x="150.4" y="258.1" width="15.6" height="3.9" fill="#2a78d6" rx="2"/>
+<text class="ink" x="167.1" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<rect class="s0" x="197.8" y="249.2" width="15.6" height="12.8" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="215.5" y="239.0" width="15.6" height="23.0" fill="#eda100" rx="2"/>
+<text class="ink" x="214.5" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<rect class="s0" x="245.2" y="231.4" width="15.6" height="30.6" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="262.8" y="193.1" width="15.6" height="68.9" fill="#eda100" rx="2"/>
+<text class="ink" x="261.8" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">5</text>
+<rect class="s0" x="292.6" y="205.9" width="15.6" height="56.1" fill="#2a78d6" rx="2"/>
+<text class="ink" x="309.2" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">6</text>
+<rect class="s0" x="340.0" y="181.8" width="15.6" height="80.2" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="357.6" y="193.1" width="15.6" height="68.9" fill="#eda100" rx="2"/>
+<text class="ink" x="356.6" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">7</text>
+<rect class="s0" x="387.4" y="171.8" width="15.6" height="90.2" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="405.0" y="170.1" width="15.6" height="91.9" fill="#eda100" rx="2"/>
+<text class="ink" x="404.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">8</text>
+<rect class="s0" x="434.7" y="181.8" width="15.6" height="80.2" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="452.4" y="101.2" width="15.6" height="160.8" fill="#eda100" rx="2"/>
+<text class="ink" x="451.4" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">9</text>
+<rect class="s0" x="482.1" y="205.9" width="15.6" height="56.1" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="499.8" y="239.0" width="15.6" height="23.0" fill="#eda100" rx="2"/>
+<text class="ink" x="498.8" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">10</text>
+<rect class="s0" x="529.5" y="231.4" width="15.6" height="30.6" fill="#2a78d6" rx="2"/>
+<text class="ink" x="546.2" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">11</text>
+<rect class="s0" x="576.9" y="249.2" width="15.6" height="12.8" fill="#2a78d6" rx="2"/>
+<rect class="s3" x="594.5" y="239.0" width="15.6" height="23.0" fill="#eda100" rx="2"/>
+<text class="ink" x="593.5" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">12</text>
+<rect class="s0" x="624.3" y="258.1" width="15.6" height="3.9" fill="#2a78d6" rx="2"/>
+<text class="ink" x="640.9" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">13</text>
+<rect class="s0" x="671.7" y="261.2" width="15.6" height="0.8" fill="#2a78d6" rx="2"/>
+<text class="ink" x="688.3" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">14</text>
+<text class="ink3" x="404.0" y="312.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, successes in 16 trials</text>
+<line class="kamb" x1="404.0" y1="86.0" x2="404.0" y2="262.0" stroke="#7d5a11" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/>
+<text class="amb" x="404.0" y="78.0" font-size="12" font-weight="700" text-anchor="middle" fill="#7d5a11">μ = np = 8.00, σ = 2.00</text>
+<text class="ink3" x="404.0" y="338.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">20 trials show the centre and the spread; they do not reproduce the exact bars</text>
+</svg>
+</div><figcaption>One recorded run, for comparison if the tool is unavailable: 20 trials gave 4, 5, 5, 5, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 10, 12 — a mean of 7.85 against μ = 8.00, a spread of 1.95 against σ = 2.00, and 2 of 20 at X ≥ 10 against the exact 0.227.</figcaption></figure>
+<h3>A thousand trials, and the estimate that gets better</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Press Run 1,000 trials, twice. Watch the estimate for X ≥ 10."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">It settles near 0.227 — typically within about 0.02 after 2,000 trials, where after 20 it could be anywhere from 0.05 to 0.40.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt">Session 8's <strong>law of large numbers</strong> (2.3.A.7): the relative frequency approaches the probability as the number of trials grows. It says nothing about any one run.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Compare the pale bars with the solid ones now."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">They almost coincide, value by value. With 20 trials several values were missing entirely.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"If the exact answer is available, why would anyone simulate?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Because it often is not: Session 8's overbooked clinic had no formula. Here the simulation's job is to confirm the model and to show what an estimate is worth.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"How many trials would you want before quoting an estimate to three decimal places?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Thousands. Three decimal places implies a precision that 20 trials — whose estimates move in steps of 0.05 — cannot deliver.</span></div></div>
+<h3>Moving n and p: what each slider does to the picture</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Hold n at 16 and drag p from 0.05 to 0.95, slowly. Say what μ does, and what σ does."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">μ = np slides straight across, 0.8 up to 15.2. σ is largest in the middle, 2.00 at p = 0.5, and shrinks towards the ends — 0.87 at p = 0.05.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Why is σ small at both ends?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Because at p near 0 or 1 almost every trial goes the same way, so the count barely varies. At p = 0.5 the trials are least predictable.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Now hold p at 0.2 and drag n from 4 to 30. What changes about the shape?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">At n = 4 it is strongly right-skewed; by n = 30 it is nearly symmetric. The centre moves right as np grows, and the spread grows too, though more slowly — √(np(1 − p)).</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Set n = 12 and p = 0.1, and leave it there. What are μ and σ?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">μ = 1.20 and σ = 1.04. That is the next scenario, and the student has now seen its picture.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"One sentence: what did the tool show you that the two formulas do not?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">That the same two formulas describe shapes as different as a long right tail and a symmetric mound, and that σ depends on p in a way the symbol √(np(1 − p)) does not make visible.</span></div></div>
+<hr>
+<h2>160–208 min · Scenario B — St Mary's clinic: twelve booked, and the number who miss</h2>
+<p>St Mary's outpatient clinic from Sessions 6 to 10. Its <strong>1,000 appointment records</strong> gave, in Session 9, P(missed without notice) = 100 ÷ 1,000 = <strong>0.100</strong>, and Session 10 showed that missing is not independent of whether the appointment is a patient's first. The manager is now planning a <strong>new clinic session with twelve patients booked</strong>, drawn from the general outpatient list, and asks the question Session 8 could only simulate: <em>how many will miss, and how confident can we be about that?</em></p>
+<p><strong>The trap this scenario carries: a binomial model asserted rather than justified — and then used where a condition fails.</strong> Both halves matter. The first half is the Skill 4.B mark: a student who writes "this is binomial" and starts calculating has thrown away the marks the objective exists for. The second half is where the model is genuinely wrong, and the scenario finishes with two settings from the same clinic in which it is, each failing a different condition.</p>
+<h3>Justifying the binomial model for the twelve booked patients</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Define the random variable first, with its population."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Let X = the number of the 12 booked patients who miss their appointment without notice.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Now go through the four conditions one at a time, and say what in this setting satisfies each. Do not say 'binomial' until you are through all four."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt"><strong>Two outcomes</strong>: each booked patient either misses without notice or does not. <strong>Fixed n</strong>: 12 patients are booked before the session starts. <strong>Independent</strong>: the clinic's patients are booked separately from the general list, so one patient's attendance does not change another's probability. <strong>Constant p</strong>: each is a general outpatient appointment, and the records give p = 0.100 for all of them. And X counts successes, where "success" is defined as a missed appointment.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The binomial random variable, and the four things that must hold (2.10.A.1)</em>.</span></div><div class="line ifsay"><span class="lbl">If they call "missed" a strange success</span><span class="txt">"It is the outcome you are counting, so it is the success. Say so explicitly — defining success is part of the justification, not a quirk."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Which of the four is the one you would challenge if you were marking this?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Independence. It holds only because the twelve are unrelated patients booked separately; if two were from one household, or if the clinic ran a shuttle bus that could fail, it would not.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"And where does p = 0.100 come from? Is it a parameter or a statistic?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">From the clinic's 1,000 records: 100 missed, so 0.100. It is being <strong>used</strong> as a parameter of the model, and it was estimated from data — which is a modelling assumption worth saying out loud.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Parameters, and why a parameter is a single fixed value (2.9.A.1)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Write the model in one line."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">X is binomial with n = 12 and p = 0.100.</span></div></div>
+<blockquote><strong>The sentence to write down:</strong> <em>Name the variable, check all four conditions in the setting's own words, say which outcome you are calling a success, and only then write "X is binomial with n = … and p = …". The justification is the mark.</em></blockquote>
+<h3>Exactly one, none, and at least two: the binomial probability function at work</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"The manager asks how often a session of twelve loses exactly one patient. Set it up before you compute."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">P(X = 1) = C(12, 1) × 0.100¹ × 0.900¹¹.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The binomial probability function (2.10.E.1)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Compute it, to three decimal places."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">12 × 0.100 × 0.31381 = <strong>0.377</strong>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Now the probability that nobody misses."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">P(X = 0) = C(12, 0) × 0.100⁰ × 0.900¹² = 0.900¹² = <strong>0.282</strong>.</span></div><div class="line ifsay"><span class="lbl">If they are unsure about C(12, 0)</span><span class="txt">"There is exactly one way for none of the twelve to be a success, so C(12, 0) = 1, and both the 0.100⁰ and the C are 1. The whole term is 0.900¹²."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"And the probability that at least two miss? Think about which route is shorter."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">The complement: P(X ≥ 2) = 1 − P(X = 0) − P(X = 1) = 1 − 0.282 − 0.377 = <strong>0.341</strong>. Summing P(X = 2) to P(X = 12) gives the same, with eleven terms instead of two.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The complement (2.4.A.4)</em>, Session 9, and <em>The cumulative probability distribution (2.8.A.5)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Give me P(X = 2) as well, with its C term, since the manager will ask."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">C(12, 2) = 66, so 66 × 0.0100 × 0.900¹⁰ = 66 × 0.0100 × 0.34868 = <strong>0.230</strong>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"What does 0.230 mean, in a sentence? Be careful what it is 230 out of 1,000 of."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">In about 23.0% of <strong>sessions of twelve booked patients</strong>, exactly two miss. Not 23% of patients, and not 23% of appointments.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Interpreting a binomial mean, standard deviation and probability (2.10.C.1)</em>.</span></div></div>
+<figure><div class="figscroll"><svg viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar graph of the binomial distribution with n equals 12 and p equals 0.100. The probabilities of 0 to 6 missed appointments are 0.282, 0.377, 0.230, 0.085, 0.021, 0.004 and 0.000. The mean 1.20 is marked and the interval 0.16 to 2.24 is shaded." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="376.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">St Mary's: X = patients who miss, among 12 booked, with n = 12 and p = 0.100</text>
+<line class="axis" x1="96.0" y1="262.0" x2="712.0" y2="262.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="266.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="96.0" y1="216.5" x2="712.0" y2="216.5" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="220.5" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="96.0" y1="171.0" x2="712.0" y2="171.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="175.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="96.0" y1="125.5" x2="712.0" y2="125.5" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="129.5" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<line class="grid" x1="96.0" y1="80.0" x2="712.0" y2="80.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="84.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.4</text>
+<text class="ink3" transform="translate(50.0,171.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X = x)</text>
+<rect class="band" x="154.1" y="78.0" width="182.9" height="184.0" fill="#eef1ef" rx="2"/>
+<rect class="s1" x="112.7" y="133.5" width="54.6" height="128.5" fill="#eb6834" rx="2"/>
+<rect class="s1" x="200.7" y="90.7" width="54.6" height="171.3" fill="#eb6834" rx="2"/>
+<rect class="s1" x="288.7" y="157.3" width="54.6" height="104.7" fill="#eb6834" rx="2"/>
+<rect class="s1" x="376.7" y="223.2" width="54.6" height="38.8" fill="#eb6834" rx="2"/>
+<rect class="s1" x="464.7" y="252.3" width="54.6" height="9.7" fill="#eb6834" rx="2"/>
+<rect class="s1" x="552.7" y="260.3" width="54.6" height="1.7" fill="#eb6834" rx="2"/>
+<rect class="s1" x="640.7" y="261.8" width="54.6" height="0.2" fill="#eb6834" rx="2"/>
+<text class="ink2" x="140.0" y="127.5" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.282</text>
+<text class="ink" x="140.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<text class="ink2" x="228.0" y="84.7" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.377</text>
+<text class="ink" x="228.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="316.0" y="151.3" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.230</text>
+<text class="ink" x="316.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="404.0" y="217.2" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.085</text>
+<text class="ink" x="404.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<text class="ink2" x="492.0" y="246.3" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.021</text>
+<text class="ink" x="492.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<text class="ink2" x="580.0" y="254.3" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.004</text>
+<text class="ink" x="580.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">5</text>
+<text class="ink2" x="668.0" y="255.8" font-size="11" font-weight="600" text-anchor="middle" fill="#4a5654">0.000</text>
+<text class="ink" x="668.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">6</text>
+<polygon class="amb" points="245.6,262.0 239.6,273.0 251.6,273.0" fill="#7d5a11"/>
+<polygon class="amb" points="514.0,59.0 509.0,68.0 519.0,68.0" fill="#7d5a11"/>
+<text class="amb" x="524.0" y="68.0" font-size="12" font-weight="700" text-anchor="start" fill="#7d5a11">μ = np = 1.20 patients</text>
+<text class="ink3" x="404.0" y="312.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, patients who miss</text>
+<line class="kamb" x1="154.1" y1="326.0" x2="337.1" y2="326.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="154.1" y1="322.0" x2="154.1" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="337.1" y1="322.0" x2="337.1" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<text class="amb" x="245.6" y="346.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">μ ± σ = 1.20 ± 1.04, from 0.16 to 2.24 patients</text>
+<text class="ink3" x="712.0" y="26.0" font-size="11" font-weight="500" text-anchor="end" fill="#6f7b79">x = 7 to 12 are each below 0.0005</text>
+</svg>
+</div><figcaption>X = the number of twelve booked patients who miss. The whole distribution to three decimal places: 0.282, 0.377, 0.230, 0.085, 0.021, 0.004, 0.000, and every value from 7 to 12 below 0.0005.</figcaption></figure>
+<h3>The mean and standard deviation of the number who miss</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"μ and σ for this model, from the formulas, with units."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">μ = np = 12 × 0.100 = <strong>1.20 patients</strong>; σ = √(12 × 0.100 × 0.900) = √1.08 = <strong>1.04 patients</strong>. V(X) = 1.08 patients squared.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The mean and standard deviation of a binomial distribution (2.10.B.1)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Check μ against the long definition, using the distribution in the figure."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">0(0.282) + 1(0.377) + 2(0.230) + 3(0.085) + 4(0.021) + 5(0.004) + … = 1.20. The shortcut and Σ x P(x) agree.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>The expected value of a discrete random variable (2.9.A.2)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Interpret both, in two sentences, for this clinic."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt"><em>"Over very many sessions of twelve booked patients at this clinic, the mean number who miss without notice is 1.20 patients."</em> <em>"The number who miss in a session typically differs from 1.20 by about 1.04 patients."</em></span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Why is σ almost as large as μ here, and what does that tell the manager?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Because p is small, so the count is usually 0, 1 or 2 and the relative variation is large. The practical reading: sessions lose nobody about 28% of the time and two or more about 34% of the time, so planning around "about one" is planning around something that happens less than 40% of the time.</span></div></div>
+<h3>The manager's "1.2 patients a session, so book one extra"</h3>
+<div class="script"><div class="line intro"><span class="lbl">Set up</span><span class="txt">The manager writes: <em>"The model says 1.2 patients miss, so we will book one extra patient into every session and the slots will be full."</em></span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Two separate things are wrong with that sentence. Name the first."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt"><strong>1.2 patients never miss.</strong> μ is a long-run average over many sessions, not a prediction for one session. The number who miss in a given session is 0, 1, 2 or more, whole numbers.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Interpreting a binomial mean, standard deviation and probability (2.10.C.1)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"And the second?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Booking for the <strong>mean</strong> ignores the spread. With σ = 1.04, the number missing is 0 in 28.2% of sessions — and in those sessions the extra patient has no slot. Planning uses the distribution, not the mean.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Put a number on the risk the manager has not computed."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">With one extra booked, the session is overfull whenever nobody misses: P(X = 0) = <strong>0.282</strong>, so more than a quarter of sessions. That is the number the decision needs.</span></div><div class="line ifsay"><span class="lbl">If they want to defend the manager</span><span class="txt">"She may well still book the extra one — 28% overfull against 72% full may be the right trade. The objection is not to the decision, it is to a decision made from μ alone with no idea of what σ was telling her."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Write the two sentences the manager should have written."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt"><em>"Over many sessions, on average 1.20 of the twelve booked patients miss."</em> <em>"In 28.2% of sessions nobody misses at all, so booking a thirteenth patient would leave that session overfull about 28% of the time."</em></span></div></div>
+<div class="note amber"><span class="lbl">The interpretation that loses the mark, every year</span><p><strong>"1.2 patients will miss"</strong> and <strong>"the probability that a patient misses is 0.230"</strong> are the two sentences to strike out. The first turns a long-run average into a prediction about one session; the second turns a probability about a <strong>session of twelve</strong> into a probability about one patient. Both come from a correct calculation, and both score zero on a Skill 4.D interpretation mark. The fix is mechanical: say <strong>over very many sessions of twelve</strong> before any binomial number, and the sentence cannot go wrong.</p></div>
+<h3>Two settings at the same clinic that are not binomial</h3>
+<div class="script"><div class="line intro"><span class="lbl">Set up</span><span class="txt">The clinic proposes two more counts. Each one fails a different condition, and each is a model a student would be tempted to accept.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"First: the auditor pulls <strong>twelve records at random, without replacement</strong>, from one day's list of 100 records, of which 10 are missed appointments. Let Y count the missed ones. Binomial?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">No. Two outcomes and n = 12 fixed, but <strong>p does not stay constant and the draws are not independent</strong>: the first record is missed with probability 10 ÷ 100 = 0.100, and then the second is missed with probability 9 ÷ 99 = 0.091 or 10 ÷ 99 = 0.101 depending on the first.</span></div><div class="line intro"><span class="lbl">Recall</span><span class="txt"><em>Drawing without replacement</em> from Session 10 (2.6.A.2, 1.11.A.1), and condition 4 of <em>The binomial random variable, and the four things that must hold (2.10.A.1)</em>.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"How far wrong would the binomial be here?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Not far — P(exactly 2) is 0.230 under the binomial model against 0.245 for the correct without-replacement calculation on these numbers. The point is not the size of the error; the point is that the model does not apply and the justification would be false.</span></div><div class="line ifsay"><span class="lbl">If "so it is close enough"</span><span class="txt">"The framework gives no 'close enough' rule in Unit 2. The condition you would be appealing to — the 10% condition — is real, it is essential knowledge 3.2.B.1.ii, and it arrives in Session 13 for sampling distributions. Today, say the condition fails and say why."</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Second: the clinic books <strong>one household of four</strong> into a session, and Z counts how many of the four miss. Binomial?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">No. Two outcomes, n = 4 fixed, and p may be the same for each, but the four are <strong>not independent</strong>: they travel together, so if one misses, the others very probably miss too.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Which condition does each of the two break, in one word each?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">The audit breaks <strong>constant p</strong> (and independence with it); the household breaks <strong>independence</strong> alone.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"One more: W = the total number of minutes the twelve booked patients wait. Binomial?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">No — W is not a count of successes at all. It is a numerical outcome, so it is a random variable, but the binomial model counts successes in trials and W counts minutes.</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"So what do you need to say in an exam when a setting is not binomial?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Name the condition that fails and say what in the setting breaks it. "It is not binomial" with no reason earns nothing.</span></div></div>
+<h3>What St Mary's may now write about a session</h3>
+<div class="script"><div class="line ask"><span class="lbl">Ask</span><span class="txt">"A short note for the board, using today's rules. Write it."</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Something like: <em>"For a session of twelve booked general outpatients, the number who miss without notice can be modelled as binomial with n = 12 and p = 0.100: each patient either misses or attends, the twelve are booked separately so their outcomes are independent, and the clinic's 1,000 records give the same probability 0.100 for each. On that model the mean number who miss is 1.20 patients and the standard deviation is 1.04 patients. About 28.2% of sessions lose nobody, 37.7% lose exactly one, and 34.1% lose two or more."</em></span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"What may the note not claim?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">That 1.2 patients will miss on a given day; that the figures hold for a session of four from one household, or for an audit drawn without replacement; that p would stay at 0.100 if the clinic changed its reminder policy (Session 7: that was an experiment, and it moved the rate).</span></div><div class="line ask"><span class="lbl">Ask</span><span class="txt">"Session 8 simulated an overbooked clinic and estimated a probability. What can today do that Session 8 could not?"</span></div><div class="line listen"><span class="lbl">Listen for</span><span class="txt">Compute it exactly, as long as the four conditions hold. Session 8's simulation remains the method when they do not — and 2.10.D keeps it available even when they do.</span></div></div>
+<hr>
+<h2>208–232 min · Solo case — the library's eight members and their e-books</h2>
+<p>Unaided. The library service from Sessions 3 to 10: its random sample of 250 members found <strong>100 who borrow e-books</strong> in either form — 25 e-books only plus 75 who borrow both formats — so the service uses <strong>p = 0.400</strong> as the probability that a member borrows e-books. The service now telephones <strong>eight members chosen at random from its several-thousand-strong membership</strong>, and treats the eight as independent because the membership is very large relative to eight. Let <strong>X = the number of the eight who borrow e-books.</strong></p>
+<p>Watch, say nothing, note where they hesitate. Give every probability to <strong>3 decimal places</strong> and every mean or standard deviation to <strong>2 decimal places with units</strong>.</p>
+<ol><li>Justify, condition by condition, why X can be modelled as binomial, and state the assumption the service is making that is not strictly guaranteed.</li><li>Give P(X = 3), showing the three factors of the formula separately.</li><li>Give the probability that at least one of the eight borrows e-books, by the shortest route, and name the rule that route uses.</li><li>Give μ and σ, and interpret each in one sentence about this library service.</li><li>The service's manager writes: <em>"p is 0.400 and we called eight members, so between three and four of them borrow e-books."</em> Say what is wrong with that sentence and write a correct version.</li><li>The service also wants the number of the <strong>first eight names on one branch's alphabetical list</strong> who borrow e-books. Is that binomial? Say which condition is at risk and why.</li><li>The team runs a simulation of 200 calls of eight members and finds that 23 of the 200 had at most one e-book borrower. Give their estimate of P(X ≤ 1), compare it with the exact value, and say which number you would quote in a report.</li></ol>
+<p><strong>Answers.</strong></p>
+<ol><li><strong>Two outcomes</strong>: each member called either borrows e-books or does not. <strong>Fixed n</strong>: eight members are called. <strong>Independent</strong>: the members are chosen at random from a membership of several thousand, so one member's answer does not change another's probability — this is the assumption, and it is not strictly true, because the eight are drawn without replacement and p shifts very slightly after each call. <strong>Constant p = 0.400</strong> for every call, from the 250-member sample. So X is binomial with n = 8 and p = 0.400, on the stated assumption. (A student who says the independence assumption is exact has missed the only soft condition; a student who refuses the model altogether has missed that stating the assumption is what the justification is for.)</li><li>P(X = 3) = C(8, 3) × 0.400³ × 0.600⁵ = 56 × 0.064 × 0.07776 = <strong>0.279</strong>.</li><li>The complement: P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.600⁸ = 1 − 0.016796 = <strong>0.983</strong>. The rule is the complement, 2.4.A.4, which turns nine terms into one.</li><li>μ = np = 8 × 0.400 = <strong>3.20 members</strong>; σ = √(8 × 0.400 × 0.600) = √1.92 = <strong>1.39 members</strong>. <em>"Over very many calls of eight randomly chosen members, the mean number who borrow e-books is 3.20 members."</em> <em>"The number in a call of eight typically differs from 3.20 by about 1.39 members."</em></li><li>Two faults. <strong>"Between three and four"</strong> treats μ = 3.20 as a prediction about one call of eight, when it is a long-run average over very many calls; the number in any one call is a whole number from 0 to 8. And the sentence <strong>ignores σ = 1.39</strong>, which is large: calls of eight produce 2 members (0.209), 3 (0.279), 4 (0.232) and 5 (0.124) often enough that "three or four" happens in only 0.511 of calls. Correct version: <em>"Over very many calls of eight members, the mean number who borrow e-books is 3.20, and an individual call typically differs from that by about 1.39 members; about half of all calls give three or four."</em></li><li><strong>Not binomial as it stands.</strong> The eight are no longer a random sample: the <strong>first eight names on one branch's alphabetical list</strong> are a cluster from one branch, and neither independence nor the constant p = 0.400 can be claimed for them — a branch may have a quite different e-book rate, as Session 8's two branches were checked for. The condition at risk is <strong>constant p</strong> (and independence with it), and the fix is to choose the eight at random, which is what question 1's setting does.</li><li>Estimate = 23 ÷ 200 = <strong>0.115</strong>. Exact: P(X ≤ 1) = 0.016796 + 0.089580 = <strong>0.106</strong>. The estimate is close to it but not equal, and another 200 calls would give a different estimate. <strong>Quote the exact value, 0.106</strong>, because the conditions hold and the formula is available; the simulation's value is an estimate of the same quantity and is the one to use only when no exact route exists (2.10.D.1).</li></ol>
+<figure><div class="figscroll"><svg viewBox="0 0 760 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar graph of the binomial distribution with n equals 8 and p equals 0.400. The probabilities of 0 to 8 e-book borrowers are 0.017, 0.090, 0.209, 0.279, 0.232, 0.124, 0.041, 0.008 and 0.001. The mean 3.20 is marked and the interval 1.81 to 4.59 is shaded." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; }
+  .ink2 { fill: #4a5654; }
+  .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; }
+  .band { fill: #eef1ef; }
+  .acc { fill: #1a6b63; }
+  .amb { fill: #7d5a11; }
+  .s0 { fill: #2a78d6; }
+  .s1 { fill: #eb6834; }
+  .s2 { fill: #1baf7a; }
+  .s3 { fill: #eda100; }
+  .s4 { fill: #e87ba4; }
+  .s5 { fill: #008300; }
+  .kink { stroke: #15201f; }
+  .kink2 { stroke: #4a5654; }
+  .kink3 { stroke: #6f7b79; }
+  .kacc { stroke: #1a6b63; }
+  .kamb { stroke: #7d5a11; }
+  .k0 { stroke: #2a78d6; }
+  .k1 { stroke: #eb6834; }
+  .k2 { stroke: #1baf7a; }
+  .k3 { stroke: #eda100; }
+  .k4 { stroke: #e87ba4; }
+  .k5 { stroke: #008300; }
+  .axis { stroke: #c3c9c6; }
+  .grid { stroke: #dcdfdd; }
+  .ksurf { stroke: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; }
+    .ink2 { fill: #a5b0ad; }
+    .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; }
+    .band { fill: #1e2827; }
+    .acc { fill: #54b8ab; }
+    .amb { fill: #d9ab52; }
+    .s0 { fill: #3987e5; }
+    .s1 { fill: #d95926; }
+    .s2 { fill: #199e70; }
+    .s3 { fill: #c98500; }
+    .s4 { fill: #d55181; }
+    .s5 { fill: #008300; }
+    .kink { stroke: #e9edeb; }
+    .kink2 { stroke: #a5b0ad; }
+    .kink3 { stroke: #7e8a87; }
+    .kacc { stroke: #54b8ab; }
+    .kamb { stroke: #d9ab52; }
+    .k0 { stroke: #3987e5; }
+    .k1 { stroke: #d95926; }
+    .k2 { stroke: #199e70; }
+    .k3 { stroke: #c98500; }
+    .k4 { stroke: #d55181; }
+    .k5 { stroke: #008300; }
+    .axis { stroke: #3a4644; }
+    .grid { stroke: #2a3533; }
+    .ksurf { stroke: #182120; }
+  }
+</style>
+<rect class="surf" x="0.0" y="0.0" width="760.0" height="376.0" fill="#ffffff" rx="0"/>
+<text class="ink" x="30.0" y="26.0" font-size="13" font-weight="700" text-anchor="start" fill="#15201f">The library: X = e-book borrowers among 8 members, with n = 8 and p = 0.400</text>
+<line class="axis" x1="96.0" y1="262.0" x2="712.0" y2="262.0" stroke="#c3c9c6" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="266.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.0</text>
+<line class="grid" x1="96.0" y1="201.3" x2="712.0" y2="201.3" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="205.3" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.1</text>
+<line class="grid" x1="96.0" y1="140.7" x2="712.0" y2="140.7" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="144.7" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.2</text>
+<line class="grid" x1="96.0" y1="80.0" x2="712.0" y2="80.0" stroke="#dcdfdd" stroke-width="1" fill="none"/>
+<text class="ink3" x="88.0" y="84.0" font-size="11" font-weight="400" text-anchor="end" fill="#6f7b79">0.3</text>
+<text class="ink3" transform="translate(50.0,171.0) rotate(-90)" font-size="11" font-weight="500" text-anchor="middle" fill="#6f7b79">P(X = x)</text>
+<rect class="band" x="254.4" y="78.0" width="189.7" height="184.0" fill="#eef1ef" rx="2"/>
+<rect class="s2" x="109.0" y="251.8" width="42.4" height="10.2" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="177.4" y="207.7" width="42.4" height="54.3" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="245.9" y="135.2" width="42.4" height="126.8" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="314.3" y="92.9" width="42.4" height="169.1" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="382.8" y="121.1" width="42.4" height="140.9" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="451.2" y="186.9" width="42.4" height="75.1" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="519.7" y="237.0" width="42.4" height="25.0" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="588.1" y="257.2" width="42.4" height="4.8" fill="#1baf7a" rx="2"/>
+<rect class="s2" x="656.6" y="261.6" width="42.4" height="0.4" fill="#1baf7a" rx="2"/>
+<text class="ink2" x="130.2" y="245.8" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.017</text>
+<text class="ink" x="130.2" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">0</text>
+<text class="ink2" x="198.7" y="201.7" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.090</text>
+<text class="ink" x="198.7" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">1</text>
+<text class="ink2" x="267.1" y="129.2" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.209</text>
+<text class="ink" x="267.1" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">2</text>
+<text class="ink2" x="335.6" y="86.9" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.279</text>
+<text class="ink" x="335.6" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">3</text>
+<text class="ink2" x="404.0" y="115.1" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.232</text>
+<text class="ink" x="404.0" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">4</text>
+<text class="ink2" x="472.4" y="180.9" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.124</text>
+<text class="ink" x="472.4" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">5</text>
+<text class="ink2" x="540.9" y="231.0" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.041</text>
+<text class="ink" x="540.9" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">6</text>
+<text class="ink2" x="609.3" y="251.2" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.008</text>
+<text class="ink" x="609.3" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">7</text>
+<text class="ink2" x="677.8" y="255.6" font-size="10" font-weight="600" text-anchor="middle" fill="#4a5654">0.001</text>
+<text class="ink" x="677.8" y="288.0" font-size="12" font-weight="600" text-anchor="middle" fill="#15201f">8</text>
+<polygon class="amb" points="349.2,262.0 343.2,273.0 355.2,273.0" fill="#7d5a11"/>
+<polygon class="amb" points="516.0,59.0 511.0,68.0 521.0,68.0" fill="#7d5a11"/>
+<text class="amb" x="526.0" y="68.0" font-size="12" font-weight="700" text-anchor="start" fill="#7d5a11">μ = np = 3.20 members</text>
+<text class="ink3" x="404.0" y="312.0" font-size="11.5" font-weight="500" text-anchor="middle" fill="#6f7b79">x, members who borrow e-books</text>
+<line class="kamb" x1="254.4" y1="326.0" x2="444.1" y2="326.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="254.4" y1="322.0" x2="254.4" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<line class="kamb" x1="444.1" y1="322.0" x2="444.1" y2="330.0" stroke="#7d5a11" stroke-width="1.4" fill="none"/>
+<text class="amb" x="349.2" y="346.0" font-size="11.5" font-weight="600" text-anchor="middle" fill="#7d5a11">μ ± σ = 3.20 ± 1.39, from 1.81 to 4.59 members</text>
+</svg>
+</div><figcaption>The solo case in full: P(X = x) for x = 0 to 8 is 0.017, 0.090, 0.209, 0.279, 0.232, 0.124, 0.041, 0.008, 0.001, totalling 1.000, with μ = 3.20 and σ = 1.39 members.</figcaption></figure>
+<p><strong>Watch for:</strong> in question 1, four condition names with nothing from the setting attached — that is the Skill 4.B mark gone; in question 2, 0.400³ × 0.600⁵ written without C(8, 3), which gives 0.004977 and is the probability of <strong>one particular</strong> arrangement of three borrowers, not of three borrowers; in question 3, nine terms added up when one subtraction was available, or 1 − P(X = 1); in question 4, σ given with no units or interpreted as "the data are spread out"; in question 5, only one of the two faults named — both carry marks; in question 6, "yes, because 0.400 is still the probability", which is the assumption the question is asking them to doubt; and in question 7, the estimate quoted in preference to an exact value that exists.</p>
+<hr>
+<h2>232–246 min · Teach it back</h2>
+<blockquote><em>"Explain to me what a random variable is, and how a probability distribution differs from the two-way tables we spent three sessions on. Then tell me what the expected value is and why it is almost never one of the values. Finish with the binomial: what has to be true before you may use it, where its formula comes from, and what np and √(np(1 − p)) mean for a real population."</em></blockquote>
+<p>A good answer contains six things. A <strong>random variable</strong> attaches a number to each outcome of a random phenomenon (2.8.A.1), and the <strong>probability distribution</strong> lists every possible value with its probability, totalling 1 (2.8.A.2) — where a two-way table held categories and counts, this holds numbers and probabilities, which is what makes an average possible at all. The <strong>expected value</strong> is Σ xᵢ · P(xᵢ), a probability-weighted average and the long-run average outcome (2.9.A.2), so it is almost never attainable: the café's is 1.96 drinks and no order is 1.96 drinks. The <strong>standard deviation</strong> is √[Σ (xᵢ − μ)² P(xᵢ)], the typical distance of values from μ, with V(X) = σ² (2.9.A.3), and both must be stated for a named population with units and the words <em>over very many</em> (2.9.B.1). The <strong>binomial</strong> requires four things — two outcomes, a fixed n, independent trials and the same p — justified in the setting's own words, with X the count of successes (2.10.A.1); its formula C(n, x) pˣ (1 − p)ⁿ⁻ˣ is the product form for independent events multiplied by the number of arrangements (2.10.E.1). And <strong>np and √(np(1 − p))</strong> are the same two parameters as before, shortcut for a binomial (2.10.B.1): at St Mary's, 1.20 patients on average per session of twelve, with session-to-session variation of about 1.04 patients (2.10.C.1).</p>
+<p>If they say "the expected value is what you expect", ask what the café should expect from one order. If they justify a binomial by naming the four conditions without the setting, hand back the clinic's household of four and ask which name changes. If they interpret a binomial probability as a statement about one individual, make them start the sentence with <em>"over very many sessions of twelve…"</em> and finish it. Then set the homework.</p>
+<hr>
+<hr>
+<h1>Homework — Session 11</h1>
+<p><strong>40 marks · bring to Session 12, self-marked</strong></p>
+<h2>How to do this homework</h2>
+<ol><li>Do every part <strong>with the answer key closed.</strong> Where you are unsure, answer anyway and put a <strong>?</strong> beside it.</li><li>Then open the key and <strong>mark your own work honestly.</strong> Write the correct answer beside anything wrong — do not erase what you originally wrote.</li><li><strong>Bring the marked sheet.</strong> Your wrong answers and your question marks are what Session 12 opens with.</li></ol>
+<p>Everything here was taught in the session; this sheet is practice. Give every <strong>probability to 3 decimal places</strong> and every <strong>mean, standard deviation and variance to 2 decimal places with its units</strong>. <strong>Define the random variable in a sentence</strong> before using a letter for it. When you claim a setting is binomial, <strong>justify all four conditions in that setting's own words</strong>; when you claim it is not, <strong>name the condition that fails and say what breaks it</strong>. Nothing here uses rules for combining or transforming random variables, which are not in this course.</p>
+<hr>
+<h2>Part A — Notation, the distribution rules and the binomial conditions (8 marks)</h2>
+<p>One mark each. Answer in a line.</p>
+<p><strong>A1.</strong> Define a random variable, and say what distinguishes X from x. (1)</p>
+<p><strong>A2.</strong> State the two things that make a table of values and probabilities a probability distribution. (1)</p>
+<p><strong>A3.</strong> Write the formula for the expected value of a discrete random variable, and say what the course description says it can be interpreted as. (1)</p>
+<p><strong>A4.</strong> Write the formula for the standard deviation of a discrete random variable, and say how the variance V(X) relates to it. (1)</p>
+<p><strong>A5.</strong> A distribution has P(X ≤ 2) = 0.640 and P(X = 3) = 0.150. Give P(X ≤ 3) and P(X &gt; 3). (1)</p>
+<p><strong>A6.</strong> List the four conditions a setting must meet for a count to be a binomial random variable. (1)</p>
+<p><strong>A7.</strong> Write the binomial probability function and say what each of its three factors contributes. (1)</p>
+<p><strong>A8.</strong> For a binomial with n = 20 and p = 0.300, give μ and σ. (1)</p>
+<h2>Part B — Oakfield's clubs: a distribution and its parameters (10 marks)</h2>
+<p>Oakfield School's council asked a random sample of <strong>200 students</strong> how many of the school's after-school clubs they attended last week. This is a new question put to the Sessions 8 to 10 sample.</p>
+<div class="tbl"><table><thead><tr><th>Clubs attended, x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Total</th></tr></thead><tbody><tr><td>Students</td><td>64</td><td>70</td><td>40</td><td>18</td><td>8</td><td><strong>200</strong></td></tr></tbody></table></div>
+<p>One of the 200 students is chosen at random; let X be the number of clubs that student attended.</p>
+<p><strong>B1.</strong> Construct the probability distribution of X as a table, and show the check that it is one. (2)</p>
+<p><strong>B2.</strong> Give the cumulative probability distribution, and use it to give P(X ≤ 2) and P(X &gt; 2). (2)</p>
+<p><strong>B3.</strong> Give P(X &lt; 2), and say in one sentence why it differs from P(X ≤ 2). (1)</p>
+<p><strong>B4.</strong> Calculate the expected value of X, showing the five products. (2)</p>
+<p><strong>B5.</strong> Calculate V(X) and σ, and interpret σ in one sentence about Oakfield's students. (2)</p>
+<p><strong>B6.</strong> The council writes: <em>"Students attend between 0 and 4 clubs, so the average is 2."</em> Say what is wrong, and give the correct figure. (1)</p>
+<h2>Part C — The gym's class of twelve: a binomial model end to end (10 marks)</h2>
+<p>The gym from Sessions 1 and 9 runs a circuits class with <strong>twelve booked places</strong>. Its records show that a booked member attends <strong>80% of the time</strong>, and members book individually. Let X be the number of the twelve booked members who attend a given class.</p>
+<p><strong>C1.</strong> Justify, condition by condition, that X can be modelled as binomial, and state n, p and which outcome you are calling a success. (3)</p>
+<p><strong>C2.</strong> Give the probability that all twelve attend, showing the formula with its numbers. (2)</p>
+<p><strong>C3.</strong> Give the probability that at least eleven attend. (2)</p>
+<p><strong>C4.</strong> Give μ and σ, with units. (1)</p>
+<p><strong>C5.</strong> Interpret μ and σ in one sentence each, for this gym. (2)</p>
+<h2>Part D — Sixty simulated classes: estimating a probability from data (6 marks)</h2>
+<p>Rather than use the formula, the gym's manager simulated <strong>60 classes</strong> on the same model — twelve members, each attending with probability 0.800, independently — and recorded how many attended each time.</p>
+<div class="tbl"><table><thead><tr><th>Attended</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>Total</th></tr></thead><tbody><tr><td>Classes</td><td>1</td><td>6</td><td>7</td><td>16</td><td>13</td><td>11</td><td>6</td><td><strong>60</strong></td></tr></tbody></table></div>
+<p><strong>D1.</strong> From the simulation, estimate the probability that at least eleven members attend, and compare it with your exact answer to C3. (2)</p>
+<p><strong>D2.</strong> From the simulation, estimate the mean number who attend, and compare it with np. (2)</p>
+<p><strong>D3.</strong> The manager says the simulation proves the probability of all twelve attending is 0.100. Say what is wrong with the word "proves", and what the simulation does give. (2)</p>
+<h2>Part E — Binomial or not: six settings and the condition that decides (6 marks)</h2>
+<p>One mark each. For each setting, say whether the count described is binomial. If it is, give n and p. If it is not, <strong>name the condition that fails and say what breaks it</strong>.</p>
+<p><strong>E1.</strong> A fair coin is tossed 30 times; X is the number of heads. (1)</p>
+<p><strong>E2.</strong> The library's reading group has 40 members, 24 of whom borrow print only. Ten of the 40 are drawn <strong>without replacement</strong>; X is the number of the ten who borrow print only. (1)</p>
+<p><strong>E3.</strong> A school nurse sees 15 pupils one morning, each independently needing a referral with probability 0.08; X is the number referred. (1)</p>
+<p><strong>E4.</strong> A student answers questions until she gets one wrong; X is the number of questions she answered. (1)</p>
+<p><strong>E5.</strong> Twelve patients are booked into a clinic, each missing independently with probability 0.100; X is the total number of minutes they spend waiting. (1)</p>
+<p><strong>E6.</strong> A teacher picks one pupil at random from each of 5 streamed classes, whose pass rates are 0.95, 0.80, 0.70, 0.55 and 0.40; X is the number of the five who passed. (1)</p>
+<hr>
+<hr>
+<h1>Answer key</h1>
+<p><em>For the student to mark their own work, after attempting everything.</em></p>
+<h3>Part A answers · Notation, the distribution rules and the binomial conditions (8 marks, 1 each)</h3>
+<p><strong>A1.</strong> (1) A variable whose values are <strong>numerical outcomes of a random phenomenon</strong> (2.8.A.1). <strong>X</strong> is the random variable itself; <strong>x</strong> is one particular value it can take, so "X = x" is an event.</p>
+<p><strong>A2.</strong> (1) Every possible value appears, each with its probability; and <strong>the probabilities total 1</strong> (2.8.A.2). Each must also lie between 0 and 1.</p>
+<p><strong>A3.</strong> (1) μ = E(X) = Σ xᵢ · P(xᵢ). It can be interpreted as the <strong>long-run average outcome</strong> of the random variable (2.9.A.2).</p>
+<p><strong>A4.</strong> (1) σ = √[ Σ (xᵢ − μ)² · P(xᵢ) ], the typical deviation of the values from the mean over the long run. The <strong>variance is its square</strong>, V(X) = σ² (2.9.A.3).</p>
+<p><strong>A5.</strong> (1) P(X ≤ 3) = 0.640 + 0.150 = <strong>0.790</strong>; P(X &gt; 3) = 1 − 0.790 = <strong>0.210</strong>.</p>
+<p><strong>A6.</strong> (1) Two possible outcomes per trial; a <strong>fixed</strong> number of trials n; the trials are <strong>independent</strong>; the probability of success <strong>p is the same</strong> on every trial — and X counts the successes (2.10.A.1).</p>
+<p><strong>A7.</strong> (1) P(X = x) = C(n, x) pˣ (1 − p)ⁿ⁻ˣ. <strong>C(n, x)</strong> counts the ways of choosing which x trials are the successes; <strong>pˣ</strong> is the probability those x all succeed; <strong>(1 − p)ⁿ⁻ˣ</strong> is the probability the other n − x all fail (2.10.E.1).</p>
+<p><strong>A8.</strong> (1) μ = np = 20 × 0.300 = <strong>6.00</strong>; σ = √(20 × 0.300 × 0.700) = √4.2 = <strong>2.05</strong>.</p>
+<blockquote>A6 and A7 are the two that pay for themselves. Every binomial question in Units 2 and 3 begins with A6, and A7 is printed on the formula sheet — which means the examiner is not testing your memory of it, but whether you knew it applied.</blockquote>
+<h3>Part B answers · Oakfield's clubs: a distribution and its parameters (10 marks)</h3>
+<p><strong>B1.</strong> (2) Each count ÷ 200 (1):</p>
+<div class="tbl"><table><thead><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>P(X = x)</td><td>0.320</td><td>0.350</td><td>0.200</td><td>0.090</td><td>0.040</td></tr></tbody></table></div>
+<p>The check: 0.320 + 0.350 + 0.200 + 0.090 + 0.040 = <strong>1</strong>, and each probability lies between 0 and 1 (1).</p>
+<p><strong>B2.</strong> (2) Cumulative: <strong>0.320, 0.670, 0.870, 0.960, 1.000</strong> (1). P(X ≤ 2) = <strong>0.870</strong> and P(X &gt; 2) = 1 − 0.870 = <strong>0.130</strong> (1).</p>
+<p><strong>B3.</strong> (1) P(X &lt; 2) = P(X = 0) + P(X = 1) = <strong>0.670</strong>. It is smaller because "fewer than 2" excludes x = 2, whose probability is 0.200, while "at most 2" includes it.</p>
+<p><strong>B4.</strong> (2) 0(0.320) + 1(0.350) + 2(0.200) + 3(0.090) + 4(0.040) (1) = 0 + 0.350 + 0.400 + 0.270 + 0.160 = <strong>1.18 clubs</strong> (1).</p>
+<p><strong>B5.</strong> (2) (0 − 1.18)²(0.320) = 0.446; (1 − 1.18)²(0.350) = 0.011; (2 − 1.18)²(0.200) = 0.134; (3 − 1.18)²(0.090) = 0.298; (4 − 1.18)²(0.040) = 0.318. V(X) = <strong>1.21 clubs squared</strong>, so σ = √1.2076 = <strong>1.10 clubs</strong> (1). <em>"An individual Oakfield student's number of clubs typically differs from the mean of 1.18 by about 1.10 clubs"</em> (1).</p>
+<p><strong>B6.</strong> (1) The council has averaged the <strong>possible values</strong> 0 to 4 instead of weighting each value by its probability; that would be right only if all five were equally likely, and they are not — 0.320 of students attend none. The expected value is <strong>1.18 clubs</strong>.</p>
+<blockquote>B6 is the session's first trap on new numbers, and B3 is the cumulative trap. If B5 came out as 1.21 clubs, you stopped at the variance: the standard deviation is its square root, and it is the one with usable units.</blockquote>
+<h3>Part C answers · The gym's class of twelve: a binomial model end to end (10 marks)</h3>
+<p><strong>C1.</strong> (3) <strong>Two outcomes</strong>: each booked member either attends or does not (1). <strong>Fixed n = 12</strong>: twelve places are booked before the class. <strong>Independent</strong>: members book individually, so one member's attendance does not change another's probability. <strong>Constant p = 0.800</strong>: the records give the same attendance probability for each booked member (1). X counts the <strong>attendances</strong>, so "attends" is the success; X is binomial with n = 12 and p = 0.800 (1).</p>
+<p><strong>C2.</strong> (2) P(X = 12) = C(12, 12) × 0.800¹² × 0.200⁰ = 1 × 0.068719 × 1 (1) = <strong>0.069</strong> (1).</p>
+<p><strong>C3.</strong> (2) P(X ≥ 11) = P(X = 11) + P(X = 12) = C(12, 11) × 0.800¹¹ × 0.200 + 0.068719 = 12 × 0.085899 × 0.200 + 0.068719 = 0.206158 + 0.068719 (1) = <strong>0.275</strong> (1).</p>
+<p><strong>C4.</strong> (1) μ = np = 12 × 0.800 = <strong>9.60 members</strong>; σ = √(12 × 0.800 × 0.200) = √1.92 = <strong>1.39 members</strong>.</p>
+<p><strong>C5.</strong> (2) <em>"Over very many classes of twelve booked members at this gym, the mean number who attend is 9.60 members"</em> (1). <em>"The number attending a class typically differs from 9.60 by about 1.39 members"</em> (1).</p>
+<blockquote>The two ways to lose marks here are both in the words. In C1, four condition names with nothing from the gym attached is not a justification — 2.10.A is the <em>justify</em> skill. In C5, "9.6 members attend" is wrong twice over: no class has 9.6 members in it, and the sentence drops the population.</blockquote>
+<h3>Part D answers · Sixty simulated classes: estimating a probability from data (6 marks)</h3>
+<p><strong>D1.</strong> (2) At least eleven attended in 11 + 6 = <strong>17</strong> of the 60 classes, so the estimate is 17 ÷ 60 = <strong>0.283</strong> (1). The exact value from C3 is <strong>0.275</strong>; the estimate is close to it but not equal, and a second run of 60 would give a different estimate (1).</p>
+<p><strong>D2.</strong> (2) Total attendances = 6(1) + 7(6) + 8(7) + 9(16) + 10(13) + 11(11) + 12(6) = 571, so the simulated mean is 571 ÷ 60 = <strong>9.52 members</strong> (1), against np = <strong>9.60 members</strong> — again close, not equal, and the gap is what 60 observations buy you (1).</p>
+<p><strong>D3.</strong> (2) A simulation <strong>estimates</strong>; it never proves (1). Six of the 60 classes had all twelve attend, so the estimate of P(X = 12) is 0.100, while the exact value is <strong>0.069</strong>: 60 observations are far too few to pin down a probability that small, and the estimate here is nearly half as large again as the truth (1).</p>
+<blockquote>The honest summary of Part D is the one the session made at the Binomial Explorer: 60 observations place the centre well — 9.52 against 9.60 — and estimate a tail badly. Where an exact calculation exists, quote it.</blockquote>
+<h3>Part E answers · Binomial or not: six settings and the condition that decides (6 marks)</h3>
+<p><strong>E1.</strong> (1) <strong>Binomial</strong>, n = 30 and p = 0.500. Two outcomes, fixed n, tosses independent, p constant.</p>
+<p><strong>E2.</strong> (1) <strong>Not binomial.</strong> The draws are <strong>without replacement</strong> from only 40 members, so p does not stay constant and the draws are not independent: the first member borrows print only with probability 24 ÷ 40 = 0.600, the second with 23 ÷ 39 = 0.590 or 24 ÷ 39 = 0.615. Ten draws from forty is a quarter of the group, far too many for independence to be stated as an assumption.</p>
+<p><strong>E3.</strong> (1) <strong>Binomial</strong>, n = 15 and p = 0.080. Each pupil either is referred or is not, the number seen is fixed at 15, the pupils are stated to be independent, and p is the same for each.</p>
+<p><strong>E4.</strong> (1) <strong>Not binomial.</strong> The <strong>number of trials is not fixed</strong> — it is decided by the results, since she stops when she gets one wrong. (This is the setting the prep books call geometric; it is not in this course.)</p>
+<p><strong>E5.</strong> (1) <strong>Not binomial.</strong> X is <strong>not a count of successes</strong>: it is a total number of minutes. The patients may well satisfy all four conditions for a <em>different</em> variable, the number who miss, but waiting time is not that variable.</p>
+<p><strong>E6.</strong> (1) <strong>Not binomial.</strong> <strong>p is not constant</strong>: the five classes are streamed and have pass rates from 0.95 down to 0.40, so the probability of success differs from trial to trial. (The trials are independent, and n = 5 is fixed, which is why this one is tempting.)</p>
+<blockquote>Four of the six are not binomial, and in each case one named condition does the work. A verdict with no condition named scores nothing here, exactly as it would in an exam: 2.10.A is Skill 4.B, <em>justify a claim</em>.</blockquote>
+<h3>Marks summary</h3>
+<div class="tbl"><table><thead><tr><th>Part</th><th>Marks</th></tr></thead><tbody><tr><td>A — Notation, the distribution rules and the binomial conditions</td><td>8</td></tr><tr><td>B — Oakfield's clubs: a distribution and its parameters</td><td>10</td></tr><tr><td>C — The gym's class of twelve: a binomial model end to end</td><td>10</td></tr><tr><td>D — Sixty simulated classes: estimating a probability from data</td><td>6</td></tr><tr><td>E — Binomial or not: six settings and the condition that decides</td><td>6</td></tr><tr class="tot"><td><strong>Total</strong></td><td><strong>40</strong></td></tr></tbody></table></div>
+<hr>
+<hr>
+<h1>Reference sheet — keep this</h1>
+<p><em>Every term carries an example from this session. The café's distribution comes from 400 orders; St Mary's model has twelve booked patients with p = 0.100; the library's has eight members with p = 0.400.</em></p>
+<h3>Random variables and the distribution rules (2.8.A.1–2.8.A.4)</h3>
+<p>A <strong>random variable</strong> X has values that are <strong>numerical</strong> outcomes of a random phenomenon. A <strong>probability distribution</strong> gives every possible value with its probability, and the probabilities <strong>total 1</strong>. It may be shown as a <strong>table</strong>, a <strong>graph</strong> (bars separated, probability on the vertical axis) or a <strong>function</strong>.</p>
+<div class="tbl"><table><thead><tr><th>Example</th><th>The distribution</th></tr></thead><tbody><tr><td>Café: X = drinks in one order</td><td>0.420, 0.330, 0.150, 0.070, 0.030 for x = 1 to 5 — totals 1</td></tr><tr><td>St Mary's: X = missed, of 12 booked</td><td>0.282, 0.377, 0.230, 0.085, 0.021, 0.004, then 0.000</td></tr><tr><td>Library: X = e-book borrowers, of 8</td><td>0.017, 0.090, 0.209, 0.279, 0.232, 0.124, 0.041, 0.008, 0.001</td></tr></tbody></table></div>
+<p>A distribution is found <strong>by the rules of probability</strong> (exact) or <strong>estimated by simulation</strong> (2.8.A.3): the café's came from 400 records, St Mary's from the binomial function, and the Predict and Confirm activity's 20 trials were an estimate.</p>
+<h3>Cumulative probabilities: reading "at most", "fewer than" and "more than" (2.8.A.5)</h3>
+<p>The <strong>cumulative distribution</strong> gives P(X ≤ x), the running total, finishing at 1.</p>
+<div class="formula">P(X &gt; x) = 1 − P(X ≤ x)        P(X ≥ x) = 1 − P(X ≤ x − 1), for a whole-number variable</div>
+<div class="tbl"><table><thead><tr><th>The question says</th><th>The calculation</th><th>Café, x = 2</th></tr></thead><tbody><tr><td>"at most two", "two or fewer"</td><td>P(X ≤ 2), straight from the cumulative table</td><td><strong>0.750</strong></td></tr><tr><td>"fewer than two"</td><td>P(X ≤ 1) — one whole bar less</td><td><strong>0.420</strong></td></tr><tr><td>"more than two"</td><td>1 − P(X ≤ 2)</td><td><strong>0.250</strong></td></tr><tr><td>"at least two"</td><td>1 − P(X ≤ 1)</td><td><strong>0.580</strong></td></tr></tbody></table></div>
+<p>The café's cumulative distribution in full: 0.420, 0.750, 0.900, 0.970, 1.000.</p>
+<h3>Expected value: the formula and the sentence it needs (2.9.A.2, 2.9.B.1)</h3>
+<div class="formula">μ = E(X) = Σ xᵢ · P(xᵢ)</div>
+<p>A <strong>probability-weighted</strong> average, and the <strong>long-run average outcome</strong>. It is a <strong>parameter</strong> (2.9.A.1): one fixed value, and usually not a value X can take.</p>
+<ul><li>Café: 1(0.420) + 2(0.330) + 3(0.150) + 4(0.070) + 5(0.030) = <strong>1.96 drinks</strong>. The unweighted average of 1 to 5 is 3.00 and is <strong>wrong</strong>.</li><li>St Mary's: 1.20 patients · Library: 3.20 members · Oakfield's clubs: 1.18 clubs.</li><li>The sentence: <em>"Over very many morning orders at this café, the mean order is 1.96 drinks."</em></li></ul>
+<h3>Standard deviation and variance of a random variable (2.9.A.3)</h3>
+<div class="formula">σ = SD(X) = √[ Σ (xᵢ − μ)² · P(xᵢ) ]        V(X) = σ²</div>
+<p>Four columns: value · distance from μ · squared · times the probability. Add, then take the root. Keep μ unrounded while you do it.</p>
+<div class="tbl"><table><thead><tr><th>Example</th><th>V(X)</th><th>σ</th><th>The sentence</th></tr></thead><tbody><tr><td>Café order</td><td>1.12 drinks²</td><td><strong>1.06 drinks</strong></td><td>an order typically differs from 1.96 by about 1.06 drinks</td></tr><tr><td>St Mary's session</td><td>1.08 patients²</td><td><strong>1.04 patients</strong></td><td>a session typically differs from 1.20 by about 1.04 patients</td></tr><tr><td>Library call of eight</td><td>1.92 members²</td><td><strong>1.39 members</strong></td><td>a call typically differs from 3.20 by about 1.39 members</td></tr></tbody></table></div>
+<p>σ is in the variable's own units; V(X) is in units squared and is reported, not interpreted. Neither divides by n − 1 — that was Session 3's statistic from data, and these are parameters from probabilities.</p>
+<h3>The binomial setting: the four-condition checklist (2.10.A.1)</h3>
+<p>X counts <strong>successes</strong> in n <strong>independent</strong> trials with <strong>two outcomes</strong> each and the <strong>same p</strong> throughout. Justify each condition in the setting's own words; Skill 4.B gives no marks for the list alone.</p>
+<div class="tbl"><table><thead><tr><th>Condition</th><th>St Mary's, twelve booked</th><th>Where it failed this session</th></tr></thead><tbody><tr><td>Two outcomes</td><td>misses, or does not</td><td>—</td></tr><tr><td>Fixed n</td><td>12 booked before the session</td><td>the student who answers until she gets one wrong</td></tr><tr><td>Independent</td><td>booked separately from the general list</td><td>the household of four who travel together</td></tr><tr><td>Same p</td><td>0.100 for every general outpatient</td><td>twelve records drawn without replacement; five streamed classes</td></tr><tr><td>X counts successes</td><td>X = how many miss</td><td>total minutes waited is not a count of successes</td></tr></tbody></table></div>
+<p>Say <strong>which</strong> outcome is the success. "Missed" is a perfectly good success if that is what X counts.</p>
+<h3>Binomial probability, mean and standard deviation (2.10.B.1, 2.10.E.1)</h3>
+<div class="formula">P(X = x) = C(n, x) · pˣ · (1 − p)ⁿ⁻ˣ        μ = np        σ = √(np(1 − p))</div>
+<p>All three are printed on the exam's reference sheet (course description pdf p233, section II). What is not printed is the checklist above.</p>
+<div class="tbl"><table><thead><tr><th>Example</th><th>Calculation</th><th>Result</th></tr></thead><tbody><tr><td>St Mary's, exactly one misses</td><td>C(12,1) × 0.100 × 0.900¹¹</td><td><strong>0.377</strong></td></tr><tr><td>St Mary's, nobody misses</td><td>0.900¹²</td><td><strong>0.282</strong></td></tr><tr><td>St Mary's, at least two miss</td><td>1 − 0.282 − 0.377</td><td><strong>0.341</strong></td></tr><tr><td>St Mary's, μ and σ</td><td>12 × 0.100; √(12 × 0.100 × 0.900)</td><td><strong>1.20 and 1.04 patients</strong></td></tr><tr><td>Library, exactly three of eight</td><td>C(8,3) × 0.400³ × 0.600⁵</td><td><strong>0.279</strong></td></tr><tr><td>Library, at least one of eight</td><td>1 − 0.600⁸</td><td><strong>0.983</strong></td></tr><tr><td>Gym, at least eleven of twelve</td><td>C(12,11) × 0.800¹¹ × 0.200 + 0.800¹²</td><td><strong>0.275</strong></td></tr></tbody></table></div>
+<p><strong>"At least one" is always a complement</strong>, 1 − P(X = 0), never a sum of terms.</p>
+<h3>Interpreting a binomial result, and the two sentences that lose marks (2.10.C.1)</h3>
+<p>Start every interpretation with <strong>"over very many sets of n…"</strong>, give units, and name the population.</p>
+<div class="tbl"><table><thead><tr><th>Quantity</th><th>The sentence that scores</th><th>The sentence that does not</th></tr></thead><tbody><tr><td>μ = 1.20 patients</td><td>over very many sessions of twelve, on average 1.20 miss</td><td>"1.2 patients will miss"</td></tr><tr><td>σ = 1.04 patients</td><td>a session typically differs from 1.20 by about 1.04 patients</td><td>"the results are spread out"</td></tr><tr><td>P(X = 2) = 0.230</td><td>in about 23.0% of sessions of twelve, exactly two miss</td><td>"each patient has a 23% chance"</td></tr></tbody></table></div>
+<h3>Estimating a probability from a simulation (2.10.D.1)</h3>
+<div class="formula">estimated probability = observations in which the event occurred ÷ observations run</div>
+<p>Session 8's five steps, unchanged: model one trial, define an observation as n trials, define the event, run many observations, divide.</p>
+<div class="tbl"><table><thead><tr><th>From this session</th><th>Estimate</th><th>Exact</th><th>What it shows</th></tr></thead><tbody><tr><td>20 trials, n = 16, p = 0.5, X ≥ 10</td><td>2 ÷ 20 = <strong>0.100</strong></td><td>0.227</td><td>20 observations estimate a tail badly</td></tr><tr><td>the same 20 trials, mean</td><td><strong>7.85</strong></td><td>μ = 8.00</td><td>20 observations find the centre well</td></tr><tr><td>60 simulated gym classes, X ≥ 11</td><td>17 ÷ 60 = <strong>0.283</strong></td><td>0.275</td><td>60 is better, and still an estimate</td></tr><tr><td>200 simulated batches of 12 scripts, Y ≥ 4</td><td>24 ÷ 200 = <strong>0.120</strong></td><td>0.125</td><td>the estimate improves with observations, not with hope</td></tr></tbody></table></div>
+<p>Where an exact calculation is available, quote the exact value. Where it is not — Session 8's overbooked clinic — the simulation is the method.</p>
+<h3>Which calculation the question is asking for: the café, St Mary's and the library side by side</h3>
+<div class="tbl"><table><thead><tr><th>The question says</th><th>What is wanted</th><th>Café</th><th>St Mary's</th><th>Library</th></tr></thead><tbody><tr><td>"exactly"</td><td>one value of the distribution</td><td>P(X = 2) = 0.330</td><td>P(X = 1) = 0.377</td><td>P(X = 3) = 0.279</td></tr><tr><td>"at most", "or fewer"</td><td>the cumulative value</td><td>P(X ≤ 2) = 0.750</td><td>P(X ≤ 1) = 0.659</td><td>P(X ≤ 1) = 0.106</td></tr><tr><td>"at least one"</td><td>1 − P(X = 0)</td><td>—</td><td>1 − 0.282 = 0.718</td><td>1 − 0.600⁸ = 0.983</td></tr><tr><td>"on average", "expect"</td><td>μ = Σ x P(x), or np</td><td>1.96 drinks</td><td>1.20 patients</td><td>3.20 members</td></tr><tr><td>"how much do they vary"</td><td>σ</td><td>1.06 drinks</td><td>1.04 patients</td><td>1.39 members</td></tr><tr><td>"is this binomial?"</td><td>the four conditions, justified</td><td>no — no trials, no p</td><td>yes, n = 12, p = 0.100</td><td>yes, n = 8, p = 0.400, on the independence assumption</td></tr><tr><td>"estimate from the simulation"</td><td>event observations ÷ observations</td><td>—</td><td>—</td><td>23 ÷ 200 = 0.115 against an exact 0.106</td></tr></tbody></table></div>
+</main>
+<script>window.COURSE_NAV={"kicker": "CED 2.8–2.10", "title": "Session 11, Random Variables, Their Parameters and the Binomial Distribution", "map": [{"label": "Course", "items": [{"href": "index.html", "label": "Home", "current": false}, {"href": "plan.html", "label": "The 20-hour plan", "current": false}]}, {"label": "Block A · Describing one variable", "items": [{"href": "s01-tutor.html", "label": "Session 1 · Tutor", "current": false}, {"href": "s01-student.html", "label": "Session 1 · Student", "current": false}, {"href": "s01-test.html", "label": "Session 1 · Test", "current": false}, {"href": "s02-tutor.html", "label": "Session 2 · Tutor", "current": false}, {"href": "s02-student.html", "label": "Session 2 · Student", "current": false}, {"href": "s02-test.html", "label": "Session 2 · Test", "current": false}, {"href": "s03-tutor.html", "label": "Session 3 · Tutor", "current": false}, {"href": "s03-student.html", "label": "Session 3 · Student", "current": false}, {"href": "s03-test.html", "label": "Session 3 · Test", "current": false}]}, {"label": "Block B · Describing two variables", "items": [{"href": "s04-tutor.html", "label": "Session 4 · Tutor", "current": false}, {"href": "s04-student.html", "label": "Session 4 · Student", "current": false}, {"href": "s04-test.html", "label": "Session 4 · Test", "current": false}, {"href": "s05-tutor.html", "label": "Session 5 · Tutor", "current": false}, {"href": "s05-student.html", "label": "Session 5 · Student", "current": false}, {"href": "s05-test.html", "label": "Session 5 · Test", "current": false}]}, {"label": "Block C · Collecting data", "items": [{"href": "s06-tutor.html", "label": "Session 6 · Tutor", "current": false}, {"href": "s06-student.html", "label": "Session 6 · Student", "current": false}, {"href": "s06-test.html", "label": "Session 6 · Test", "current": false}, {"href": "s07-tutor.html", "label": "Session 7 · Tutor", "current": false}, {"href": "s07-student.html", "label": "Session 7 · Student", "current": false}, {"href": "s07-test.html", "label": "Session 7 · Test", "current": false}]}, {"label": "Block D · Probability and distributions", "items": [{"href": "s08-tutor.html", "label": "Session 8 · Tutor", "current": false}, {"href": "s08-student.html", "label": "Session 8 · Student", "current": false}, {"href": "s08-test.html", "label": "Session 8 · Test", "current": false}, {"href": "s09-tutor.html", "label": "Session 9 · Tutor", "current": false}, {"href": "s09-student.html", "label": "Session 9 · Student", "current": false}, {"href": "s09-test.html", "label": "Session 9 · Test", "current": false}, {"href": "s10-tutor.html", "label": "Session 10 · Tutor", "current": false}, {"href": "s10-student.html", "label": "Session 10 · Student", "current": false}, {"href": "s10-test.html", "label": "Session 10 · Test", "current": false}, {"href": "s11-tutor.html", "label": "Session 11 · Tutor", "current": true}, {"href": "s11-student.html", "label": "Session 11 · Student", "current": false}, {"href": "s11-test.html", "label": "Session 11 · Test", "current": false}]}, {"label": "Interactive", "items": [{"href": "tools/unit1-explorer.html", "label": "Unit 1 Explorer", "current": false}, {"href": "tools/boxplot-builder.html", "label": "Boxplot Builder", "current": false}, {"href": "tools/guess-correlation.html", "label": "Guess the Correlation", "current": false}, {"href": "tools/least-squares-fitter.html", "label": "Least-squares Fitter", "current": false}, {"href": "tools/sampling-methods.html", "label": "Sampling Methods", "current": false}, {"href": "tools/sampling-bias.html", "label": "Sampling Bias", "current": false}, {"href": "tools/overbooking-simulation.html", "label": "Overbooking Simulation", "current": false}, {"href": "tools/binomial-explorer.html", "label": "Binomial Explorer", "current": false}]}], "prev": {"href": "s10-test.html", "label": "Session 10 · Test"}, "next": {"href": "s11-student.html", "label": "Session 11 · Student"}, "variants": [{"href": "s11-tutor.html", "label": "Tutor", "current": true}, {"href": "s11-student.html", "label": "Student", "current": false}, {"href": "s11-test.html", "label": "Test", "current": false}]};</script>
+<script src="assets/course.js"></script>
+</body>
+</html>

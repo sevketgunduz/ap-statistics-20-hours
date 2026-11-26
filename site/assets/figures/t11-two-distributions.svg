@@ -1,0 +1,73 @@
+<svg viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bar graphs on the same vertical scale, for random variables taking the values 0 to 4. Distribution P has probabilities 0.10, 0.20, 0.40, 0.20 and 0.10, piled up in the middle. Distribution Q has probabilities 0.30, 0.15, 0.10, 0.15 and 0.30, piled up at the two ends. A triangle under each axis marks the mean, which is 2 in both." font-family="Public Sans, system-ui, sans-serif">
+<style>
+  .ink { fill: #15201f; } .ink2 { fill: #4a5654; } .ink3 { fill: #6f7b79; }
+  .surf { fill: #ffffff; } .s0 { fill: #2a78d6; } .acc { fill: #1a6b63; }
+  .kink { stroke: #15201f; } .axis { stroke: #c3c9c6; } .grid { stroke: #dcdfdd; }
+  @media (prefers-color-scheme: dark) {
+    .ink { fill: #e9edeb; } .ink2 { fill: #a5b0ad; } .ink3 { fill: #7e8a87; }
+    .surf { fill: #182120; } .s0 { fill: #3987e5; } .acc { fill: #54b8ab; }
+    .kink { stroke: #e9edeb; } .axis { stroke: #3a4644; } .grid { stroke: #2a3533; }
+  }
+</style>
+<rect class="surf" x="0" y="0" width="760" height="352" fill="#ffffff"/>
+<text class="ink" x="30.0" y="30.0" font-size="15" text-anchor="start" font-weight="600" fill="#15201f">Two probability distributions, drawn on the same scale</text>
+<text class="ink3" x="30.0" y="50.0" font-size="12" text-anchor="start" font-weight="400" fill="#6f7b79">Height of each bar = P(X = x)</text>
+<text class="ink" x="215.0" y="70.0" font-size="15" text-anchor="middle" font-weight="600" fill="#15201f">Distribution P</text>
+<line class="grid" x1="70.0" y1="224.2" x2="360.0" y2="224.2" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="228.2" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.1</text>
+<line class="grid" x1="70.0" y1="186.4" x2="360.0" y2="186.4" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="190.4" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.2</text>
+<line class="grid" x1="70.0" y1="148.7" x2="360.0" y2="148.7" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="152.7" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.3</text>
+<line class="grid" x1="70.0" y1="110.9" x2="360.0" y2="110.9" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="62.0" y="114.9" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.4</text>
+<text class="ink3" x="62.0" y="266.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0</text>
+<rect class="s0" x="80.0" y="224.2" width="38.0" height="37.8" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="99.0" y="218.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.10</text>
+<text class="ink" x="99.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">0</text>
+<rect class="s0" x="138.0" y="186.4" width="38.0" height="75.6" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="157.0" y="180.4" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.20</text>
+<text class="ink" x="157.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">1</text>
+<rect class="s0" x="196.0" y="110.9" width="38.0" height="151.1" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="215.0" y="104.9" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.40</text>
+<text class="ink" x="215.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">2</text>
+<rect class="s0" x="254.0" y="186.4" width="38.0" height="75.6" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="273.0" y="180.4" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.20</text>
+<text class="ink" x="273.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">3</text>
+<rect class="s0" x="312.0" y="224.2" width="38.0" height="37.8" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="331.0" y="218.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.10</text>
+<text class="ink" x="331.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">4</text>
+<line class="axis" x1="70.0" y1="262" x2="360.0" y2="262" stroke="#c3c9c6" stroke-width="1.5"/>
+<polygon class="acc" points="215.0,266 209.0,277 221.0,277" fill="#1a6b63"/>
+<text class="ink3" x="215.0" y="318.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6f7b79">x, the value of the random variable</text>
+<text class="ink" x="585.0" y="70.0" font-size="15" text-anchor="middle" font-weight="600" fill="#15201f">Distribution Q</text>
+<line class="grid" x1="440.0" y1="224.2" x2="730.0" y2="224.2" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="228.2" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.1</text>
+<line class="grid" x1="440.0" y1="186.4" x2="730.0" y2="186.4" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="190.4" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.2</text>
+<line class="grid" x1="440.0" y1="148.7" x2="730.0" y2="148.7" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="152.7" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.3</text>
+<line class="grid" x1="440.0" y1="110.9" x2="730.0" y2="110.9" stroke="#dcdfdd" stroke-width="1"/>
+<text class="ink3" x="432.0" y="114.9" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0.4</text>
+<text class="ink3" x="432.0" y="266.0" font-size="11" text-anchor="end" font-weight="400" fill="#6f7b79">0</text>
+<rect class="s0" x="450.0" y="148.7" width="38.0" height="113.3" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="469.0" y="142.7" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.30</text>
+<text class="ink" x="469.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">0</text>
+<rect class="s0" x="508.0" y="205.3" width="38.0" height="56.7" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="527.0" y="199.3" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.15</text>
+<text class="ink" x="527.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">1</text>
+<rect class="s0" x="566.0" y="224.2" width="38.0" height="37.8" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="585.0" y="218.2" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.10</text>
+<text class="ink" x="585.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">2</text>
+<rect class="s0" x="624.0" y="205.3" width="38.0" height="56.7" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="643.0" y="199.3" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.15</text>
+<text class="ink" x="643.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">3</text>
+<rect class="s0" x="682.0" y="148.7" width="38.0" height="113.3" fill="#2a78d6" rx="2"/>
+<text class="ink2" x="701.0" y="142.7" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5654">0.30</text>
+<text class="ink" x="701.0" y="296.0" font-size="13" text-anchor="middle" font-weight="400" fill="#15201f">4</text>
+<line class="axis" x1="440.0" y1="262" x2="730.0" y2="262" stroke="#c3c9c6" stroke-width="1.5"/>
+<polygon class="acc" points="585.0,266 579.0,277 591.0,277" fill="#1a6b63"/>
+<text class="ink3" x="585.0" y="318.0" font-size="11" text-anchor="middle" font-weight="400" fill="#6f7b79">x, the value of the random variable</text>
+<polygon class="acc" points="36,334 30,344 42,344" fill="#1a6b63"/>
+<text class="ink3" x="50.0" y="344.0" font-size="12" text-anchor="start" font-weight="400" fill="#6f7b79">marks the mean of each distribution</text>
+</svg>

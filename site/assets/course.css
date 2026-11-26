@@ -136,7 +136,7 @@ h2{color:var(--h2);font-size:clamp(1.35rem,3vw,1.85rem);font-weight:600;margin-b
   padding-bottom:10px;border-bottom:2px solid var(--accent)}
 h3{color:var(--h3);font-size:1.18rem;font-weight:600;margin-block:28px 12px}
 h4{color:var(--h4);font-size:1.02rem;font-weight:600;margin-block:22px 10px}
-main p{margin:0 0 14px;max-width:var(--read)}
+main p{margin:0 0 14px;max-width:var(--read);overflow-wrap:break-word}
 main ul,main ol{margin:0 0 16px;padding-left:1.3em;max-width:var(--read);
   display:flex;flex-direction:column;gap:7px}
 strong{font-weight:600}
@@ -228,7 +228,8 @@ figcaption b{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.11em;
   text-align:center;overflow-x:auto;margin-block:0 18px;max-width:var(--read)}
 .checks{display:flex;flex-wrap:wrap;gap:8px;margin-block:0 18px}
 .chk{font-family:var(--f-mono);font-size:.78rem;background:var(--surface-2);
-  border:1px solid var(--rule);border-radius:2px;padding:6px 11px;color:var(--ink);white-space:nowrap}
+  border:1px solid var(--rule);border-radius:2px;padding:6px 11px;color:var(--ink);
+  max-width:100%;overflow-wrap:break-word}
 
 /* ===================== embedded simulation ===================== */
 .sim{border:1px solid var(--rule);border-left:3px solid var(--amber);border-radius:0 3px 3px 0;
